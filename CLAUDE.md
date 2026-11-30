@@ -15,8 +15,8 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | `metodo.html` | Floch → Petitimbert → Semprini, calcolo dei voti, scale 0–3, regole fisse, perché queste aziende | numeri scritti a mano nel testo |
 | `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
 | `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |
-| `mercato.html` | rete di vendita Danese (mappa paesi, rivenditori), offerta vs domanda (più venduti), più e meno venduti Danese | `mercato.json`, `mercato-geo.json` |
-| `prezzi.html` | fasce di prezzo Danese (min–max + mediana, un cerchio per famiglia, scala 0–3.000 € compressa): 01 tutto il catalogo in una fascia sola, 02 per categoria, 03 per valori del quadrato; 04 elenchi con fonte; 05 fonti e limiti | `prezzi.json` |
+| `economia.html` (economia danese) | parte 1 prezzi: 01 tutto il catalogo, 02 per categoria, 03 per valori (9 aree), 04 elenchi; parte 2 domanda: 05 offerta o domanda, 06 più venduti, 07 meno venduti; parte 3 rete: 08 mappa rivenditori, 09 elenco per paese; 10 fonti e limiti. `mercato.html` e `prezzi.html` sono solo rimandi qui | `prezzi.json`, `mercato.json`, `mercato-geo.json` |
+| `competitor.html` | prezzi di Alessi, Seletti, Fornasetti, DHS, Artek, Vitra: parte 1 confronto (01 elenco, 02 una fascia per catalogo con Danese, 03 tabella mediane per area); parte 2 una sezione per marchio (04–09): fasce per le loro categorie con riga sottile di Danese solo se Danese ha la stessa categoria, fasce per le 9 aree con Danese sotto ogni area, elenco; 10 fonti e limiti | `competitor_prezzi.json`, `prezzi.json` |
 | `progetto.html` | progetto, fonti, cosa manca | testo |
 
 Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
@@ -52,7 +52,7 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 - C = economia di mezzi, ingegno, durata, semilavorato, flat pack, sostenibilità come calcolo. NON è provocazione o critica sociale: ironia e provocazione vanno in L (o U se portano un tema).
 - L = forma, gioco, ironia, lusso.
 - Famiglia = stessa linea + stesso tipo di oggetto; varianti, colori, misure ed edizioni contano una volta. Stessa linea e stesso tipo → stessi voti, salvo differenza scritta nella scheda.
-- Quando cambiano dei voti vanno ricalcolati: baricentri (automatici in index/archivio), `mercato.json` → `bs` e i testi di `mercato.html` che citano percentuali, `piu_venduti_confronto.csv`, e i numeri scritti a mano in `metodo.html` (sezione 8) e `progetto.html`.
+- Quando cambiano dei voti vanno ricalcolati: baricentri (automatici in index/archivio), `mercato.json` → `bs` e i testi di `economia.html` (parte domanda) che citano percentuali, `piu_venduti_confronto.csv`, e i numeri scritti a mano in `metodo.html` (sezione 8) e `progetto.html`.
 
 ## Stato dei voti (30/11/2026)
 
@@ -61,12 +61,19 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 - 30/11: Putrella da C3 a C2 (a 740 € il prezzo pesa contro l'economia di mezzi): ora sta al centro (0,0); aggiornati data.json, tavola 2, fonti-quadrato.csv, classifiche, mercato.json, metodo.
 - Dubbio aperto su Alessi: i 41 pezzi di Marcello Jori stanno tutti a (3,2); gli addobbi natalizi dovrebbero essere P1 → (3,1).
 
-## Prezzi (pagina prezzi.html)
+## Prezzi Danese (economia.html, parte 1)
 
 - Regola: prezzo d'ingresso = variante più economica della famiglia, IVA inclusa, euro. Ordine delle fonti: negozio ufficiale onlinestore.danesemilano.com → prezzo pieno «invece di» di shop.mohd.it (coincide col listino) → listino agati.it per le lampade Artemide → designrepublic.com (~2% sotto listino) e ambientedirect.com (~5% sopra), segnati come «prezzo del rivenditore».
 - 135 famiglie su 180 hanno un prezzo; mancano soprattutto contract (Bincan, Familia) e novità 2025–2026. Per aggiornare: rileggere `/products.json` del negozio ufficiale, aggiornare `strumenti/prezzi/store_danese.tsv` e il dizionario `M` in `build.py`, poi `python3 strumenti/prezzi/build.py`.
-- Fasce per valori: 9 aree sul quadrato 7×7, calcolate nella pagina da x e y (schema disegnato da Ale il 30/11): centro = |x|≤1 e |y|≤1 (3×3 caselle); valori = aree larghe tre caselle lungo i semiassi (utopica |x|≤1, y≥2; pratica |x|≤1, y≤−2; ludica |y|≤1, x≥2; critica |y|≤1, x≤−2); quadranti = angoli 2×2 (|x|≥2 e |y|≥2). Ogni prodotto sta in un'area sola, le righe vuote restano visibili. Scala: ogni riga da 0 a 3.000 € (scala compressa log(1+prezzo/20), così parte da zero): fascia grigia = tutto l'intervallo, fascia colorata = min–max della riga, segno nero = mediana. Colori: categorie = gli stessi della pagina mappe con «colora per categoria» (PAL in ordine di numero di famiglie); aree = ZCOL in prezzi.html (utopica blu, progetto ocra, ludica rosso, euforia verde, pratica viola, informazione arancio, critica azzurro, missione rosa, centro grigio), anche nello schema colorato delle nove aree. Scelte di Ale: una sola scala, categorie solo nell'ordine delle tavole, nessun pulsante per cambiare vista; edizioni d'arte contate come gli altri prodotti.
-- Idea non ancora fatta: stesse fasce per i concorrenti (Ale per ora ha chiesto solo Danese).
+- Fasce per valori: 9 aree sul quadrato 7×7, calcolate nella pagina da x e y (schema disegnato da Ale il 30/11): centro = |x|≤1 e |y|≤1 (3×3 caselle); valori = aree larghe tre caselle lungo i semiassi (utopica |x|≤1, y≥2; pratica |x|≤1, y≤−2; ludica |y|≤1, x≥2; critica |y|≤1, x≤−2); quadranti = angoli 2×2 (|x|≥2 e |y|≥2). Ogni prodotto sta in un'area sola, le righe vuote restano visibili. Scala: ogni riga da 0 a 3.000 € (scala compressa log(1+prezzo/20), così parte da zero): fascia grigia = tutto l'intervallo, fascia colorata = min–max della riga, segno nero = mediana. Colori: categorie = gli stessi della pagina mappe con «colora per categoria» (PAL in ordine di numero di famiglie); aree = ZCOL in economia.html (utopica blu, progetto ocra, ludica rosso, euforia verde, pratica viola, informazione arancio, critica azzurro, missione rosa, centro grigio), anche nello schema colorato delle nove aree. Scelte di Ale: una sola scala, categorie solo nell'ordine delle tavole, nessun pulsante per cambiare vista; edizioni d'arte contate come gli altri prodotti.
+
+## Prezzi dei competitor (competitor.html)
+
+- Script e listini grezzi in `strumenti/competitor/`: `match.py` (abbina i listini alle famiglie di data.json → `prices_comp.json`), `build.py` (→ `competitor_prezzi.json` e `dati/competitor_prezzi.csv`, con le descrizioni e la tabella `EQ` delle categorie Danese equivalenti). Per rifare: `python3 match.py && python3 build.py` nella cartella.
+- Fonti (30/11/2026): alessi.com e seletti.it `/products.json` (listino Italia); fornasetti «da € X» già in data.json (corretti a mano: Oggetti scultura senza prezzo, Pannelli e paraventi 1300); designhousestockholm.com `/en-eu/products/<handle>.js` (EUR, UE); Vitra da nordicnew.nl (IVA NL); Artek da finnishdesignshop.it, pagine del marchio (elenco incompleto: 66/145).
+- Copertura: Alessi 479/480, Seletti 401/418, Fornasetti 33/34, DHS 68/71, Artek 66/145, Vitra 96/96.
+- Scala uguale a economia (0–3.000 €) più una colonna «oltre» per i 33 pezzi sopra 3.000 €. Danese = riga sottile vuota bordata di nero; competitor nel colore della pagina mappe; categorie colorate in ordine di numero di famiglie (oltre la 12ª grigio chiaro).
+- Scelte di Ale: competitor = alessi, seletti, fornasetti, dhs, artek, vitra; categorie = le loro; confronto «metodo 1» (riga di Danese sotto ogni riga), per le categorie solo se Danese ha la stessa categoria.
 
 ## strumenti/
 

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>competitor · mapping dei valori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lead{padding:26px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.lead h1{font:700 32px/36px Archivo,sans-serif;margin:0}
+.lead p{margin:0 0 10px;font-size:16px;line-height:23px;max-width:66ch}
+.lead a,.sec a.u,.notes a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
+.sec{border-bottom:1px solid var(--ink);padding:26px 0 30px;scroll-margin-top:10px}
+.sec>h2{font:700 24px/30px Archivo,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:0 10px;flex-wrap:wrap}
+.sec>h2 span{color:var(--grey);font-weight:400}
+.sec>h2 i{display:inline-block;width:14px;height:14px}
+.sec>p{margin:0 0 10px;max-width:80ch;font-size:16px;line-height:23px}
+.rl{font:700 11px/16px Archivo,sans-serif;border:1px solid #000;padding:0 4px;margin-right:6px;vertical-align:1px}
+.part{padding:44px 0 18px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px}
+.part .lab{margin:0 0 4px;color:var(--grey)}
+.part h2{font:700 32px/36px Archivo,sans-serif;margin:0}
+.part p{margin:0;font-size:16px;line-height:23px;max-width:66ch}
+@media(max-width:866px){.part{grid-template-columns:1fr;gap:8px}}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-bottom:1px solid var(--ink)}
+.brief>div{display:flex;flex-direction:column;padding:16px 18px 18px 0}
+.brief>div+div{padding-left:18px;border-left:1px solid var(--hair)}
+.brief a.h{font:700 20px/24px Archivo,sans-serif;margin-bottom:4px}
+.brief span{font-size:14px;line-height:20px;color:var(--grey);margin-bottom:10px}
+.brief a:not(.h){font:700 14px/22px Archivo,sans-serif;color:var(--grey)}
+.brief .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.brief i{display:inline-block;width:10px;height:10px;margin-right:6px}
+@media(max-width:866px){.brief{grid-template-columns:1fr}.brief>div+div{border-left:0;border-top:1px solid var(--hair);padding-left:0}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:14px 0 18px}
+.nums div{padding:12px 14px 12px 0;border-right:1px solid var(--hair)}.nums div+div{padding-left:14px}.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 28px/34px Archivo,sans-serif}
+.nums span{font-size:12px;line-height:17px;color:var(--grey)}
+@media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
+@media(max-width:600px){.nums b{font-size:21px;line-height:27px}}
+.clist{border-top:1px solid #000;margin-top:14px}
+.crow{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:18px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:20px;align-items:start}
+.crow h3{font:700 17px/22px Archivo,sans-serif;margin:0;display:flex;align-items:center;gap:8px}
+.crow h3 i{width:12px;height:12px;flex:none}
+.crow .k{font-size:12px;line-height:17px;color:var(--grey)}
+.crow p{margin:0}
+.crow a{font:700 13px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+.crow.dan h3 i{background:#fff;border:1.5px solid #000}
+@media(max-width:866px){.crow{grid-template-columns:1fr;gap:4px}}
+.th3{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:22px 0 0}
+.pnote{font-size:13px;line-height:18px;margin:0 0 4px;max-width:90ch}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Archivo,Helvetica,sans-serif}
+.chart .prow:hover .hl{fill:#f6f6f6}
+.chart .pd{fill:#fff;stroke:#000;stroke-width:1.2px;cursor:pointer}
+.chart .pd:hover{fill:#000}
+.chart .track{fill:#e6e6e6}
+.chart .ext{fill:#f3f3f3}
+.chart .med{stroke:#000;stroke-width:3px}
+.chart .medw{stroke:#fff;stroke-width:7px}
+.chart .ref{fill:#fff;stroke:#000;stroke-width:1.5px}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
+.tip b{display:block;font-size:13px}
+.tip img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12px;line-height:17px;color:var(--grey);margin:4px 0 8px}
+.key svg{vertical-align:-3px;margin-right:6px}
+.mt{width:100%;border-collapse:collapse;font-size:14px;line-height:19px;margin-top:12px}
+.mt th{font:700 12px/16px Archivo,sans-serif;text-align:right;border-bottom:1px solid #000;padding:6px 0 6px 8px;vertical-align:bottom}
+.mt th:first-child{text-align:left;padding-left:0}
+.mt th i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.mt td{border-bottom:1px solid var(--hair);padding:6px 0 6px 8px;text-align:right;white-space:nowrap}
+.mt td:first-child{text-align:left;padding-left:0}
+.mt td b{font-weight:700}
+.mt td small{display:block;color:var(--grey);font-size:11px;line-height:14px}
+.mt td.no{color:var(--light)}
+.mt td.dan{background:#f6f6f6}
+.mt .zs{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px}
+.mtw{overflow-x:auto}
+.tab{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:14px}
+.tab th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 8px 6px 0}
+.tab th.n,.tab td.n{text-align:right}
+.tab td{border-bottom:1px solid var(--hair);padding:7px 8px 7px 0;vertical-align:top}
+.tab td.n{font-weight:700;white-space:nowrap}
+.tab tr.p{cursor:pointer}
+.tab tr.p:hover td{background:#f6f6f6}
+.tab tr.p td:first-child::before{content:'+ ';font-weight:700}
+.tab tr.p.open td:first-child::before{content:'− '}
+.tab tr.d td{padding:0 0 16px;background:#fff!important}
+.tab tr.d[hidden]{display:none}
+@media(max-width:700px){.tab .hm{display:none}}
+.sw{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.pl{columns:3 250px;column-gap:24px;font-size:13px;line-height:18px;margin:8px 0 0}
+.pl p{margin:0 0 6px;break-inside:avoid;display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.pl p b{white-space:nowrap}
+.pl p.no{color:var(--light)}
+.pl a{text-decoration:underline;text-underline-offset:2px}
+.pl small{display:block;color:var(--grey);font-size:11px;line-height:15px}
+.more{margin:14px 0 0}
+.more summary{cursor:pointer;font:700 14px/20px Archivo,sans-serif;padding:8px 0;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'+ '}.more[open] summary::before{content:'− '}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:12px}
+.notes h3{font:700 16px/22px Archivo,sans-serif;margin:0 0 6px}
+.notes p{margin:0 0 10px;font-size:14px;line-height:20px}
+@media(max-width:866px){.notes{grid-template-columns:1fr}}
+.pdl{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
+.top2{font:700 13px/18px Archivo,sans-serif;color:var(--grey);text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
+ <nav class="menu"><a href="index.html">mappe</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="economia.html">economia danese</a><a href="competitor.html" aria-current="page">competitor</a><a href="progetto.html">progetto e fonti</a></nav>
+</header>
+<div class="lead">
+ <h1>Competitor</h1>
+ <div><p>Quanto costano i sei marchi con cui confrontiamo Danese: Alessi, Seletti, Fornasetti, Design House Stockholm, Artek e Vitra. Per ognuno le fasce di prezzo per <b>categoria</b> (le categorie del loro sito) e per <b>valori</b> del quadrato, con sotto ogni riga la fascia di Danese come termine di paragone.</p>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. I prezzi di Danese sono quelli della pagina <a href="economia.html#tutto">economia danese</a>. File completo in <a href="archivio.html#a-dati">archivio</a>.</p></div>
+</div>
+<div class="brief">
+ <div><a class="h" href="#p-confronto">Confronto</a><span>Tutti insieme: chi sono, quanto costa ogni catalogo, quanto costa ogni area del quadrato.</span><a href="#chi">01 i sei competitor</a><a href="#cataloghi">02 i cataloghi a confronto</a><a href="#aree">03 le aree a confronto</a></div>
+ <div><a class="h" href="#p-aziende">Azienda per azienda</a><span>Per ogni marchio: fasce per categoria e per valori, con la riga di Danese sotto, e l’elenco dei prezzi.</span><div class="cols" id="bidx"></div></div>
+</div>
+<p class="g" style="font-size:13px;line-height:18px;margin:10px 0 0"><a href="#fonti"><u>10 fonti e limiti</u></a></p>
+
+<div class="part" id="p-confronto"><div><p class="lab">parte 1</p><h2>Confronto</h2></div><p>Per ogni famiglia della mappa contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese. Le famiglie sono le stesse della pagina <a href="index.html">mappe</a>, con gli stessi voti.</p></div>
+<section class="sec" id="chi">
+ <h2><span>01</span>I sei competitor</h2>
+ <p>Tre concorrenti <b>per catalogo</b>, perché vendono oggetti simili a quelli di Danese (Alessi, Seletti, Fornasetti), e tre <b>per valori e posizionamento</b> (Design House Stockholm, Artek, Vitra). Storia, valori e fonti di ognuno sono in <a class="u" href="archivio.html">archivio</a>.</p>
+ <div class="clist" id="clist"></div>
+</section>
+<section class="sec" id="cataloghi">
+ <h2><span>02</span>I cataloghi a confronto</h2>
+ <p class="g pnote">Ogni riga ha la stessa scala, da 0 a 3.000 €, compressa verso l’alto come nella pagina economia danese: la fascia grigia è tutto l’intervallo, quella colorata va dalla famiglia più economica alla più cara, il segno nero è la mediana. I pochi pezzi sopra i 3.000 € (arredi di Vitra, Artek, Seletti e Fornasetti) stanno nella colonna «oltre», a destra; il loro prezzo esatto è scritto a fianco e nel passaggio del mouse.</p>
+ <div class="key" id="key0"></div>
+ <div class="chart" id="chart0"></div>
+ <p id="lettura0" style="margin-top:16px;max-width:80ch"></p>
+</section>
+<section class="sec" id="aree">
+ <h2><span>03</span>Le aree a confronto</h2>
+ <p>La mediana del prezzo d’ingresso in ognuna delle nove aree del quadrato (come in <a class="u" href="economia.html#valori">economia danese, 03</a>), azienda per azienda; sotto, quante famiglie con prezzo ci sono nell’area. Con meno di 5 famiglie la mediana dice poco: è scritta in grigio.</p>
+ <div class="mtw"><table class="mt" id="mt"></table></div>
+ <p id="lettura1" style="margin-top:16px;max-width:80ch"></p>
+</section>
+
+<div class="part" id="p-aziende"><div><p class="lab">parte 2</p><h2>Azienda per azienda</h2></div><p>Per ogni marchio due grafici. <b>Per categoria</b>: le categorie del suo sito; sotto c’è la riga di Danese solo quando Danese ha la stessa categoria. <b>Per valori</b>: le nove aree del quadrato, ognuna con la riga di Danese sotto. Le righe di Danese sono più sottili e vuote dentro.</p></div>
+<div id="brands"></div>
+
+<section class="sec" id="fonti">
+ <h2><span>10</span>Fonti e limiti</h2>
+ <div class="notes">
+  <div><h3>Da dove vengono i prezzi</h3>
+  <p><span class="rl">R</span>Alessi e Seletti: negozio ufficiale (alessi.com, seletti.it), prezzo di listino in Italia; se il negozio mostra uno sconto prendiamo il prezzo pieno. Fornasetti: il «da € X» del negozio ufficiale fornasetti.com. Design House Stockholm: negozio ufficiale, mercato UE in euro.</p>
+  <p>Artek non vende online e Vitra non ha un negozio per l’Italia: per Artek usiamo finnishdesignshop.it (prezzo pieno indicato dal negozio), per Vitra nordicnew.nl, il rivenditore olandese da cui vengono le famiglie Vitra della mappa (prezzi con IVA olandese, 21%, contro il 22% italiano).</p></div>
+  <div><h3>Come contiamo</h3>
+  <p>Il prezzo d’ingresso è la versione più economica della famiglia, togliendo ricambi, incisioni, servizi e set. Seletti e Alessi: il prezzo della scheda a cui punta la famiglia sulla mappa. DHS, Vitra, Artek: il più economico tra gli articoli con lo stesso nome. Fornasetti ha 34 <b>tipi</b> di oggetto, non famiglie: ogni pallino è il tipo più economico.</p>
+  <p>Le famiglie Seletti con più categorie sul sito compaiono in più righe. Le categorie di Danese messe sotto quelle dei competitor sono scritte riga per riga (per esempio Lighting e Lampade → Lampade; Furniture e Arredi → Sedute e tavoli + Librerie e carrelli; Sedie, Tavoli, Poltrone → Sedute e tavoli; Tableware, Tavola → Accessori per la tavola; Poster → Edizioni d’arte).</p></div>
+  <div><h3>Cosa manca</h3>
+  <p id="missing"></p>
+  <p>Artek ha solo 66 prezzi su 145 famiglie: il negozio mostra una parte del catalogo e molte famiglie non le vende. Le sue fasce sono le meno affidabili della pagina. I voti di Alessi, Fornasetti, Artek e Vitra sono una prima versione, ancora da verificare scheda per scheda: le fasce per valori di questi quattro marchi vanno lette con cautela.</p></div>
+ </div>
+ <a class="pdl" href="dati/competitor_prezzi.csv">scarica competitor_prezzi.csv ↓</a>
+</section>
+
+<footer>
+ <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
+ <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
+ <div><p><b>Fonti</b></p><p>Prezzi: alessi.com, seletti.it, fornasetti.com, designhousestockholm.com, finnishdesignshop.it (Artek), nordicnew.nl (Vitra), 30/11/2026. Danese: vedi economia danese.</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano né dei marchi citati. I prezzi valgono alla data della rilevazione.</p></div>
+</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const th=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>v==null?'—':th(v)+' €';
+const ZONE=[['utopica','prevale l’utopica',[0,1]],['progetto','utopica + ludica',[1,1]],['ludica','prevale la ludica',[1,0]],['euforia','ludica + pratica',[1,-1]],
+ ['pratica','prevale la pratica',[0,-1]],['informazione','pratica + critica',[-1,-1]],['critica','prevale la critica',[-1,0]],['missione','utopica + critica',[-1,1]],['centro','nessun valore prevale',[0,0]]];
+const band=v=>v>=2?1:v<=-2?-1:0;
+const ZCOL={utopica:'#1f4fa3',progetto:'#c99700',ludica:'#d7261e',euforia:'#2e8b57',pratica:'#7B5EA7',informazione:'#e8772e',critica:'#0e8fa8',missione:'#E8426A',centro:'#777777'};
+// colori delle categorie: come nella pagina mappe con «colora per categoria» (palette in ordine di numero di famiglie)
+const PAL=['#000000','#f0b400','#d7261e','#1f4fa3','#2e8b57','#7B5EA7','#8B5A2B','#e8772e','#E8426A','#7fb6e0','#B5AEA2','#3B8F4E'];
+const zona=p=>{const bx=band(p.x),by=band(p.y);return ZONE.find(z=>z[2][0]===bx&&z[2][1]===by)[0]};
+const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
+const ALL=[];let C,DAN,BR;
+function group(key,label,sub,items,o){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
+ return Object.assign({key,label,sub,items,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr},o||{})}
+function glyph(x,y,d,col,S){S=S||22;const u=S/7,R=[[0,2],[2,5],[5,7]];const cx=R[d[0]+1],cy=R[1-d[1]];
+ return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#bbb"/><rect fill="${col}" x="${cx[0]*u}" y="${cy[0]*u}" width="${(cx[1]-cx[0])*u}" height="${(cy[1]-cy[0])*u}"/></g>`}
+// righe: piene per il competitor, sottili e vuote (ref) per Danese
+function draw(el,rows,aria){
+ const NW=el.clientWidth<700;const W=NW?420:1000,LW=250,RW=150,EXT=NW?34:46,X0=NW?20:LW+12,X1=(NW?W-24:W-RW-14)-EXT,TOP=34;
+ const K=20,MAXP=3000,L3=Math.log1p(MAXP/K),L12=Math.log1p(12000/K);
+ const sx=v=>v<=MAXP?X0+Math.log1p(v/K)/L3*(X1-X0):X1+8+Math.min(1,(Math.log1p(v/K)-L3)/(L12-L3))*(EXT-12);
+ const ticks=NW?[0,50,250,1000,3000]:[0,25,50,100,250,500,1000,3000];
+ const lay=rows.map(g=>{if(g.ref)return {g,placed:[],rh:NW?54:30};// pallini impilati; nelle righe molto piene si rimpiccioliscono e si stringono, così la riga resta alta al massimo ~110 px
+  const pack=(r,d)=>{const pl=[];g.pr.forEach(p=>{const x=sx(p.prezzo);let k=0;while(pl.some(q=>Math.abs(q.x-x)<d&&q.k===k))k++;pl.push({p,x,k})});return pl};
+  let r=3.6,d=7.5,placed=pack(r,d),mk=Math.max(0,...placed.map(q=>q.k));
+  if((Math.ceil(mk/2)*2+1)*d>84){r=2.2;d=4.8;placed=pack(r,d);mk=Math.max(0,...placed.map(q=>q.k))}
+  const lv=Math.ceil(mk/2)*2+1,dy=Math.min(d,84/lv);placed.forEach(q=>{q.r=r;q.dy=dy});
+  return {g,placed,rh:Math.max(NW?78:58,lv*dy+26+(NW?36:0))}});
+ const H=TOP+lay.reduce((a,l)=>a+l.rh,0)+8;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+ s+=`<rect class="ext" x="${X1+3}" y="${TOP-6}" width="${EXT-3}" height="${H-TOP+2}"/><text x="${X1+3+(EXT-3)/2}" y="${TOP-14}" font-size="12" fill="#464646" text-anchor="middle">oltre</text>`;
+ ticks.forEach(t=>{const x=sx(t);s+=`<line x1="${x}" y1="${TOP-6}" x2="${x}" y2="${H-4}" stroke="#e4e4e4"/><text x="${x}" y="${TOP-14}" font-size="12" fill="#464646" text-anchor="${t===3000?'end':'middle'}">${th(t)} €</text>`});
+ let y=TOP;lay.forEach(({g,placed,rh},i)=>{
+  if(g.ref){const cy=NW?y+42:y+rh/2,ly=NW?y+14:cy+4;const nxt=lay[i+1];
+   s+=`<g class="prow"><line x1="0" y1="${y+rh}" x2="${W}" y2="${y+rh}" stroke="${nxt&&nxt.g.ref?'#eee':'#d6d6d6'}"/>`;
+   s+=`<text x="${NW?0:16}" y="${ly}" font-size="12" fill="#464646">Danese · ${esc(g.label)}</text>`;
+   s+=`<rect class="track" x="${sx(0)}" y="${cy-2}" width="${sx(MAXP)-sx(0)}" height="4" opacity=".6"/>`;
+   if(g.con){const a=sx(g.min),b=sx(g.max);s+=`<rect class="ref" x="${a}" y="${cy-4.5}" width="${Math.max(3,b-a)}" height="9"/>`;const m=sx(g.mediana);s+=`<line x1="${m}" y1="${cy-8}" x2="${m}" y2="${cy+8}" stroke="#000" stroke-width="2.5"/>`}
+   const rt=g.con?eur(g.min)+' – '+eur(g.max)+' · med. '+eur(g.mediana):g.n?'nessun prezzo':'nessuna famiglia';
+   s+=NW?`<text x="0" y="${y+28}" font-size="12" fill="#464646">${rt}</text></g>`:`<text x="${W}" y="${ly}" font-size="12" fill="#464646" text-anchor="end">${rt}</text></g>`;y+=rh;return}
+  const cy=y+rh/2+(NW?14:0),ly=NW?y+18:cy-3,ly2=NW?y+32:cy+14;
+  s+=`<g class="prow"><rect class="hl" x="0" y="${y}" width="${W}" height="${rh}" fill="#fff"/><line x1="0" y1="${y+rh}" x2="${W}" y2="${y+rh}" stroke="${lay[i+1]&&lay[i+1].g.ref?'#eee':'#d6d6d6'}"/>`;
+  let lx=20;if(g.dir){s+=glyph(0,ly-15,g.dir,g.col);lx=32}else if(g.dan){s+=`<rect class="ref" x="1" y="${ly-10}" width="11" height="11"/>`}else s+=`<rect x="0" y="${ly-11}" width="12" height="12" fill="${g.col}"/>`;
+  s+=`<text x="${lx}" y="${ly}" font-size="15" font-weight="700" fill="#000">${esc(g.label)}</text><text x="${lx}" y="${ly2}" font-size="12" fill="#464646">${g.sub?esc(g.sub)+' · ':''}${g.con} su ${g.n}</text>`;
+  s+=`<rect class="track" x="${sx(0)}" y="${cy-7}" width="${sx(MAXP)-sx(0)}" height="14"/>`;
+  if(g.con){const a=sx(g.min),b=sx(g.max);s+=g.dan?`<rect class="ref" x="${a}" y="${cy-7}" width="${Math.max(3,b-a)}" height="14"/>`:`<rect x="${a}" y="${cy-7}" width="${Math.max(3,b-a)}" height="14" fill="${g.col}"/>`;
+   const m=sx(g.mediana);s+=`<line class="medw" x1="${m}" y1="${cy-16}" x2="${m}" y2="${cy+16}"/><line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`}
+  placed.forEach(({p,x,k,r,dy})=>{const yy=cy+(k%2?1:-1)*Math.ceil(k/2)*dy;s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r}" data-i="${p.id}"><title>${esc(p.famiglia)} · ${eur(p.prezzo)}</title></circle>`});
+  s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${g.con?eur(g.min)+' – '+eur(g.max):g.n?'nessun prezzo pubblico':'nessuna famiglia'}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">${g.con?'mediana '+eur(g.mediana):''}</text></g>`;y+=rh});
+ el.innerHTML=s+'</svg><div class="tip"></div>';
+}
+function tipOn(ch){ch.addEventListener('pointermove',e=>{const tip=ch.querySelector('.tip');if(!tip)return;const cc=e.target.closest('.pd');if(!cc){tip.style.display='none';return}
+  const p=ALL[+cc.dataset.i];const box=ch.getBoundingClientRect();
+  tip.innerHTML=`${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(p.famiglia)}</b>${eur(p.prezzo)} · ${esc(p.brand)}<br><span class="g">${esc(p.cat.join(', '))}<br>${esc(zona(p))} · U${p.voti[0]} P${p.voti[1]} C${p.voti[2]} L${p.voti[3]}${p.nota?'<br>'+esc(p.nota):''}</span>`;
+  tip.style.display='block';const x=e.clientX-box.left+14,y=e.clientY-box.top+14;tip.style.left=Math.max(0,Math.min(x,box.width-tip.offsetWidth-4))+'px';tip.style.top=y+'px'});
+ ch.addEventListener('pointerleave',()=>{const tip=ch.querySelector('.tip');if(tip)tip.style.display='none'})}
+function table(tb,groups,fonte){
+ tb.innerHTML=groups.map(g=>{const ps=g.items.slice().sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
+  const list=ps.map(p=>p.prezzo?`<p><span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.famiglia)}</a>`:esc(p.famiglia)}<small>${esc(fonte)}${p.nota?' · '+esc(p.nota):''}</small></span><b>${eur(p.prezzo)}</b></p>`:`<p class="no"><span>${esc(p.famiglia)}<small>nessun prezzo pubblico trovato</small></span><b>—</b></p>`).join('');
+  return `<tr class="p"><td><b><span class="sw" style="background:${g.col}"></span>${esc(g.label)}</b></td><td class="n">${g.n}</td><td class="n">${g.con}</td><td class="n hm">${eur(g.min)}</td><td class="n">${eur(g.mediana)}</td><td class="n hm">${eur(g.max)}</td></tr><tr class="d" hidden><td colspan="6"><div class="pl">${list}</div></td></tr>`}).join('');
+ tb.parentNode.addEventListener('click',e=>{const r=e.target.closest('tr.p');if(!r||e.target.closest('a'))return;const on=!r.classList.contains('open');tb.querySelectorAll('tr.p').forEach(x=>{x.classList.remove('open');x.nextElementSibling.hidden=true});r.classList.toggle('open',on);r.nextElementSibling.hidden=!on});
+}
+const charts=[];
+function drawAll(){charts.forEach(([el,rows,aria])=>draw(el,rows,aria))}
+function init(cj,pj){
+ // Danese: dalla pagina economia (prezzi.json)
+ DAN=pj.prodotti.map(p=>{const o={famiglia:p.famiglia,prezzo:p.prezzo,cat:[p.categoria],x:p.x,y:p.y,voti:p.voti,link:p.link,foto:p.foto,nota:'',brand:'Danese Milano',id:ALL.length};ALL.push(o);return o});
+ BR=cj.aziende.map(a=>{const items=a.items.map(i=>{const o={famiglia:i.n,prezzo:i.prezzo,cat:i.cat,x:i.x,y:i.y,voti:i.voti,link:i.u,foto:i.p,nota:i.nota,brand:a.name,id:ALL.length};ALL.push(o);return o});return Object.assign({},a,{items})});
+ const dz=ZONE.map(z=>group(z[0],z[0],z[1],DAN.filter(p=>zona(p)===z[0]),{ref:true}));
+ // 01 elenco
+ $('clist').innerHTML=BR.map((b,i)=>{const g=group(b.id,b.name,'',b.items);return `<div class="crow"><div><h3><i style="background:${b.col}"></i>${esc(b.name)}</h3><span class="k">${i<3?'concorrente per catalogo':'concorrente per valori e posizionamento'}</span></div><p>${esc(b.desc)}<br><span class="k">prezzi: ${esc(b.fonte)} · ${esc(b.fonte_nota)}</span></p><p><b>${g.con} / ${g.n}</b> <span class="k">famiglie con prezzo</span><br><b>${eur(g.mediana)}</b> <span class="k">mediana</span><br><a href="#b-${b.id}">fasce</a><a href="archivio.html#${b.id}">archivio</a><a href="index.html#${b.id}">mappa</a></p></div>`}).join('');
+ $('bidx').innerHTML=BR.map((b,i)=>`<a href="#b-${b.id}"><i style="background:${b.col}"></i>${String(4+i).padStart(2,'0')} ${esc(b.name)}</a>`).join('');
+ // 02 cataloghi
+ const g0=[group('danese','Danese Milano','riferimento',DAN,{dan:true})].concat(BR.map(b=>group(b.id,b.name,'',b.items,{col:b.col})));
+ $('key0').innerHTML=`<span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>Danese, il riferimento</span><span><svg width="26" height="12"><rect x="0" y="0" width="26" height="12" fill="#7B5EA7"/></svg>un competitor, nel suo colore della pagina mappe</span><span><svg width="10" height="18"><line x1="5" y1="0" x2="5" y2="18" stroke="#000" stroke-width="3"/></svg>mediana</span><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>una famiglia</span>`;
+ charts.push([$('chart0'),g0,'Fasce di prezzo dei cataloghi: Danese e sei competitor']);
+ const dm=g0[0].mediana,cheap=g0.slice(1).filter(g=>g.mediana<dm*0.8),near=g0.slice(1).filter(g=>g.mediana>=dm*0.8&&g.mediana<=dm*1.25),dear=g0.slice(1).filter(g=>g.mediana>dm*1.25);
+ const nm=a=>a.map(g=>`${esc(g.label)} (${eur(g.mediana)})`).join(', ');
+ $('lettura0').innerHTML=`<span class="rl">L</span>La mediana di Danese è ${eur(dm)}. ${cheap.length?`Costano meno, a metà catalogo: ${nm(cheap)}. `:''}${near.length?`Vicini a Danese: ${nm(near)}. `:''}${dear.length?`Costano di più: ${nm(dear)}, che però vendono soprattutto mobili. `:''}Il confronto più giusto è tra oggetti dello stesso tipo: per questo, nella parte 2, ogni categoria ha sotto la riga di Danese solo se Danese ha la stessa categoria.`;
+ // 03 tabella delle aree
+ const cols=[{name:'Danese',items:DAN,dan:true}].concat(BR.map(b=>({name:b.name.replace('Design House Stockholm','DHS'),items:b.items,col:b.col})));
+ let t=`<thead><tr><th>area</th>${cols.map(c=>`<th>${c.dan?'':`<i style="background:${c.col}"></i>`}${esc(c.name)}</th>`).join('')}</tr></thead><tbody>`;
+ ZONE.forEach(z=>{t+=`<tr><td><span class="zs" style="background:${ZCOL[z[0]]}"></span><b>${z[0]}</b></td>`+cols.map(c=>{const g=group('','','',c.items.filter(p=>zona(p)===z[0]));return g.con?`<td class="${c.dan?'dan':''}${g.con<5?' no':''}"><b>${eur(g.mediana)}</b><small>${g.con} ${g.con===1?'famiglia':'famiglie'}</small></td>`:`<td class="no${c.dan?' dan':''}">—<small>${g.n?g.n+' senza prezzo':'nessuna'}</small></td>`}).join('')+'</tr>'});
+ $('mt').innerHTML=t+'</tbody>';
+ // lettura: per ogni azienda, l'area più cara e la più economica (almeno 5 prezzi)
+ const rr=cols.map(c=>{const gs=ZONE.map(z=>group(z[0],z[0],'',c.items.filter(p=>zona(p)===z[0]))).filter(g=>g.con>=5).sort((a,b)=>a.mediana-b.mediana);return gs.length>1?`${esc(c.name)} da ${esc(gs[0].label)} (${eur(gs[0].mediana)}) a ${esc(gs[gs.length-1].label)} (${eur(gs[gs.length-1].mediana)})`:''}).filter(Boolean);
+ $('lettura1').innerHTML=`<span class="rl">L</span>Dalla mediana più bassa alla più alta, solo aree con almeno 5 prezzi: ${rr.join('; ')}. Le differenze tra aree dipendono molto da che cosa c’è dentro (mobili o oggetti): un’area cara spesso è solo un’area piena di sedie e tavoli.`;
+ // parte 2: una sezione per azienda
+ $('brands').innerHTML=BR.map((b,i)=>`<section class="sec" id="b-${b.id}"><h2><span>${String(4+i).padStart(2,'0')}</span><i style="background:${b.col}"></i>${esc(b.name)}</h2><p class="g" style="font-size:14px;line-height:20px">${esc(b.desc)} Prezzi da ${esc(b.fonte)}: ${esc(b.fonte_nota)}.</p><div class="nums" id="n-${b.id}"></div><h3 class="th3">per categoria</h3><div class="chart" id="c1-${b.id}"></div><h3 class="th3">per valori</h3><div class="chart" id="c2-${b.id}"></div><details class="more"><summary>elenco dei prezzi per categoria</summary><table class="tab"><thead><tr><th>categoria</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n hm">min</th><th class="n">mediana</th><th class="n hm">max</th></tr></thead><tbody id="t-${b.id}"></tbody></table></details><a class="top2" href="#chi">torna all’elenco dei competitor</a></section>`).join('');
+ BR.forEach(b=>{const all=group(b.id,b.name,'',b.items);
+  $('n-'+b.id).innerHTML=`<div><b>${all.con} / ${all.n}</b><span>famiglie con prezzo</span></div><div><b>${eur(all.min)} – ${eur(all.max)}</b><span>${esc(all.eco.famiglia)} · ${esc(all.caro.famiglia)}</span></div><div><b>${eur(all.mediana)}</b><span>mediana (Danese ${eur(group('','','',DAN).mediana)})</span></div><div><b>${all.items.filter(p=>p.prezzo>3000).length}</b><span>famiglie sopra i 3.000 €</span></div>`;
+  const cnt={};b.items.forEach(p=>p.cat.forEach(c=>cnt[c]=(cnt[c]||0)+1));
+  const cats=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]||x.localeCompare(y));
+  const gc=cats.map((c,k)=>group(c,c,'',b.items.filter(p=>p.cat.includes(c)),{col:k<PAL.length?PAL[k]:'#d0d0d0'}));
+  const rows1=[];gc.forEach(g=>{rows1.push(g);const eq=b.eq[g.key];if(eq&&eq.length)rows1.push(group('d'+g.key,eq.join(' + '),'',DAN.filter(p=>eq.includes(p.cat[0])),{ref:true}))});
+  const rows2=[];ZONE.forEach((z,k)=>{rows2.push(group(z[0],z[0],z[1],b.items.filter(p=>zona(p)===z[0]),{dir:z[2],col:ZCOL[z[0]]}));rows2.push(dz[k])});
+  charts.push([$('c1-'+b.id),rows1,'Fasce di prezzo '+b.name+' per categoria, con Danese dove ha la stessa categoria']);
+  charts.push([$('c2-'+b.id),rows2,'Fasce di prezzo '+b.name+' per valori del quadrato, con Danese sotto ogni area']);
+  table($('t-'+b.id),gc,b.fonte)});
+ const miss=BR.map(b=>`${b.name} ${b.items.filter(p=>!p.prezzo).length}`).join(', ');
+ $('missing').textContent=`Famiglie senza prezzo: ${miss}. Mancano soprattutto pezzi non più in vendita, edizioni limitate, prodotti venduti solo su richiesta.`;
+ drawAll();charts.forEach(([el])=>tipOn(el));
+ if(location.hash){const h=document.querySelector(location.hash);if(h)h.scrollIntoView()}
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>charts.length&&drawAll(),150)});
+Promise.all([fetch('competitor_prezzi.json',{cache:'no-cache'}).then(r=>r.json()),fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json())]).then(([a,b])=>init(a,b)).catch(e=>{console.error(e);$('chart0').textContent='Dati non caricati.'});
+}
+</script>
+</body>
+</html>
