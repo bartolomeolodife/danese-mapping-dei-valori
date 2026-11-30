@@ -146,7 +146,7 @@
 .rb2{font-weight:700;color:#000;text-decoration:underline;text-underline-offset:3px;margin-left:16px}
 .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid #000;padding:18px 0 8px;margin-top:8px}
 .rhead h3{font:700 28px/32px Archivo,sans-serif;margin:0}.rhead p{margin:4px 0 0;font-size:14px}
-.rnav{margin:0!important;white-space:nowrap}
+.rnav{margin:0!important;white-space:nowrap;flex:none}.rhead>div{min-width:0}
 .rwrap{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(350px,1fr);gap:24px;align-items:start;margin-top:8px}
 .radial .rt{stroke:transparent;stroke-width:10px;cursor:pointer}
 .radial .rhit{fill:none;stroke:transparent;stroke-width:40px}
@@ -157,7 +157,9 @@
 @keyframes wgrow{to{stroke-dashoffset:0}}
 .radial .tk{animation:wfade .5s .35s both}@keyframes wfade{from{opacity:0}}
 .rt2 tr.clk{cursor:pointer}.rt2 tr.sel td{background:#f0f0f0;font-weight:700}
-.rb2[hidden]{display:none}
+.rb2[hidden],.rsel[hidden]{display:none}
+.radial .sg{animation:wfade .45s both}
+.dens{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grey);margin:8px 0 0}.dens i{display:block;width:120px;height:10px;background:linear-gradient(90deg,#e6e6e6,#000)}
 @media(max-width:600px){.rt2 .hm{display:none}}
 #w1box{margin-top:34px;border-top:1px solid #000}
 .rt2{font-size:13px}.rt2 td,.rt2 th{white-space:nowrap}.rt2 td:first-child{white-space:normal}
@@ -165,7 +167,7 @@
 .rt2 tr.on td{background:#f0f0f0}.rt2 tr.no td{color:var(--light)}
 @media(max-width:1000px){.rwrap{grid-template-columns:1fr}}
 @media(max-width:600px){.rsel .rk{width:100%}.rhead{flex-direction:column;align-items:flex-start}.rb2:first-child{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.radial svg.hov .ring{transition:none}.radial .ar{animation:none;stroke-dashoffset:0}.radial .tk{animation:none}}
+@media(prefers-reduced-motion:reduce){.radial svg.hov .ring{transition:none}.radial .ar{animation:none;stroke-dashoffset:0}.radial .tk{animation:none}.radial .sg{animation:none}}
 </style>
 </head>
 <body>
@@ -176,25 +178,15 @@
 </header>
 <div class="lead">
  <h1>Competitor</h1>
- <div><p>Quanto costano i marchi con cui confrontiamo Danese: Alessi, Seletti, Fornasetti, Design House Stockholm, Artek, Vitra e il gruppo Italian Radical Design (Gufram, Memphis Milano, Meritalia). Per ognuno le fasce di prezzo per <b>categoria</b> (i loro prodotti rimessi nelle 8 categorie di Danese, quelle delle tavole tipologiche) e per <b>valori</b> del quadrato, con sotto ogni riga la fascia di Danese come termine di paragone.</p>
- <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. Scegli un competitor nella parte 2 per vedere i suoi prezzi. I prezzi di Danese sono quelli della pagina <a href="economia.html#tutto">economia danese</a>. File completo in <a href="archivio.html#a-dati">archivio</a>.</p></div>
+ <div><p>Quanto costano i marchi con cui confrontiamo Danese: Alessi, Seletti, Fornasetti, Design House Stockholm, Artek, Vitra e il gruppo Italian Radical Design (Gufram, Memphis Milano, Meritalia). Per ogni famiglia della mappa contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese.</p>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. I prezzi di Danese sono quelli della pagina <a href="economia.html#tutto">economia danese</a>. File completo in <a href="archivio.html#a-dati">archivio</a>.</p></div>
 </div>
-<div class="brief">
- <div><a class="h" href="#p-panoramica">Panoramica</a><span>Tutti i competitor e Danese insieme.</span><a href="#ruota">01 la ruota dei prezzi</a><a href="#aree">02 le aree a confronto</a></div>
- <div><a class="h" href="#p-aziende">Competitor</a><span>Scegli un marchio: fasce per categoria e per valori, con Danese sotto, e l’elenco dei prezzi.</span><div class="cols" id="bidx"></div></div>
-</div>
-
-<div class="part" id="p-panoramica"><div><p class="lab">parte 1</p><h2>Panoramica</h2></div><p>Tutti i competitor e Danese insieme. Per ogni famiglia della mappa contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese. Tre sono concorrenti <b>per catalogo</b> (Alessi, Seletti, Fornasetti), gli altri <b>per valori e posizionamento</b> (Design House Stockholm, Artek, Vitra, Italian Radical Design).</p></div>
 <section class="sec" id="ruota">
  <h2><span>01</span>La ruota dei prezzi</h2>
- <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Prima la ruota generale, un anello per azienda; sotto, la stessa cosa divisa per categorie o per valori, per tutte le aziende insieme o per una sola.</p>
- <div class="rhead"><div><h3>Tutti i prodotti, azienda per azienda</h3><p class="g">Danese è l’anello esterno. Clicca un anello o una riga della tabella per vedere quell’azienda nella ruota qui sotto.</p></div></div>
- <div class="rwrap"><div class="chart radial" id="w0"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Passando sopra un trattino compare la famiglia.</p></div></div>
- <div id="w1box">
- <div class="rsel" id="wsel" role="group" aria-label="ordina per categorie o per valori e scegli l’azienda"></div>
- <div class="rhead"><div><h3 id="w1tit"></h3><p id="w1sub" class="g"></p></div><p class="rnav"><button id="wback" class="rb2" hidden>← torna a tutte le aziende</button></p></div>
- <div class="rwrap"><div class="chart radial" id="w1"></div><div class="rside"><table class="mt rt2" id="w1t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">I prodotti dei competitor sono rimessi da noi nelle 8 categorie di Danese. Le aree sono le nove del quadrato (vedi economia danese, 03).</p></div></div>
- </div>
+ <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Si parte dalla ruota generale, un anello per azienda; cliccando un’azienda si apre la sua ruota, per categorie o per valori; con «torna alla ruota generale» si sceglie un’altra azienda.</p>
+ <div class="rsel" id="wsel" role="group" aria-label="ordina per categorie o per valori" hidden></div>
+ <div class="rhead"><div><h3 id="wtit"></h3><p id="wsub" class="g"></p></div><p class="rnav"><button id="wback" class="rb2" hidden>← torna alla ruota generale</button></p></div>
+ <div class="rwrap"><div class="chart radial" id="w0" aria-live="polite"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Il colore dell’anello è più scuro dove ci sono più famiglie a quel prezzo, più chiaro dove ce ne sono poche. Passando sopra un trattino compare la famiglia. I prodotti dei competitor sono rimessi da noi nelle 8 categorie di Danese.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
  <details class="more"><summary>i grafici per il libro (PNG, un anello per azienda)</summary><p class="g" style="font-size:14px;line-height:22px">Per categoria: <a href="competitor/radiali/categoria_1_edizioni-arte.png" download>Edizioni d’arte</a> · <a href="competitor/radiali/categoria_2_tavola.png" download>Accessori per la tavola</a> · <a href="competitor/radiali/categoria_3_ingresso.png" download>Ingresso e spazi comuni</a> · <a href="competitor/radiali/categoria_4_accessori-vari.png" download>Accessori vari</a> · <a href="competitor/radiali/categoria_5_scrivania.png" download>Scrivania e oggetti personali</a> · <a href="competitor/radiali/categoria_6_lampade.png" download>Lampade</a> · <a href="competitor/radiali/categoria_7_sedute-tavoli.png" download>Sedute e tavoli</a> · <a href="competitor/radiali/categoria_8_librerie-carrelli.png" download>Librerie e carrelli</a>.<br>Per valori: <a href="competitor/radiali/valori_1_utopica.png" download>utopica</a> · <a href="competitor/radiali/valori_2_progetto.png" download>progetto</a> · <a href="competitor/radiali/valori_3_ludica.png" download>ludica</a> · <a href="competitor/radiali/valori_4_euforia.png" download>euforia</a> · <a href="competitor/radiali/valori_5_pratica.png" download>pratica</a> · <a href="competitor/radiali/valori_6_informazione.png" download>informazione</a> · <a href="competitor/radiali/valori_7_critica.png" download>critica</a> · <a href="competitor/radiali/valori_8_missione.png" download>missione</a> · <a href="competitor/radiali/valori_9_centro.png" download>centro</a>.</p></details>
 </section>
 <section class="sec" id="aree">
@@ -203,11 +195,6 @@
  <div class="mtw"><table class="mt" id="mt"></table></div>
  <p id="lettura1" style="margin-top:16px;max-width:80ch"></p>
 </section>
-
-
-<div class="part" id="p-aziende"><div><p class="lab">parte 2</p><h2>Competitor</h2></div><p>Scegli un marchio per vedere tutti i suoi prezzi: le fasce <b>per categoria</b> (i suoi prodotti rimessi nelle 8 categorie di Danese, ognuna con la riga di Danese sotto) e <b>per valori</b> (le nove aree, ognuna con la riga di Danese sotto), poi l’elenco famiglia per famiglia. Storia, valori e fonti di ogni marchio sono in <a href="archivio.html">archivio</a>.</p></div>
-<div class="csel" id="csel" role="group" aria-label="scegli un competitor"></div>
-<section class="sec" id="detail" aria-live="polite"></section>
 
 
 <footer>
@@ -286,6 +273,8 @@ function table(tb,groups,fonte){
 // con «tutte le aziende» ogni anello raccoglie i prodotti di tutti (trattini nel colore dell'azienda); scelta un'azienda,
 // gli anelli diventano le sue categorie o le sue aree, con un filo nero sottile per Danese. Scala lineare, 0 € in alto, senso orario.
 let WV='c',WF=null,WROWS=[];
+// mescola un colore col bianco: q=1 colore pieno, q vicino a 0 quasi bianco
+const mix=(hex,q)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(255-(255-v)*q));return `rgb(${c.join(',')})`};
 function wheel(el,rings,o){const NW=el.clientWidth<700;
  const all=rings.flatMap(r=>r.pr.concat(r.ref||[]));const mx=Math.max(0,...all);
  const step=[10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].find(s=>Math.ceil(mx/s)<=(NW?8:16))||10000,M=Math.ceil(mx/step)*step||step;
@@ -308,7 +297,13 @@ function wheel(el,rings,o){const NW=el.clientWidth<700;
    s+=b-a<0.35?`<circle cx="${f(pt(Rd,a)[0])}" cy="${f(pt(Rd,a)[1])}" r="2.5" fill="#000"/>`:`<path class="ar" pathLength="1" d="${arc(Rd,a,b)}" fill="none" stroke="#000" stroke-width="${NW?2.5:3}"/>`;
    const [mx2,my2]=pt(Rd,T(med(r.ref)));s+=`<circle cx="${f(mx2)}" cy="${f(my2)}" r="${NW?3.5:4.5}" fill="#000"/>`}
   if(g.length){const t0=T(g[0]),t1=T(g[g.length-1]);
-   s+=t1-t0<0.35?`<circle cx="${f(pt(R,t0)[0])}" cy="${f(pt(R,t0)[1])}" r="${SW/2+1}" fill="${col}"/>`:`<path class="ar" pathLength="1" d="${arc(R,t0,t1)}" fill="none" stroke="${col}" stroke-width="${SW}" stroke-linecap="round"/>`;
+   // il tratto è diviso in pezzetti: più famiglie ci sono vicino a quel prezzo, più il colore è scuro (pieno); dove sono poche è chiaro
+   if(t1-t0<0.35)s+=`<circle cx="${f(pt(R,t0)[0])}" cy="${f(pt(R,t0)[1])}" r="${SW/2+1}" fill="${col}"/>`;
+   else{const st=1.2,nb=Math.max(1,Math.ceil((t1-t0)/st)),bw=(t1-t0)/nb,sg=Math.max(1.6,(t1-t0)/45),tt=g.map(T),d=[];
+    for(let k=0;k<nb;k++){const c=t0+(k+.5)*bw;d.push(tt.reduce((a,v)=>a+Math.exp(-(((v-c)/sg)**2)/2),0))}
+    const dm=Math.max(...d),sh=x=>mix(col,.12+.88*Math.pow(x/dm,.55));
+    s+=`<circle class="sg" cx="${f(pt(R,t0)[0])}" cy="${f(pt(R,t0)[1])}" r="${SW/2}" fill="${sh(d[0])}"/><circle class="sg" style="animation-delay:${(t1/270*.6).toFixed(2)}s" cx="${f(pt(R,t1)[0])}" cy="${f(pt(R,t1)[1])}" r="${SW/2}" fill="${sh(d[nb-1])}"/>`;
+    for(let k=0;k<nb;k++){const a=t0+k*bw,b=Math.min(t1,a+bw+.15);s+=`<path class="sg" style="animation-delay:${(a/270*.6).toFixed(2)}s" d="${arc(R,a,b)}" fill="none" stroke="${sh(d[k])}" stroke-width="${SW}"/>`}}
    s+='<g class="tk">';r.it.forEach(p=>{const t=T(p.prezzo),[a,b]=pt(R-SW/2-4,t),[c,d]=pt(R-SW/2-(NW?12:16),t);
     s+=`<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" stroke="${o.tick?o.tick(p,r):col}" stroke-width="1.6" stroke-opacity=".7"/><line class="rt" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" data-i="${p.id}"/>`});s+='</g>';
    const [x,yy]=pt(R,T(med(g)));s+=`<circle cx="${f(x)}" cy="${f(yy)}" r="${NW?5:6.5}" fill="#fff" stroke="#000" stroke-width="2.4"/>`}
@@ -319,61 +314,45 @@ function wtable(tb,rings,first,ref){tb.innerHTML=`<thead><tr><th>${first}</th><t
  rings.map((r,i)=>`<tr data-r="${i}"${r.click?` data-f="${r.click}" class="clk${r.pr.length?'':' no'}"`:r.pr.length?'':' class="no"'}><td>${r.dan?'<i class="rf"></i>':`<i style="background:${r.sq||r.col}"></i>`}${r.bold?'<b>'+esc(r.name)+'</b>':esc(r.name)}</td><td class="n"><b style="color:${r.pr.length?r.col:'#a0a0a0'}">${r.pr.length}</b></td><td class="n hm">${r.pr.length?eur(r.pr[0]):'—'}</td><td class="n"><b>${r.pr.length?eur(med(r.pr)):'—'}</b></td><td class="n hm">${r.pr.length?eur(r.pr[r.pr.length-1]):'—'}</td>${ref?`<td class="n">${r.ref&&r.ref.length?eur(med(r.ref)):'—'}</td>`:''}</tr>`).join('')+'</tbody>'}
 const ring=(name,col,items,o)=>{const it=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);return Object.assign({name,col,it,pr:it.map(p=>p.prezzo)},o||{})};
 function wheels(){if(!WROWS.length)return;
- // ruota generale
- const g=WROWS.map(r=>ring(r.name,r.col,r.items,{bold:r.dan,dan:r.dan,click:r.id}));
- wheel($('w0'),g,{aria:'Prezzi d’ingresso di tutti i prodotti, un anello per azienda',c1:'tutti',c2:'i prodotti'});
- wtable($('w0t'),g,'azienda');
- $('w0').querySelector('svg').classList.toggle('foc',!!WF);$('w0').querySelectorAll('.ring').forEach(x=>x.classList.toggle('on',x.dataset.f===WF));
- $('w0t').querySelectorAll('tbody tr').forEach(x=>x.classList.toggle('sel',x.dataset.f===WF));
- // ruota per categorie o per valori
- const F=WF&&WROWS.find(r=>r.id===WF),isD=F&&F.dan,items=F?F.items:WROWS.flatMap(r=>r.items),dan=WROWS[0].items;
- const keyOf=p=>WV==='c'?p.cd:zona(p);
- const keys=WV==='c'?CATS:ZONE.map(z=>z[0]);
- const rings=keys.map(k=>{const col=WV==='c'?CCOL[k]:ZCOL[k];const lab=WV==='c'?k:k;
-  return ring(lab,col,items.filter(p=>keyOf(p)===k),{sq:col,ref:F&&!isD?dan.filter(p=>p.prezzo&&keyOf(p)===k).map(p=>p.prezzo).sort((a,b)=>a-b):null})});
- const M=wheel($('w1'),rings,{aria:(WV==='c'?'Prezzi per categoria':'Prezzi per area del quadrato')+(F?' di '+F.name:' di tutte le aziende'),c1:F?F.name:'tutte',c2:F?'':'le aziende',tick:F?null:p=>p.col});
- wtable($('w1t'),rings,WV==='c'?'categoria':'area',F&&!isD);
- $('w1tit').innerHTML=(WV==='c'?'Per categoria':'Per valori del quadrato')+' · '+(F?`<span style="color:${F.dan?'#000':F.col}">${esc(F.name)}</span>`:'tutte le aziende');
- $('w1sub').innerHTML=(F?(isD?'I prodotti di Danese.':`I prodotti di ${esc(F.name)}. Il filo nero appena fuori da ogni anello è Danese, con il punto nero sulla mediana.`):'I prodotti di tutte le aziende insieme; ogni trattino ha il colore della sua azienda.')+` Scala lineare da 0 a ${th(M)} €.`;
- $('wback').hidden=!F;
- document.querySelectorAll('#wsel .rb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v?b.dataset.v===WV:(b.dataset.f||'')===(WF||'')));
+ const F=WF&&WROWS.find(r=>r.id===WF),isD=F&&F.dan,dan=WROWS[0].items;
+ $('wsel').hidden=!F;$('wback').hidden=!F;
+ let rings,M;
+ if(!F){
+  rings=WROWS.map(r=>ring(r.name,r.col,r.items,{bold:r.dan,dan:r.dan,click:r.id}));
+  M=wheel($('w0'),rings,{aria:'Prezzi d’ingresso di tutti i prodotti, un anello per azienda',c1:'tutti',c2:'i prodotti'});
+  wtable($('w0t'),rings,'azienda');
+  $('wtit').textContent='Tutti i prodotti, azienda per azienda';
+  $('wsub').textContent=`Un anello per azienda, Danese è l’anello esterno. Clicca un anello, un nome o una riga della tabella per aprire la ruota di quell’azienda. Scala lineare da 0 a ${th(M)} €.`;
+ }else{
+  const keyOf=p=>WV==='c'?p.cd:zona(p),keys=WV==='c'?CATS:ZONE.map(z=>z[0]);
+  rings=keys.map(k=>{const col=WV==='c'?CCOL[k]:ZCOL[k];return ring(k,col,F.items.filter(p=>keyOf(p)===k),{sq:col,ref:isD?null:dan.filter(p=>p.prezzo&&keyOf(p)===k).map(p=>p.prezzo).sort((a,b)=>a-b)})});
+  M=wheel($('w0'),rings,{aria:(WV==='c'?'Prezzi per categoria di ':'Prezzi per area del quadrato di ')+F.name,c1:F.name,c2:WV==='c'?'per categoria':'per valori'});
+  wtable($('w0t'),rings,WV==='c'?'categoria':'area',!isD);
+  $('wtit').innerHTML=`<span style="color:${F.dan?'#000':F.col}">${esc(F.name)}</span> · ${WV==='c'?'per categoria':'per valori del quadrato'}`;
+  $('wsub').textContent=(WV==='c'?'Un anello per ognuna delle 8 categorie di Danese.':'Un anello per ognuna delle 9 aree del quadrato.')+(isD?'':' Il filo nero appena fuori da ogni anello è Danese, con il punto nero sulla mediana.')+` Scala lineare da 0 a ${th(M)} €.`;
+ }
+ document.querySelectorAll('#wsel .rb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===WV));
 }
 function wheelInit(){
  WROWS=[{id:'danese',name:'Danese Milano',col:'#000000',items:DAN,dan:true}].concat(BR.map(b=>({id:b.id,name:b.name,col:b.col,items:b.items})));
- const b=(attr,val,lab,col)=>`<button class="rb" data-${attr}="${val}" aria-pressed="false">${col?`<i style="background:${col}"></i>`:''}${esc(lab)}</button>`;
- $('wsel').innerHTML=`<div><span class="rk">ordina per</span>${b('v','c','categorie')}${b('v','z','valori')}</div><div><span class="rk">azienda</span>${b('f','','tutte')}${WROWS.map(r=>b('f',r.id,r.name,r.col)).join('')}</div>`;
- const go=(f,scroll)=>{WF=f||null;wheels();if(scroll)$('w1box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
- $('wsel').addEventListener('click',e=>{const x=e.target.closest('.rb');if(!x)return;if(x.dataset.v){WV=x.dataset.v;wheels()}else go(x.dataset.f)});
- $('wback').addEventListener('click',()=>{go(null);$('ruota').scrollIntoView()});
- // clic su un anello o su una riga della ruota generale: si sceglie l'azienda
- [$('w0'),$('w0t')].forEach(el=>el.addEventListener('click',e=>{const x=e.target.closest('[data-f]');if(x)go(x.dataset.f,true)}));
- // passando sopra: si accende un anello alla volta
- [['w0','w0t'],['w1','w1t']].forEach(([c,t])=>{const hl=i=>{const sv=$(c).querySelector('svg');if(!sv)return;sv.classList.toggle('hov',i!=null);sv.querySelectorAll('.ring').forEach(g=>g.classList.toggle('hon',g.dataset.r==i));$(t).querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.r==i))};
-  $(c).addEventListener('pointerover',e=>{const g=e.target.closest('.ring');hl(g?g.dataset.r:null)});$(c).addEventListener('pointerleave',()=>hl(null));
-  $(t).addEventListener('pointerover',e=>{const r=e.target.closest('tbody tr');hl(r?r.dataset.r:null)});$(t).addEventListener('pointerleave',()=>hl(null));tipOn($(c))});
- wheels();
+ $('wsel').innerHTML=`<div><span class="rk">ordina per</span><button class="rb" data-v="c" aria-pressed="true">categorie</button><button class="rb" data-v="z" aria-pressed="false">valori</button></div>`;
+ const top=()=>$('ruota').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const open=f=>{WF=f||null;wheels();history.replaceState(null,'',WF?'#b-'+WF:location.pathname+location.search)};
+ $('wsel').addEventListener('click',e=>{const x=e.target.closest('.rb');if(x){WV=x.dataset.v;wheels()}});
+ $('wback').addEventListener('click',()=>{open(null);top()});
+ // nella ruota generale: clic su un anello o su una riga apre quell'azienda
+ [$('w0'),$('w0t')].forEach(el=>el.addEventListener('click',e=>{if(WF)return;const x=e.target.closest('[data-f]');if(x){open(x.dataset.f);top()}}));
+ const hl=i=>{const sv=$('w0').querySelector('svg');if(!sv)return;sv.classList.toggle('hov',i!=null);sv.querySelectorAll('.ring').forEach(g=>g.classList.toggle('hon',g.dataset.r==i));$('w0t').querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('on',r.dataset.r==i))};
+ $('w0').addEventListener('pointerover',e=>{const g=e.target.closest('.ring');hl(g?g.dataset.r:null)});$('w0').addEventListener('pointerleave',()=>hl(null));
+ $('w0t').addEventListener('pointerover',e=>{const r=e.target.closest('tbody tr');hl(r?r.dataset.r:null)});$('w0t').addEventListener('pointerleave',()=>hl(null));tipOn($('w0'));
+ const h=location.hash.match(/^#b-(\w+)/);if(h&&WROWS.some(r=>r.id===h[1])){WF=h[1];wheels();$('ruota').scrollIntoView()}else wheels();
+ addEventListener('hashchange',()=>{const m=location.hash.match(/^#b-(\w+)/);if(m&&m[1]!==WF){WF=m[1];wheels();$('ruota').scrollIntoView()}});
 }
 let wrt,wlw=0;addEventListener('resize',()=>{clearTimeout(wrt);wrt=setTimeout(()=>{const w=$('w0')&&$('w0').clientWidth;if(w&&(w<700)!==(wlw<700))wheels();wlw=w},150)});
 
 const charts=[];
 // parte 2: tutti i prezzi del competitor scelto
-function showBrand(id){const b=BR.find(x=>x.id===id)||BR[0];
- document.querySelectorAll('#csel .cc').forEach(c=>c.setAttribute('aria-pressed',c.dataset.b===b.id));
- const all=group(b.id,b.name,'',b.items),dm=group('','','',DAN).mediana;
- $('detail').innerHTML=`<div class="dh"><h2><i style="background:${b.col}"></i>${esc(b.name)}</h2><div><p>${esc(b.desc)}</p><p class="g" style="font-size:13px;line-height:19px"><span class="rl">R</span>Prezzi da ${esc(b.fonte)}: ${esc(b.fonte_nota)}. <a href="archivio.html#${b.id}">archivio</a> · <a href="index.html#${b.id}">mappa</a></p></div></div>
- <div class="nums"><div><b>${all.con} / ${all.n}</b><span>famiglie con prezzo</span></div><div><b>${eur(all.min)} – ${eur(all.max)}</b><span>${esc(all.eco.famiglia)} · ${esc(all.caro.famiglia)}</span></div><div><b>${eur(all.mediana)}</b><span>mediana (Danese ${eur(dm)})</span></div><div><b>${all.items.filter(p=>p.prezzo>3000).length}</b><span>famiglie sopra i 3.000 €</span></div></div>
- <h3 class="th3">per categoria</h3><p class="g pnote">I prodotti di ${esc(b.name)} rimessi nelle 8 categorie di Danese, nell’ordine delle tavole. Sotto ogni categoria la riga sottile di Danese. Scala lineare da 0 € a ${eur(Math.max(all.max||0,group('','','',DAN).max))}, il prezzo più alto tra ${esc(b.name)} e Danese.</p><div class="chart" id="c1"></div>
- <h3 class="th3">per valori</h3><p class="g pnote">Le nove aree del quadrato; sotto ogni area la riga sottile di Danese.</p><div class="chart" id="c2"></div>
- <details class="more"><summary>elenco dei prezzi per categoria</summary><table class="tab"><thead><tr><th>categoria</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n hm">min</th><th class="n">mediana</th><th class="n hm">max</th></tr></thead><tbody id="t1"></tbody></table></details>`;
- // le famiglie del competitor riposizionate nelle 8 categorie Danese (cd), nell'ordine delle tavole, con i colori della pagina mappe
- const gc=CATS.map(c=>group(c,c,'',b.items.filter(p=>p.cd===c),{col:CCOL[c]}));
- const rows1=[];gc.forEach(g=>{rows1.push(g);rows1.push(group('d'+g.key,g.key,'',DAN.filter(p=>p.cat[0]===g.key),{ref:true}))});
- const rows2=[];ZONE.forEach((z,k)=>{rows2.push(group(z[0],z[0],z[1],b.items.filter(p=>zona(p)===z[0]),{dir:z[2],col:ZCOL[z[0]]}));rows2.push(dz[k])});
- // in parte 2 la scala va da 0 al prezzo più alto tra questo marchio e Danese
- const bm=Math.max(all.max||0,group('','','',DAN).max);
- charts.length=0;charts.push([$('c1'),rows1,'Fasce di prezzo '+b.name+' nelle categorie Danese, con Danese sotto ogni categoria',bm],[$('c2'),rows2,'Fasce di prezzo '+b.name+' per valori del quadrato, con Danese sotto ogni area',bm]);
- charts.forEach(([el,r,a,mx])=>{draw(el,r,a,mx);tipOn(el)});
- table($('t1'),gc,b.fonte)}
+
 function drawAll(){charts.forEach(([el,rows,aria,mx])=>draw(el,rows,aria,mx))}
 function init(cj,pj){
  // Danese: dalla pagina economia (prezzi.json)
@@ -382,10 +361,6 @@ function init(cj,pj){
  BR=cj.aziende.map(a=>{const items=a.items.map(i=>{const o={famiglia:i.n,prezzo:i.prezzo,cat:i.cat,x:i.x,y:i.y,voti:i.voti,link:i.u,foto:i.p,nota:i.nota,cd:i.cd,brand:i.marchio||a.name,marchio:i.marchio||'',col:a.col,id:ALL.length};ALL.push(o);return o});return Object.assign({},a,{items})});
  MAXP=Math.max(...ALL.map(p=>p.prezzo||0));
  dz=ZONE.map(z=>group(z[0],z[0],z[1],DAN.filter(p=>zona(p)===z[0]),{ref:true}));
- // scelta del competitor
- $('csel').innerHTML=BR.map((b,i)=>{const g=group(b.id,b.name,'',b.items);return `<button class="cc" data-b="${b.id}" aria-pressed="false"><span class="nm"><i style="background:${b.col}"></i>${esc(b.name)}</span><span class="k">${i<3?'per catalogo':'per valori e posizionamento'}</span><span class="v"><b>${eur(g.mediana)}</b> mediana</span><span class="k">${g.con} su ${g.n} con prezzo</span></button>`}).join('');
- $('csel').addEventListener('click',e=>{const c=e.target.closest('.cc');if(!c)return;showBrand(c.dataset.b);history.replaceState(null,'','#b-'+c.dataset.b)});
- $('bidx').innerHTML=BR.map(b=>`<a href="#b-${b.id}"><i style="background:${b.col}"></i>${esc(b.name)}</a>`).join('');
 
  // 02 tabella delle aree: aziende in verticale, aree in orizzontale; in nero la mediana più alta di ogni area (celle con almeno 5 prezzi)
  const cols=[{name:'Danese Milano',items:DAN,dan:true}].concat(BR.map(b=>({name:b.name,items:b.items,col:b.col})));
@@ -399,9 +374,6 @@ function init(cj,pj){
  $('lettura1').innerHTML=`<span class="rl">L</span>Dalla mediana più bassa alla più alta, solo aree con almeno 5 prezzi: ${rr.join('; ')}. Le differenze tra aree dipendono molto da che cosa c’è dentro (mobili o oggetti): un’area cara spesso è solo un’area piena di sedie e tavoli.`;
  const miss=BR.map(b=>`${b.name} ${b.items.filter(p=>!p.prezzo).length}`).join(', ');
  drawAll();wheelInit();
- const h=location.hash.match(/^#b-(\w+)/);showBrand(h?h[1]:BR[0].id);
- if(h)$('p-aziende').scrollIntoView();else if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
- addEventListener('hashchange',()=>{const m=location.hash.match(/^#b-(\w+)/);if(m){showBrand(m[1]);$('p-aziende').scrollIntoView()}});
 }
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>charts.length&&drawAll(),150)});
 Promise.all([fetch('competitor_prezzi.json',{cache:'no-cache'}).then(r=>r.json()),fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json())]).then(([a,b])=>init(a,b)).catch(e=>{console.error(e);$('w0').textContent='Dati non caricati.'});
