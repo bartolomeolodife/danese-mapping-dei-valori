@@ -180,10 +180,9 @@
  <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. Scegli un competitor nella parte 2 per vedere i suoi prezzi. I prezzi di Danese sono quelli della pagina <a href="economia.html#tutto">economia danese</a>. File completo in <a href="archivio.html#a-dati">archivio</a>.</p></div>
 </div>
 <div class="brief">
- <div><a class="h" href="#p-panoramica">Panoramica</a><span>Tutti i competitor e Danese insieme.</span><a href="#ruota">01 la ruota dei prezzi</a><a href="#cataloghi">02 i cataloghi a confronto</a><a href="#aree">03 le aree a confronto</a></div>
+ <div><a class="h" href="#p-panoramica">Panoramica</a><span>Tutti i competitor e Danese insieme.</span><a href="#ruota">01 la ruota dei prezzi</a><a href="#aree">02 le aree a confronto</a></div>
  <div><a class="h" href="#p-aziende">Competitor</a><span>Scegli un marchio: fasce per categoria e per valori, con Danese sotto, e l’elenco dei prezzi.</span><div class="cols" id="bidx"></div></div>
 </div>
-<p class="g" style="font-size:13px;line-height:18px;margin:10px 0 0"><a href="#fonti"><u>04 fonti e limiti</u></a></p>
 
 <div class="part" id="p-panoramica"><div><p class="lab">parte 1</p><h2>Panoramica</h2></div><p>Tutti i competitor e Danese insieme. Per ogni famiglia della mappa contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese. Tre sono concorrenti <b>per catalogo</b> (Alessi, Seletti, Fornasetti), gli altri <b>per valori e posizionamento</b> (Design House Stockholm, Artek, Vitra, Italian Radical Design).</p></div>
 <section class="sec" id="ruota">
@@ -198,15 +197,8 @@
  </div>
  <details class="more"><summary>i grafici per il libro (PNG, un anello per azienda)</summary><p class="g" style="font-size:14px;line-height:22px">Per categoria: <a href="competitor/radiali/categoria_1_edizioni-arte.png" download>Edizioni d’arte</a> · <a href="competitor/radiali/categoria_2_tavola.png" download>Accessori per la tavola</a> · <a href="competitor/radiali/categoria_3_ingresso.png" download>Ingresso e spazi comuni</a> · <a href="competitor/radiali/categoria_4_accessori-vari.png" download>Accessori vari</a> · <a href="competitor/radiali/categoria_5_scrivania.png" download>Scrivania e oggetti personali</a> · <a href="competitor/radiali/categoria_6_lampade.png" download>Lampade</a> · <a href="competitor/radiali/categoria_7_sedute-tavoli.png" download>Sedute e tavoli</a> · <a href="competitor/radiali/categoria_8_librerie-carrelli.png" download>Librerie e carrelli</a>.<br>Per valori: <a href="competitor/radiali/valori_1_utopica.png" download>utopica</a> · <a href="competitor/radiali/valori_2_progetto.png" download>progetto</a> · <a href="competitor/radiali/valori_3_ludica.png" download>ludica</a> · <a href="competitor/radiali/valori_4_euforia.png" download>euforia</a> · <a href="competitor/radiali/valori_5_pratica.png" download>pratica</a> · <a href="competitor/radiali/valori_6_informazione.png" download>informazione</a> · <a href="competitor/radiali/valori_7_critica.png" download>critica</a> · <a href="competitor/radiali/valori_8_missione.png" download>missione</a> · <a href="competitor/radiali/valori_9_centro.png" download>centro</a>.</p></details>
 </section>
-<section class="sec" id="cataloghi">
- <h2><span>02</span>I cataloghi a confronto</h2>
- <p class="g pnote">Tutte le righe della pagina hanno la stessa scala, da 0 € al prezzo più alto che abbiamo trovato (<span id="maxp"></span>). La scala è <b>lineare</b>: la stessa distanza vale sempre gli stessi euro, così si vede quanto i mobili più cari si staccano dal resto. Il prezzo di quasi tutti gli oggetti sta nel primo tratto a sinistra, dove i pallini si accavallano: per leggerli uno per uno ci sono il passaggio del mouse e l’elenco dei prezzi. Ogni riga è una fascia incorniciata: il tratto colorato va dalla famiglia più economica alla più cara, la linea nera è la mediana, ogni pallino è una famiglia. Nella pagina economia danese la scala resta compressa e si ferma a 3.000 €.</p>
- <div class="key" id="key0"></div>
- <div class="chart" id="chart0"></div>
- <p id="lettura0" style="margin-top:16px;max-width:80ch"></p>
-</section>
 <section class="sec" id="aree">
- <h2><span>03</span>Le aree a confronto</h2>
+ <h2><span>02</span>Le aree a confronto</h2>
  <p>La mediana del prezzo d’ingresso in ognuna delle nove aree del quadrato (come in <a class="u" href="economia.html#valori">economia danese, 03</a>). Ogni colonna è un’area: leggendola dall’alto in basso si confrontano le aziende. <b>In nero la mediana più alta</b> di ogni area, contando solo le celle con almeno 5 famiglie con prezzo e solo dove almeno due aziende arrivano a 5; con meno di 5 la mediana dice poco ed è scritta in grigio.</p>
  <div class="mtw"><table class="mt" id="mt"></table></div>
  <p id="lettura1" style="margin-top:16px;max-width:80ch"></p>
@@ -217,22 +209,6 @@
 <div class="csel" id="csel" role="group" aria-label="scegli un competitor"></div>
 <section class="sec" id="detail" aria-live="polite"></section>
 
-<section class="sec" id="fonti">
- <h2><span>04</span>Fonti e limiti</h2>
- <div class="notes">
-  <div><h3>Da dove vengono i prezzi</h3>
-  <p><span class="rl">R</span>Alessi e Seletti: negozio ufficiale (alessi.com, seletti.it), prezzo di listino in Italia; se il negozio mostra uno sconto prendiamo il prezzo pieno. Fornasetti: il «da € X» del negozio ufficiale fornasetti.com. Design House Stockholm: negozio ufficiale, mercato UE in euro.</p>
-  <p>Artek non vende online e Vitra non ha un negozio per l’Italia: per Artek usiamo finnishdesignshop.it (prezzo pieno indicato dal negozio), per Vitra nordicnew.nl, il rivenditore olandese da cui vengono le famiglie Vitra della mappa (prezzi con IVA olandese, 21%, contro il 22% italiano).</p>
-  <p>Gufram, Memphis Milano e Meritalia non hanno un negozio online con prezzi: per tutti e tre usiamo shop.mohd.it, rivenditore italiano, con il prezzo pieno anche dove il negozio mostra uno sconto (lo stesso negozio coincide con il listino Danese sui prodotti in comune). Sono contati insieme come «Italian Radical Design», come nel menu delle mappe.</p></div>
-  <div><h3>Come contiamo</h3>
-  <p>Il prezzo d’ingresso è la versione più economica della famiglia, togliendo ricambi, incisioni, servizi e set. Seletti e Alessi: il prezzo della scheda a cui punta la famiglia sulla mappa. DHS, Vitra, Artek: il più economico tra gli articoli con lo stesso nome. Fornasetti ha 34 <b>tipi</b> di oggetto, non famiglie: ogni pallino è il tipo più economico.</p>
-  <p><span class="rl">L</span>Ogni famiglia dei competitor è rimessa in <b>una sola</b> delle 8 categorie di Danese: prima guardiamo il nome (lampade, specchi e appendiabiti, poster, vasi, tappeti e cuscini, borse e oggetti da scrivania), poi la categoria del sito del marchio (per esempio Tableware → Accessori per la tavola, Furniture → Sedute e tavoli o Librerie e carrelli). Alcuni casi sono decisi a mano. Specchi, portaombrelli, cestini e posacenere vanno in Ingresso e spazi comuni; tessili e tappeti in Accessori vari; letti e divani in Sedute e tavoli; libri e miniature in Edizioni d’arte. La categoria del sito resta nel file CSV e nel passaggio del mouse.</p></div>
-  <div><h3>Cosa manca</h3>
-  <p id="missing"></p>
-  <p>Artek ha solo 66 prezzi su 145 famiglie: il negozio mostra una parte del catalogo e molte famiglie non le vende. Italian Radical Design ne ha 130 su 296 (Gufram 28/38, Memphis Milano 82/198, Meritalia 20/60): mohd vende soprattutto i pezzi più noti, e i più cari sono spesso edizioni limitate (La Cova di Gufram, 35.000 €). Queste due sono le fasce meno affidabili della pagina. I voti di Alessi, Fornasetti, Artek e Vitra sono una prima versione, ancora da verificare scheda per scheda: le fasce per valori di questi quattro marchi vanno lette con cautela.</p></div>
- </div>
- <a class="pdl" href="dati/competitor_prezzi.csv">scarica competitor_prezzi.csv ↓</a>
-</section>
 
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
@@ -395,8 +371,8 @@ function showBrand(id){const b=BR.find(x=>x.id===id)||BR[0];
  const rows2=[];ZONE.forEach((z,k)=>{rows2.push(group(z[0],z[0],z[1],b.items.filter(p=>zona(p)===z[0]),{dir:z[2],col:ZCOL[z[0]]}));rows2.push(dz[k])});
  // in parte 2 la scala va da 0 al prezzo più alto tra questo marchio e Danese
  const bm=Math.max(all.max||0,group('','','',DAN).max);
- charts.length=1;charts.push([$('c1'),rows1,'Fasce di prezzo '+b.name+' nelle categorie Danese, con Danese sotto ogni categoria',bm],[$('c2'),rows2,'Fasce di prezzo '+b.name+' per valori del quadrato, con Danese sotto ogni area',bm]);
- charts.slice(1).forEach(([el,r,a,mx])=>{draw(el,r,a,mx);tipOn(el)});
+ charts.length=0;charts.push([$('c1'),rows1,'Fasce di prezzo '+b.name+' nelle categorie Danese, con Danese sotto ogni categoria',bm],[$('c2'),rows2,'Fasce di prezzo '+b.name+' per valori del quadrato, con Danese sotto ogni area',bm]);
+ charts.forEach(([el,r,a,mx])=>{draw(el,r,a,mx);tipOn(el)});
  table($('t1'),gc,b.fonte)}
 function drawAll(){charts.forEach(([el,rows,aria,mx])=>draw(el,rows,aria,mx))}
 function init(cj,pj){
@@ -404,19 +380,13 @@ function init(cj,pj){
  CATS=pj.categorie.map(c=>c.categoria);pj.categorie.slice().sort((a,b)=>b.n-a.n||a.categoria.localeCompare(b.categoria)).forEach((c,i)=>CCOL[c.categoria]=PAL[i]);
  DAN=pj.prodotti.map(p=>{const o={famiglia:p.famiglia,prezzo:p.prezzo,cat:[p.categoria],x:p.x,y:p.y,voti:p.voti,link:p.link,foto:p.foto,nota:'',brand:'Danese Milano',id:ALL.length};ALL.push(o);return o});DAN.forEach(o=>{o.cd=o.cat[0];o.col='#000000'});
  BR=cj.aziende.map(a=>{const items=a.items.map(i=>{const o={famiglia:i.n,prezzo:i.prezzo,cat:i.cat,x:i.x,y:i.y,voti:i.voti,link:i.u,foto:i.p,nota:i.nota,cd:i.cd,brand:i.marchio||a.name,marchio:i.marchio||'',col:a.col,id:ALL.length};ALL.push(o);return o});return Object.assign({},a,{items})});
- MAXP=Math.max(...ALL.map(p=>p.prezzo||0));$('maxp').textContent=th(MAXP)+' €, '+ALL.find(p=>p.prezzo===MAXP).famiglia+' di '+ALL.find(p=>p.prezzo===MAXP).brand;
+ MAXP=Math.max(...ALL.map(p=>p.prezzo||0));
  dz=ZONE.map(z=>group(z[0],z[0],z[1],DAN.filter(p=>zona(p)===z[0]),{ref:true}));
  // scelta del competitor
  $('csel').innerHTML=BR.map((b,i)=>{const g=group(b.id,b.name,'',b.items);return `<button class="cc" data-b="${b.id}" aria-pressed="false"><span class="nm"><i style="background:${b.col}"></i>${esc(b.name)}</span><span class="k">${i<3?'per catalogo':'per valori e posizionamento'}</span><span class="v"><b>${eur(g.mediana)}</b> mediana</span><span class="k">${g.con} su ${g.n} con prezzo</span></button>`}).join('');
  $('csel').addEventListener('click',e=>{const c=e.target.closest('.cc');if(!c)return;showBrand(c.dataset.b);history.replaceState(null,'','#b-'+c.dataset.b)});
  $('bidx').innerHTML=BR.map(b=>`<a href="#b-${b.id}"><i style="background:${b.col}"></i>${esc(b.name)}</a>`).join('');
- // 02 cataloghi
- const g0=[group('danese','Danese Milano','riferimento',DAN,{dan:true})].concat(BR.map(b=>group(b.id,b.name,'',b.items,{col:b.col})));
- $('key0').innerHTML=`<span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>Danese, il riferimento</span><span><svg width="26" height="12"><rect x="0" y="0" width="26" height="12" fill="#7B5EA7"/></svg>un competitor, nel suo colore della pagina mappe</span><span><svg width="10" height="18"><line x1="5" y1="0" x2="5" y2="18" stroke="#000" stroke-width="3"/></svg>mediana</span><span><svg width="10" height="10"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>una famiglia</span>`;
- charts.length=0;charts.push([$('chart0'),g0,'Fasce di prezzo dei cataloghi: Danese e i competitor']);
- const dm=g0[0].mediana,cheap=g0.slice(1).filter(g=>g.mediana<dm*0.8),near=g0.slice(1).filter(g=>g.mediana>=dm*0.8&&g.mediana<=dm*1.25),dear=g0.slice(1).filter(g=>g.mediana>dm*1.25);
- const nm=a=>a.map(g=>`${esc(g.label)} (${eur(g.mediana)})`).join(', ');
- $('lettura0').innerHTML=`<span class="rl">L</span>La mediana di Danese è ${eur(dm)}. ${cheap.length?`Costano meno, a metà catalogo: ${nm(cheap)}. `:''}${near.length?`Vicini a Danese: ${nm(near)}. `:''}${dear.length?`Costano di più: ${nm(dear)}, che però vendono soprattutto mobili. `:''}Il confronto più giusto è tra oggetti dello stesso tipo: per questo, scegliendo un competitor nella parte 2, ogni categoria ha sotto la riga di Danese della stessa categoria.`;
+
  // 02 tabella delle aree: aziende in verticale, aree in orizzontale; in nero la mediana più alta di ogni area (celle con almeno 5 prezzi)
  const cols=[{name:'Danese Milano',items:DAN,dan:true}].concat(BR.map(b=>({name:b.name,items:b.items,col:b.col})));
  const ZG=cols.map(c=>ZONE.map(z=>group(z[0],z[0],'',c.items.filter(p=>zona(p)===z[0]))));
@@ -428,14 +398,13 @@ function init(cj,pj){
  const rr=cols.map(c=>{const gs=ZONE.map(z=>group(z[0],z[0],'',c.items.filter(p=>zona(p)===z[0]))).filter(g=>g.con>=5).sort((a,b)=>a.mediana-b.mediana);return gs.length>1?`${esc(c.name)} da ${esc(gs[0].label)} (${eur(gs[0].mediana)}) a ${esc(gs[gs.length-1].label)} (${eur(gs[gs.length-1].mediana)})`:''}).filter(Boolean);
  $('lettura1').innerHTML=`<span class="rl">L</span>Dalla mediana più bassa alla più alta, solo aree con almeno 5 prezzi: ${rr.join('; ')}. Le differenze tra aree dipendono molto da che cosa c’è dentro (mobili o oggetti): un’area cara spesso è solo un’area piena di sedie e tavoli.`;
  const miss=BR.map(b=>`${b.name} ${b.items.filter(p=>!p.prezzo).length}`).join(', ');
- $('missing').textContent=`Famiglie senza prezzo: ${miss}. Mancano soprattutto pezzi non più in vendita, edizioni limitate, prodotti venduti solo su richiesta.`;
- drawAll();tipOn($('chart0'));wheelInit();
+ drawAll();wheelInit();
  const h=location.hash.match(/^#b-(\w+)/);showBrand(h?h[1]:BR[0].id);
  if(h)$('p-aziende').scrollIntoView();else if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
  addEventListener('hashchange',()=>{const m=location.hash.match(/^#b-(\w+)/);if(m){showBrand(m[1]);$('p-aziende').scrollIntoView()}});
 }
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>charts.length&&drawAll(),150)});
-Promise.all([fetch('competitor_prezzi.json',{cache:'no-cache'}).then(r=>r.json()),fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json())]).then(([a,b])=>init(a,b)).catch(e=>{console.error(e);$('chart0').textContent='Dati non caricati.'});
+Promise.all([fetch('competitor_prezzi.json',{cache:'no-cache'}).then(r=>r.json()),fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json())]).then(([a,b])=>init(a,b)).catch(e=>{console.error(e);$('w0').textContent='Dati non caricati.'});
 }
 </script>
 </body>
