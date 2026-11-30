@@ -26,3 +26,5 @@ Floch (valori pratici, utopici, critici, ludici), valore critico allargato da Pe
 - Più venduti: /collections/all?sort_by=best-selling (Shopify) di seletti.it, designhousestockholm.com, alessi.com, onlinestore.danesemilano.com; /collections/danese-milano?sort_by=best-selling di connox.com; /en/collections/vendors?q=Danese&sort_by=best-selling di designrepublic.com; 28/11/2026. Limiti: periodo non dichiarato, ogni negozio vede solo i suoi clienti, ordine e non quantità. Danese non pubblica vendite per prodotto e non ha un bilancio separato da Artemide.
 - Direzione artistica Danese: Ron Gilad 2017–2018, Giulio Iacchetti dal 2019 (danesemilano.com/en/manifesto).
 - Altre aziende: siti ufficiali (Shopify/WordPress/schede), 27/11/2026; Vitra dal rivenditore nordicnew.nl.
+
+- 30/11/2026: corretti i voti di 256 famiglie Seletti e 14 Design House Stockholm (verifica di Ale del 27/11 con il metodo; per Seletti taratura sulla pratica di Danese: lampade-figura e vasi P1, oggetti tavola/arredo P2, veri attrezzi P3). Ricalcolati piu_venduti_*.csv e mercato.json.

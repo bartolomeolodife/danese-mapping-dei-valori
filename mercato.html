@@ -252,16 +252,16 @@ function demand(){
  const N={seletti:['Seletti','#E4007C'],dhs:['Design House Stockholm','#1E7FD8'],alessi:['Alessi','#D62828'],danese:['Danese','#000']};
  const ord=['seletti','dhs','alessi','danese'];
  $('bsg').innerHTML=ord.map(k=>{const b=M.bs[k],de=b.top_pct.euforia||0,dc=b.cat.euforia||0,dy=b.bar_top[1]-b.bar_cat[1];
-  const pass=de>dc;
+  const df=de-dc,pass=df>1?'la domanda conferma':df<-1?'la domanda non conferma':'domanda e offerta pari';
   const host=b.fonte.split('/')[2].replace('www.','');
   return `<div><h3><i style="background:${N[k][1]}"></i>${N[k][0]}</h3><p class="s">catalogo ${b.n} · primi ${b.m} su <a class="u" href="${esc(b.fonte)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(host)}</a></p>
   <div class="r"><p>catalogo · euforia <b>${pct(dc)}</b></p>${qbar(b.cat)}</div>
   <div class="r"><p>più venduti · euforia <b>${pct(de)}</b></p>${qbar(b.top_pct)}</div>
   <p class="s">baricentro y: catalogo ${fmt(b.bar_cat[1],2)} → più venduti ${fmt(b.bar_top[1],2)}</p>
-  <p class="v">${pass?'la domanda conferma':'la domanda non conferma'} (${fmt(de-dc)} punti)</p>
-  <p class="e">${{seletti:'Il catalogo è già all’80% in euforia; i più venduti lo sono meno (60%) e salgono verso il progetto. Chi compra Seletti sceglie anche i pezzi più “d’autore”.',dhs:'Euforia leggermente più alta tra i più venduti e baricentro un po’ più su: la domanda segue l’offerta, quasi alla pari.',alessi:'I più venduti sono più euforici del catalogo (72% contro 59%): è il caso in cui la tesi passa davvero alla domanda.',danese:'I più venduti sono meno euforici del catalogo e quasi metà sta in progetto (46% contro 28%): chi compra Danese compra il pezzo utopico, d’autore.'}[k]}</p></div>`}).join('');
+  <p class="v">${pass} (${fmt(df)} punti)</p>
+  <p class="e">${{seletti:'Il catalogo è per più di metà in euforia (57%); tra i più venduti l’euforia crolla al 26% e oltre metà sta sull’asse (55%), con il progetto che sale dal 7% al 19%. Il baricentro sale da −0,67 a −0,06: chi compra Seletti sceglie i pezzi più “d’autore”.',dhs:'L’euforia è la stessa nel catalogo e tra i più venduti (44%); il progetto sale dall’11% al 16% e il baricentro sale un po’ (da −1,45 a −1,26). La domanda segue l’offerta.',alessi:'I più venduti sono più euforici del catalogo (72% contro 59%): è il caso in cui la tesi passa davvero alla domanda. Attenzione: i voti Alessi sono ancora di prima versione, per tipo di oggetto.',danese:'I più venduti sono meno euforici del catalogo e quasi metà sta in progetto (46% contro 28%): chi compra Danese compra il pezzo utopico, d’autore.'}[k]}</p></div>`}).join('');
  $('ql').innerHTML=QL.map((q,i)=>`<span><i style="background:${QC[i]}"></i>${q}</span>`).join('');
- $('readbs').innerHTML=`<span class="rl">L</span>La tesi passa alla domanda solo per Alessi (e di poco per Design House Stockholm). Per Seletti e per Danese succede il contrario: i clienti comprano più in alto sulla mappa di quanto l’azienda offra. Per Danese il dato è netto: il baricentro dei più venduti sale da ${fmt(M.bs.danese.bar_cat[1],2)} a ${fmt(M.bs.danese.bar_top[1],2)}, quasi sull’asse orizzontale. La domanda chiede a Danese i valori utopici del progetto, non l’euforia.`;
+ $('readbs').innerHTML=`<span class="rl">L</span>La tesi passa alla domanda solo per Alessi, che però ha ancora voti di prima versione, dati per tipo di oggetto. Per Design House Stockholm l’euforia è uguale tra catalogo e più venduti. Per Seletti e per Danese succede il contrario: i clienti comprano più in alto sulla mappa di quanto l’azienda offra, e per Seletti lo scarto è il più forte (−31 punti di euforia). Per Danese il dato è netto: il baricentro dei più venduti sale da ${fmt(M.bs.danese.bar_cat[1],2)} a ${fmt(M.bs.danese.bar_top[1],2)}, quasi sull’asse orizzontale. La domanda chiede a Danese i valori utopici del progetto, non l’euforia.`;
 }
 function danese(){
  const R=M.rank,S=R.stat,F=Object.keys(R.fonti),FN={'onlinestore.danesemilano.com':'Danese','connox.com':'Connox','designrepublic.com':'Design Republic'};

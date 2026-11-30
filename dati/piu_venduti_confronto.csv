@@ -1,8 +1,8 @@
 azienda,insieme,n,missione_%,progetto_%,informazione_%,euforia_%,asse_%,baricentro_x,baricentro_y,fonte
-seletti,catalogo,418,0,5.7,1.2,80.1,12.9,2.42,-1.27,data.json
-seletti,primi 50 più venduti,47,0,14.9,0,59.6,25.5,2.32,-0.68,https://www.seletti.it/collections/all?sort_by=best-selling
-dhs,catalogo,71,0,12.7,12.7,42.3,32.4,1.07,-1.27,data.json
-dhs,primi 50 più venduti,50,0,18.0,8.0,46.0,28.0,1.26,-1.08,https://designhousestockholm.com/collections/all?sort_by=best-selling
+seletti,catalogo,418,0,6.7,1.2,56.9,35.2,2.42,-0.67,data.json
+seletti,primi 50 più venduti,47,0,19.1,0,25.5,55.3,2.32,-0.06,https://www.seletti.it/collections/all?sort_by=best-selling
+dhs,catalogo,71,0,11.3,12.7,43.7,32.4,1.04,-1.45,data.json
+dhs,primi 50 più venduti,50,0,16.0,8.0,44.0,32.0,1.24,-1.26,https://designhousestockholm.com/collections/all?sort_by=best-selling
 alessi,catalogo,480,0,7.5,2.9,58.8,30.8,1.72,-1.54,data.json
 alessi,primi 50 più venduti,50,0,4.0,2.0,72.0,22.0,1.8,-1.52,https://alessi.com/collections/all?sort_by=best-selling
 danese,catalogo,180,3.9,28.3,22.8,14.4,30.6,0.7,-0.55,data.json
