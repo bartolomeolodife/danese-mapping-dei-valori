@@ -16,7 +16,7 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
 | `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |
 | `mercato.html` | rete di vendita Danese (mappa paesi, rivenditori), offerta vs domanda (più venduti), più e meno venduti Danese | `mercato.json`, `mercato-geo.json` |
-| `prezzi.html` | fasce di prezzo Danese (min–max + mediana, un cerchio per famiglia, scala logaritmica) per categoria e per valori del quadrato; elenchi con fonte | `prezzi.json` |
+| `prezzi.html` | fasce di prezzo Danese (min–max + mediana, un cerchio per famiglia, scala 0–3.000 € compressa): 01 tutto il catalogo in una fascia sola, 02 per categoria, 03 per valori del quadrato; 04 elenchi con fonte; 05 fonti e limiti | `prezzi.json` |
 | `progetto.html` | progetto, fonti, cosa manca | testo |
 
 Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
