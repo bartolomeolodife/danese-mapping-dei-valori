@@ -32,8 +32,10 @@
 .chart .row:hover .hl{fill:#f4f4f4}
 .chart .pd{fill:#fff;stroke:#000;stroke-width:1.2px;cursor:pointer}
 .chart .pd:hover,.chart .pd.on{fill:#000}
-.chart .band{fill:#c8c8c8}
+.chart .track{fill:#e6e6e6}
 .chart .med{stroke:#000;stroke-width:3px}
+.chart .medw{stroke:#fff;stroke-width:7px}
+.sw{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
 .chart text{font-family:Archivo,Helvetica,sans-serif}
 .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
 .tip b{display:block;font-size:13px}
@@ -63,7 +65,6 @@
 @media(max-width:700px){.aree{grid-template-columns:1fr}.schema{max-width:260px}}
 .schema svg{display:block;width:100%;height:auto}
 .th3{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:22px 0 0}
-.chart .gl rect.q{fill:#000}.chart .gl line.a{stroke:#000;stroke-width:3}
 .dl{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
 </style>
 </head>
@@ -84,7 +85,7 @@
 <section class="sec" id="fasce">
  <h2><span>01</span>Fasce di prezzo per categoria</h2>
  <div class="nums" id="nums"></div>
- <p class="g note">Scala logaritmica: ogni tacca raddoppia o più il prezzo. Serve perché il catalogo va da 35 € a quasi 3.000 €: in una scala lineare tutti gli oggetti sotto i 500 € finirebbero schiacciati a sinistra. Clic su una riga per l’elenco dei prodotti.</p>
+ <p class="g note">Ogni riga ha la stessa scala, da 0 a 3.000 €: la fascia grigia è tutto l’intervallo, quella colorata va dal prodotto più economico al più caro della riga, il segno nero è la mediana. La scala è compressa verso l’alto (ogni tacca vale circa il doppio della precedente), altrimenti tutti gli oggetti sotto i 500 € finirebbero schiacciati a sinistra. Clic su una riga per l’elenco dei prodotti.</p>
  <div class="chart" id="chart1"></div>
 </section>
 
@@ -141,24 +142,29 @@ const SRCN={'onlinestore.danesemilano.com':'negozio ufficiale Danese','shop.mohd
 const ZONE=[['utopica','prevale l’utopica',[0,1]],['progetto','utopica + ludica',[1,1]],['ludica','prevale la ludica',[1,0]],['euforia','ludica + pratica',[1,-1]],
  ['pratica','prevale la pratica',[0,-1]],['informazione','pratica + critica',[-1,-1]],['critica','prevale la critica',[-1,0]],['missione','utopica + critica',[-1,1]],['centro','nessun valore prevale',[0,0]]];
 const band=v=>v>=2?1:v<=-2?-1:0;
+// colori delle nove aree (validati: separazione tra aree vicine, ognuna ha comunque il suo nome scritto)
+const ZCOL={utopica:'#1f4fa3',progetto:'#c99700',ludica:'#d7261e',euforia:'#2e8b57',pratica:'#7B5EA7',informazione:'#e8772e',critica:'#0e8fa8',missione:'#E8426A',centro:'#777777'};
+// colori delle categorie: gli stessi della pagina mappe con «colora per categoria» (palette in ordine di numero di famiglie)
+const PAL=['#000000','#f0b400','#d7261e','#1f4fa3','#2e8b57','#7B5EA7','#8B5A2B','#e8772e','#E8426A','#7fb6e0','#B5AEA2','#3B8F4E'];
+const light=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150};
 const zona=p=>{const bx=band(p.x),by=band(p.y);return ZONE.find(z=>z[2][0]===bx&&z[2][1]===by)[0]};
 let D,G1,G2;
 const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
-function group(key,label,sub,items,dir){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
- return {key,label,sub,items,dir,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr}}
-function glyph(x,y,d){const S=22,u=S/7,R=[[0,2],[2,5],[5,7]];const cx=R[d[0]+1],cy=R[1-d[1]];
- return `<g class="gl" transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#bbb"/><rect class="q" x="${cx[0]*u}" y="${cy[0]*u}" width="${(cx[1]-cx[0])*u}" height="${(cy[1]-cy[0])*u}"/></g>`}
+function group(key,label,sub,items,dir,col){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
+ return {key,label,sub,items,dir,col,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr}}
+function glyph(x,y,d,col){const S=22,u=S/7,R=[[0,2],[2,5],[5,7]];const cx=R[d[0]+1],cy=R[1-d[1]];
+ return `<g class="gl" transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#bbb"/><rect fill="${col}" x="${cx[0]*u}" y="${cy[0]*u}" width="${(cx[1]-cx[0])*u}" height="${(cy[1]-cy[0])*u}"/></g>`}
 function schema(){const C=36,O=6,S=7*C;let s=`<svg viewBox="0 0 ${S+2*O} ${S+2*O}" role="img" aria-label="Le nove aree del quadrato dei valori">`;
  for(let i=0;i<=7;i++)s+=`<line x1="${O+i*C}" y1="${O}" x2="${O+i*C}" y2="${O+S}" stroke="#e4e4e4"/><line x1="${O}" y1="${O+i*C}" x2="${O+S}" y2="${O+i*C}" stroke="#e4e4e4"/>`;
  s+=`<line x1="${O+S/2}" y1="${O}" x2="${O+S/2}" y2="${O+S}" stroke="#bbb"/><line x1="${O}" y1="${O+S/2}" x2="${O+S}" y2="${O+S/2}" stroke="#bbb"/>`;
  const R=[[0,2],[2,5],[5,7]];
  ZONE.forEach(z=>{const cx=R[z[2][0]+1],cy=R[1-z[2][1]];const x=O+cx[0]*C,y=O+cy[0]*C,w=(cx[1]-cx[0])*C,h=(cy[1]-cy[0])*C;const n=G2.find(g=>g.key===z[0]).n;
-  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2-2}" font-size="10.5" font-weight="700" text-anchor="middle">${z[0]}</text><text x="${x+w/2}" y="${y+h/2+12}" font-size="11" fill="#464646" text-anchor="middle">${n}</text>`});
+  const c=ZCOL[z[0]],tc=light(c)?"#000":"#fff";s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2-2}" font-size="10.5" font-weight="700" fill="${tc}" text-anchor="middle">${z[0]}</text><text x="${x+w/2}" y="${y+h/2+12}" font-size="11" fill="${tc}" text-anchor="middle">${n}</text>`});
  $('schema').innerHTML=s+'</svg><p class="g" style="font-size:12px;line-height:16px;margin:6px 0 0">le nove aree; il numero è quante famiglie Danese ci stanno</p>'}
 function draw(el,groups,aria){
- const NW=el.clientWidth<700;const W=NW?420:1000,LW=250,RW=150,X0=NW?8:LW+12,X1=NW?W-8:W-RW-14,RH=NW?78:58,TOP=34;
- const LMIN=25,LMAX=3000;const sx=v=>X0+(Math.log(v)-Math.log(LMIN))/(Math.log(LMAX)-Math.log(LMIN))*(X1-X0);
- const ticks=NW?[50,100,250,500,1000,2500]:[25,50,100,250,500,1000,2500];
+ const NW=el.clientWidth<700;const W=NW?420:1000,LW=250,RW=150,X0=NW?20:LW+12,X1=NW?W-24:W-RW-14,RH=NW?78:58,TOP=34;
+ const K=20,MAXP=3000;const sx=v=>X0+Math.log1p(v/K)/Math.log1p(MAXP/K)*(X1-X0);
+ const ticks=NW?[0,50,250,1000,3000]:[0,25,50,100,250,500,1000,3000];
  const lay=groups.map(g=>{const placed=[];g.pr.forEach(p=>{const x=sx(p.prezzo);let k=0;while(placed.some(q=>Math.abs(q.x-x)<7.5&&q.k===k))k++;placed.push({p,x,k})});
   const mk=Math.max(0,...placed.map(q=>q.k));return {g,placed,rh:Math.max(RH,(Math.ceil(mk/2)*2+1)*7.5+26+(NW?36:0))}});
  const H=TOP+lay.reduce((a,l)=>a+l.rh,0)+8;
@@ -166,10 +172,11 @@ function draw(el,groups,aria){
  ticks.forEach(t=>{const x=sx(t);s+=`<line x1="${x}" y1="${TOP-6}" x2="${x}" y2="${H-4}" stroke="#e4e4e4"/><text x="${x}" y="${TOP-14}" font-size="12" fill="#464646" text-anchor="middle">${th(t)} €</text>`});
  let y=TOP;lay.forEach(({g,placed,rh})=>{const cy=y+rh/2+(NW?14:0),ly=NW?y+18:cy-3,ly2=NW?y+32:cy+14,lx=g.dir?32:0;
   s+=`<g class="row" data-c="${esc(g.key)}"><rect class="hl" x="0" y="${y}" width="${W}" height="${rh}" fill="#fff"/><line x1="0" y1="${y+rh}" x2="${W}" y2="${y+rh}" stroke="#d6d6d6"/>`;
-  if(g.dir)s+=glyph(0,ly-15,g.dir);
-  s+=`<text x="${lx}" y="${ly}" font-size="15" font-weight="700" fill="#000">${esc(g.label)}</text><text x="${lx}" y="${ly2}" font-size="12" fill="#464646">${g.sub?esc(g.sub)+' · ':''}${g.con} su ${g.n}</text>`;
-  if(g.con){const a=sx(g.min),b=sx(g.max);s+=`<rect class="band" x="${a}" y="${cy-7}" width="${Math.max(2,b-a)}" height="14"/>`;
-   const m=sx(g.mediana);s+=`<line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`;}
+  if(g.dir)s+=glyph(0,ly-15,g.dir,g.col);
+  if(!g.dir)s+=`<rect x="0" y="${ly-11}" width="12" height="12" fill="${g.col}"/>`;const lx2=g.dir?lx:20;s+=`<text x="${lx2}" y="${ly}" font-size="15" font-weight="700" fill="#000">${esc(g.label)}</text><text x="${lx2}" y="${ly2}" font-size="12" fill="#464646">${g.sub?esc(g.sub)+' · ':''}${g.con} su ${g.n}</text>`;
+  s+=`<rect class="track" x="${sx(0)}" y="${cy-7}" width="${sx(MAXP)-sx(0)}" height="14"/>`;
+  if(g.con){const a=sx(g.min),b=sx(g.max);s+=`<rect x="${a}" y="${cy-7}" width="${Math.max(3,b-a)}" height="14" fill="${g.col}"/>`;
+   const m=sx(g.mediana);s+=`<line class="medw" x1="${m}" y1="${cy-16}" x2="${m}" y2="${cy+16}"/><line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`;}
   placed.forEach(({p,x,k})=>{const yy=cy+(k%2?1:-1)*Math.ceil(k/2)*7.5;s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${yy}" r="3.6" data-n="${esc(p.famiglia)}"><title>${esc(p.famiglia)} · ${eur(p.prezzo)}</title></circle>`});
   s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${g.con?eur(g.min)+' – '+eur(g.max):g.n?'nessun prezzo pubblico':'nessuna famiglia'}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">${g.con?'mediana '+eur(g.mediana):''}</text></g>`;y+=rh});
  el.innerHTML=s+'</svg><div class="tip" id="tip_'+el.id+'"></div>';
@@ -177,13 +184,14 @@ function draw(el,groups,aria){
 function table(tb,groups){
  tb.innerHTML=groups.map(g=>{const ps=g.items.slice().sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
   const list=ps.map(p=>p.prezzo?`<p><span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.famiglia)}</a>`:esc(p.famiglia)}<small>${esc(SRCN[p.fonte]||p.fonte)}${p.tipo==='negozio'?' · prezzo del rivenditore':''}${p.nota?' · '+esc(p.nota):''}</small></span><b>${eur(p.prezzo)}</b></p>`:`<p class="no"><span>${esc(p.famiglia)}<small>nessun prezzo pubblico trovato</small></span><b>—</b></p>`).join('');
-  return `<tr class="p" data-c="${esc(g.key)}"><td><b>${esc(g.label)}</b>${g.sub?`<small class="g" style="display:block;font-size:12px">${esc(g.sub)}</small>`:''}</td><td class="n">${g.n}</td><td class="n">${g.con}</td><td class="n">${eur(g.min)}</td><td class="n">${eur(g.mediana)}</td><td class="n">${eur(g.max)}</td><td class="g">${g.con?esc(g.eco.famiglia)+' · '+esc(g.caro.famiglia):''}</td></tr><tr class="d" hidden data-c="${esc(g.key)}"><td colspan="7"><div class="pl">${list}</div></td></tr>`}).join('');
+  return `<tr class="p" data-c="${esc(g.key)}"><td><b><span class="sw" style="background:${g.col}"></span>${esc(g.label)}</b>${g.sub?`<small class="g" style="display:block;font-size:12px">${esc(g.sub)}</small>`:''}</td><td class="n">${g.n}</td><td class="n">${g.con}</td><td class="n">${eur(g.min)}</td><td class="n">${eur(g.mediana)}</td><td class="n">${eur(g.max)}</td><td class="g">${g.con?esc(g.eco.famiglia)+' · '+esc(g.caro.famiglia):''}</td></tr><tr class="d" hidden data-c="${esc(g.key)}"><td colspan="7"><div class="pl">${list}</div></td></tr>`}).join('');
 }
 function toggle(tbody,c,scroll){tbody.querySelectorAll('tr.p').forEach(r=>{const on=r.dataset.c===c&&!r.classList.contains('open');r.classList.toggle('open',on);r.nextElementSibling.hidden=!on;if(on&&scroll)r.scrollIntoView({behavior:'smooth',block:'start'})})}
 function drawAll(){draw($('chart1'),G1,'Fasce di prezzo Danese per categoria, dal minimo al massimo con la mediana');draw($('chart2'),G2,'Fasce di prezzo Danese per valori del quadrato, dal minimo al massimo con la mediana')}
 function init(d){D=d;
- G1=D.categorie.map(c=>group(c.categoria,c.categoria,'',D.prodotti.filter(p=>p.categoria===c.categoria),null));
- G2=ZONE.map(z=>group(z[0],z[0],z[1],D.prodotti.filter(p=>zona(p)===z[0]),z[2]));
+ const cc=D.categorie.slice().sort((a,b)=>b.n-a.n||a.categoria.localeCompare(b.categoria)),CCOL={};cc.forEach((c,i)=>CCOL[c.categoria]=PAL[i]);
+ G1=D.categorie.map(c=>group(c.categoria,c.categoria,'',D.prodotti.filter(p=>p.categoria===c.categoria),null,CCOL[c.categoria]));
+ G2=ZONE.map(z=>group(z[0],z[0],z[1],D.prodotti.filter(p=>zona(p)===z[0]),z[2],ZCOL[z[0]]));
  const pr=D.prodotti.filter(p=>p.prezzo).map(p=>p.prezzo).sort((a,b)=>a-b);
  const uff=D.prodotti.filter(p=>p.fonte==='onlinestore.danesemilano.com').length;
  $('nums').innerHTML=`<div><b>${pr.length} / ${D.prodotti.length}</b><span>famiglie del catalogo con un prezzo pubblico</span></div><div><b>${eur(pr[0])} – ${eur(pr[pr.length-1])}</b><span>dal più economico al più caro</span></div><div><b>${eur(med(pr))}</b><span>mediana di tutto il catalogo</span></div><div><b>${uff}</b><span>prezzi dal negozio ufficiale Danese, gli altri da rivenditori</span></div>`;
