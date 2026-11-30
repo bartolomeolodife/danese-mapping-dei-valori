@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>economia danese · mapping dei valori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.lead{padding:26px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.lead h1{font:700 32px/36px Archivo,sans-serif;margin:0}
+.lead p{margin:0 0 10px;font-size:16px;line-height:23px;max-width:66ch}
+.lead a,.sec a.u,.note a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
+.idx{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px 0;border-bottom:1px solid var(--ink);font:700 14px/20px Archivo,sans-serif}
+.idx a{color:var(--grey)}
+.sec{border-bottom:1px solid var(--ink);padding:26px 0 30px;scroll-margin-top:10px}
+.sec>h2{font:700 24px/30px Archivo,sans-serif;margin:0 0 6px}
+.sec>h2 span{color:var(--grey);font-weight:400;margin-right:10px}
+.sec>p{margin:0 0 10px;max-width:80ch;font-size:16px;line-height:23px}
+.rl{font:700 11px/16px Archivo,sans-serif;border:1px solid #000;padding:0 4px;margin-right:6px;vertical-align:1px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:18px 0}
+.nums div{padding:12px 14px 12px 0;border-right:1px solid var(--hair)}.nums div+div{padding-left:14px}.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 32px/36px Archivo,sans-serif}
+.nums span{font-size:12px;line-height:17px;color:var(--grey)}
+@media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
+.mtool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:0 0 10px}
+.seg{display:inline-flex;border:1px solid #000}
+.seg button{font:700 13px/18px Archivo,sans-serif;background:#fff;color:#000;border:0;padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid #000}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+.seg button:hover:not([aria-pressed=true]){background:#f2f2f2}
+.mtool .sp{flex:1}
+.mtool .lab{font-size:12px;color:var(--grey);margin-right:-14px}
+.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid #000;height:min(78vh,720px)}
+@media(max-width:866px){.mwrap{grid-template-columns:1fr;height:auto}.mapbox{height:62vh}.mpanel{border-left:0!important;border-top:1px solid #000;max-height:50vh}}
+.mapbox{position:relative;background:#fff;overflow:hidden;min-height:0}
+.mapbox svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.mapbox svg.drag{cursor:grabbing}
+.mapbox .c{fill:#f4f4f4;stroke:#fff;stroke-width:var(--sw,.7px);transition:fill .15s,opacity .2s}
+.mapbox .c.b1{fill:#cbcbcb}.mapbox .c.b2{fill:#a5a5a5}.mapbox .c.b3{fill:#7a7a7a}.mapbox .c.b4{fill:#474747}.mapbox .c.b5{fill:#111}
+.mapbox .c.has{cursor:pointer}
+.mapbox .c.has:hover{stroke:#000;stroke-width:calc(var(--sw,.7px)*2)}
+.mapbox .c.sel{stroke:#000;stroke-width:calc(var(--sw,.7px)*2.6)}
+.mapbox.pts .c{opacity:.38}
+.mapbox.pts .c.sel{opacity:.6}
+.mapbox .pt{fill:#000;stroke:#fff;cursor:pointer}
+.mapbox .pt.mus{fill:#2F5BEA}
+.mapbox .pt.dim{opacity:.15}
+.mapbox .pt:hover{stroke:#000}
+.mapbox .dir{fill:none;stroke:#000}
+.mapbox .zl{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:15px;color:var(--grey);pointer-events:none}
+.mpanel{border-left:1px solid #000;overflow:auto;min-height:0;padding:14px 16px 18px;font-size:13px;line-height:18px}
+.mpanel h3{font:700 20px/24px Archivo,sans-serif;margin:0 0 2px}
+.mpanel .k{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 12px}
+.mpanel .back{font:700 12px/16px Archivo,sans-serif;background:none;border:0;padding:0;margin:0 0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mpanel ol{list-style:none;margin:0;padding:0}
+.mpanel .cr{display:grid;grid-template-columns:minmax(0,1fr) 34px 70px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--hair);cursor:pointer}
+.mpanel .cr:hover{background:#f6f6f6}
+.mpanel .cr b{text-align:right}
+.mpanel .cr i{display:block;height:7px;background:#000}
+.mpanel .sh{padding:7px 0;border-bottom:1px solid var(--hair)}
+.mpanel .sh b{display:block;font-size:13px}
+.mpanel .sh span{color:var(--grey);font-size:12px}
+.mpanel .sh.mus b{color:#2F5BEA}
+.mpanel h4{font:700 11px/16px Archivo,sans-serif;text-transform:uppercase;margin:14px 0 2px;color:#000}
+.mpanel .bd{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;font-size:12px}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:5px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
+#tip b{display:block}
+.leg[hidden]{display:none!important}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;line-height:17px;color:var(--grey);margin:8px 0 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.leg i.sq{border-radius:0;border:1px solid #000}
+.tab{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:14px}
+.tab th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 8px 6px 0}
+.tab td{border-bottom:1px solid var(--hair);padding:7px 8px 7px 0;vertical-align:top}
+.tab td.n{text-align:right;font-weight:700;width:60px}
+.tab .bar{height:10px;background:#000}
+.tab tr.p{cursor:pointer}.tab tr.p:hover td{background:#f6f6f6}
+.tab tr.p td:first-child::before{content:'+ ';font-weight:700}
+.tab tr.p.open td:first-child::before{content:'− '}
+.tab tr.d td{padding:0 0 14px}
+.dl{columns:3 260px;column-gap:24px;font-size:12px;line-height:17px;margin:6px 0 0}
+.dl p{margin:0 0 8px;break-inside:avoid}
+.dl p b{display:block;font-size:13px}
+.dl h4{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:10px 0 6px;break-after:avoid}
+.qb{display:flex;height:14px;border:1px solid var(--ink)}
+.qb span{height:100%}
+.ql{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;line-height:17px;color:var(--grey);margin:10px 0 0}
+.ql i{display:inline-block;width:8px;height:8px;margin-right:4px;border:1px solid #000}
+.bsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:16px}
+.bsg>div{padding:14px 18px 16px 0;border-right:1px solid var(--hair)}.bsg>div+div{padding-left:18px}.bsg>div:last-child{border-right:0}
+.bsg h3{font:700 16px/20px Archivo,sans-serif;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.bsg h3 i{width:10px;height:10px;border-radius:50%}
+.bsg .s{font-size:12px;line-height:16px;color:var(--grey);margin:0 0 10px}
+.bsg .r{margin:0 0 10px}
+.bsg .r p{margin:0 0 3px;font-size:12px;line-height:16px}
+.bsg .v{font:700 14px/20px Archivo,sans-serif;margin:10px 0 4px}
+.bsg .e{font-size:13px;line-height:19px;margin:0}
+@media(max-width:1100px){.bsg{grid-template-columns:1fr 1fr}.bsg>div{padding-left:0!important;border-right:0;border-bottom:1px solid var(--hair)}}
+@media(max-width:592px){.bsg{grid-template-columns:1fr}}
+.rows{margin-top:16px;border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:240px minmax(0,1fr) 230px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:20px}
+.row .y{font-size:12px;color:var(--grey);text-align:right}
+@media(max-width:866px){.row{grid-template-columns:1fr}.row .y{text-align:left}}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:16px}
+.card{border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);padding:12px 12px 14px;display:flex;flex-direction:column;gap:5px}
+.card:nth-child(5n){border-right:0}.card:nth-child(5n+1){padding-left:0}
+.card .ph{aspect-ratio:1/1;background:#f4f4f4;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.card .ph em{position:absolute;top:6px;left:6px;font:700 12px/16px Archivo,sans-serif;font-style:normal;background:#fff;border:1px solid #000;padding:0 5px}
+.card h4{font:700 14px/18px Archivo,sans-serif;margin:2px 0 0}
+.card .m{font-size:12px;line-height:16px;color:var(--grey);margin:0}
+.card .q{font-size:12px;line-height:16px;margin:0}
+.card a.go{font:700 12px/16px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:auto}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding-left:12px!important;border-right:1px solid var(--hair)!important}}
+@media(max-width:592px){.cards{grid-template-columns:1fr 1fr}}
+.more{margin:14px 0 0}
+.more summary{cursor:pointer;font:700 14px/20px Archivo,sans-serif;padding:8px 0;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'+ '}.more[open] summary::before{content:'− '}
+.note{font-size:14px;line-height:21px;max-width:80ch}
+.note li{margin:0 0 8px}
+.src{font-size:12px;line-height:18px;color:var(--grey);padding-left:18px}
+.src a{text-decoration:underline;text-underline-offset:2px}
+
+/* --- prezzi --- */
+@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
+@media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .prow{cursor:pointer}
+.chart .prow:hover .hl{fill:#f4f4f4}
+.chart .pd{fill:#fff;stroke:#000;stroke-width:1.2px;cursor:pointer}
+.chart .pd:hover,.chart .pd.on{fill:#000}
+.chart .track{fill:#e6e6e6}
+.chart .med{stroke:#000;stroke-width:3px}
+.chart .medw{stroke:#fff;stroke-width:7px}
+.sw{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.chart text{font-family:Archivo,Helvetica,sans-serif}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
+.tip b{display:block;font-size:13px}
+.tip img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:6px}
+.tab{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:14px}
+.tab th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 8px 6px 0}
+.tab th.n,.tab td.n{text-align:right}
+.tab td{border-bottom:1px solid var(--hair);padding:7px 8px 7px 0;vertical-align:top}
+.tab td.n{font-weight:700;white-space:nowrap}
+.tab tr.p{cursor:pointer}
+.tab tr.p:hover td{background:#f6f6f6}
+.tab tr.p td:first-child::before{content:'+ ';font-weight:700}
+.tab tr.p.open td:first-child::before{content:'− '}
+.tab tr.d td{padding:0 0 16px;background:#fff!important}
+.tab tr.d[hidden]{display:none}
+.pl{columns:3 250px;column-gap:24px;font-size:13px;line-height:18px;margin:8px 0 0}
+.pl p{margin:0 0 6px;break-inside:avoid;display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.pl p b{white-space:nowrap}
+.pl p.no{color:var(--light)}
+.pl a{text-decoration:underline;text-underline-offset:2px}
+.pl small{display:block;color:var(--grey);font-size:11px;line-height:15px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:12px}
+.notes h3{font:700 16px/22px Archivo,sans-serif;margin:0 0 6px}
+.notes p{margin:0 0 10px;font-size:14px;line-height:20px}
+@media(max-width:866px){.notes{grid-template-columns:1fr}}
+.pnote{font-size:13px;line-height:18px;margin:0 0 4px;max-width:90ch}
+.aree{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start;margin-bottom:8px}
+.aree p{margin:0 0 10px;max-width:80ch;font-size:16px;line-height:23px}
+@media(max-width:700px){.aree{grid-template-columns:1fr}.schema{max-width:260px}}
+.schema svg{display:block;width:100%;height:auto}
+.th3{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:22px 0 0}
+.pdl{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
+/* gerarchia della pagina: parti (prezzi, domanda, rete) e sezioni numerate */
+.part{padding:44px 0 18px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px}
+.part .lab{margin:0 0 4px;color:var(--grey)}
+.part h2{font:700 32px/36px Archivo,sans-serif;margin:0}
+.part p{margin:0;font-size:16px;line-height:23px;max-width:66ch}
+@media(max-width:866px){.part{grid-template-columns:1fr;gap:8px}}
+#pnums{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:866px){#pnums{grid-template-columns:1fr 1fr}}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.brief>div{display:flex;flex-direction:column;padding:16px 18px 18px 0;border-right:1px solid var(--hair)}
+.brief>div+div{padding-left:18px}.brief>div:last-child{border-right:0}
+.brief a.h{font:700 20px/24px Archivo,sans-serif;margin-bottom:4px}
+.brief span{font-size:14px;line-height:20px;color:var(--grey);margin-bottom:10px}
+.brief a:not(.h){font:700 14px/22px Archivo,sans-serif;color:var(--grey)}
+@media(max-width:866px){.brief{grid-template-columns:1fr}.brief>div{border-right:0;border-bottom:1px solid var(--hair);padding-left:0!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
+ <nav class="menu"><a href="index.html">mappe</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="economia.html" aria-current="page">economia danese</a><a href="progetto.html">progetto e fonti</a></nav>
+</header>
+<div class="lead">
+ <h1>Economia Danese</h1>
+ <div><p>Quanto costa Danese, che cosa si vende e dove si compra. La pagina ha tre parti: i <b>prezzi</b> del catalogo, letti per categoria e per valori del quadrato; la <b>domanda</b>, cioè i prodotti più e meno venduti; la <b>rete di vendita</b>, dallo showroom di Milano ai rivenditori nel mondo.</p>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026, classifiche e rivenditori il 28/11/2026. Tutti i dati sono scaricabili in <a href="archivio.html#a-dati">archivio</a>.</p></div>
+</div>
+<div class="brief">
+ <div><a class="h" href="#p-prezzi">Prezzi</a><span>Quanto costa il catalogo: una fascia per tutto, poi per categoria e per area del quadrato dei valori.</span><a href="#tutto">01 tutto il catalogo</a><a href="#fasce">02 per categoria</a><a href="#valori">03 per valori</a><a href="#elenco">04 elenco dei prezzi</a></div>
+ <div><a class="h" href="#p-domanda">Domanda</a><span>Che cosa si vende: catalogo contro più venduti, e quali famiglie restano indietro.</span><a href="#domanda">05 offerta o domanda?</a><a href="#piu">06 i più venduti</a><a href="#meno">07 i meno venduti</a></div>
+ <div><a class="h" href="#p-rete">Rete di vendita</a><span>Dove si compra: vendita diretta, rivenditori e rete Artemide, paese per paese.</span><a href="#rete">08 la rete di vendita</a><a href="#paesi">09 elenco per paese</a></div>
+</div>
+<p class="g" style="font-size:13px;line-height:18px;margin:10px 0 0"><a href="#fonti"><u>10 fonti e limiti</u></a></p>
+
+<div class="part" id="p-prezzi"><div><p class="lab">parte 1</p><h2>Prezzi</h2></div><p>Per ogni famiglia del catalogo Danese 2026 contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro. Ogni fascia usa la stessa scala da 0 a 3.000 €, così le righe si confrontano a colpo d’occhio.</p></div>
+<section class="sec" id="tutto">
+ <h2><span>01</span>Fascia di prezzo di tutto il catalogo</h2>
+ <div class="nums" id="pnums"></div>
+ <p class="g pnote">Ogni riga ha la stessa scala, da 0 a 3.000 €: la fascia grigia è tutto l’intervallo, quella colorata va dal prodotto più economico al più caro della riga, il segno nero è la mediana. La scala è compressa verso l’alto (ogni tacca vale circa il doppio della precedente), altrimenti tutti gli oggetti sotto i 500 € finirebbero schiacciati a sinistra.</p>
+ <div class="chart" id="chart0"></div>
+</section>
+<section class="sec" id="fasce">
+ <h2><span>02</span>Fasce di prezzo per categoria</h2>
+ <p class="g pnote">Stessa scala della fascia qui sopra. Clic su una riga per l’elenco dei prodotti.</p>
+ <div class="chart" id="chart1"></div>
+</section>
+<section class="sec" id="valori">
+ <h2><span>03</span>Fasce di prezzo per valori</h2>
+ <div class="aree">
+  <div><p><span class="rl">L</span>Gli stessi prodotti, divisi secondo dove stanno sul quadrato dei valori (x = L − C, y = U − P, come nella pagina <a class="u" href="index.html#danese">mappe</a>). Il quadrato di 7 × 7 caselle è diviso in nove aree, e ogni prodotto sta in una sola:</p>
+  <p>il <b>centro</b>, le 3 × 3 caselle intorno all’origine, dove nessun valore prevale;<br>quattro aree larghe tre caselle lungo i semiassi, una per <b>valore</b>: utopica in alto, ludica a destra, pratica in basso, critica a sinistra;<br>quattro angoli di 2 × 2 caselle, i <b>quadranti</b>, dove due valori sono forti insieme: missione, progetto, informazione, euforia.</p></div>
+  <div class="schema" id="schema"></div>
+ </div>
+ <div class="chart" id="chart2"></div>
+ <p id="lettura" style="margin-top:16px"></p>
+</section>
+<section class="sec" id="elenco">
+ <h2><span>04</span>Elenco dei prezzi</h2>
+ <p>Clic su una riga per vedere tutte le famiglie, dalla più economica alla più cara, con la fonte del prezzo. In grigio le famiglie di cui non abbiamo trovato un prezzo pubblico.</p>
+ <h3 class="th3">per categoria</h3>
+ <table class="tab" id="tab1"><thead><tr><th>categoria</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n">min</th><th class="n">mediana</th><th class="n">max</th><th>più economico · più caro</th></tr></thead><tbody></tbody></table>
+ <h3 class="th3">per valori</h3>
+ <table class="tab" id="tab2"><thead><tr><th>valore</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n">min</th><th class="n">mediana</th><th class="n">max</th><th>più economico · più caro</th></tr></thead><tbody></tbody></table>
+ <a class="pdl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
+</section>
+
+<div class="part" id="p-domanda"><div><p class="lab">parte 2</p><h2>Domanda</h2></div><p>Le mappe misurano l’offerta, cioè tutto il catalogo. Qui guardiamo che cosa si compra davvero, con l’unico dato pubblico prodotto per prodotto: le classifiche «più venduti» dei negozi online.</p></div>
+<section class="sec" id="domanda">
+ <h2><span>05</span>Offerta o domanda?</h2>
+ <p>Le mappe del sito misurano l’<b>offerta</b>: tutto il catalogo di ogni azienda. Qui misuriamo la <b>domanda</b>. Sui negozi online di Seletti, Design House Stockholm, Alessi e Danese (tutti su Shopify) i prodotti si possono ordinare per «più venduti»: abbiamo preso i primi 50 prodotti diversi (una famiglia per riga, come sulla mappa) e li abbiamo confrontati con il catalogo intero. Se i più venduti stanno in euforia più della media del catalogo, la tesi passa dall’offerta alla domanda: sono i clienti a chiedere euforia.</p>
+ <div class="bsg" id="bsg"></div>
+ <div class="ql" id="ql"></div>
+ <p style="margin-top:18px" id="readbs"></p>
+</section>
+<section class="sec" id="piu">
+ <h2><span>06</span>Danese: i più venduti</h2>
+ <p><span class="rl">R</span>Danese non pubblica le vendite per prodotto e non ha un bilancio separato (fa parte del gruppo Artemide). Per questo abbiamo messo insieme tre classifiche «più venduti» di negozi online diversi: il negozio ufficiale Danese, Connox (Germania, uno dei rivenditori dell’elenco) e Design Republic (Italia). Per ogni famiglia calcoliamo un <b>indice di vendita</b> da 0 a 100 (100 = primo in ogni classifica in cui compare); qui sotto le prime 20 famiglie che compaiono in almeno due classifiche.</p>
+ <div class="rows" id="srows"></div>
+ <div class="cards" id="topcards"></div>
+ <p style="margin-top:18px" id="readtop"></p>
+ <details class="more"><summary>classifica completa delle tre fonti (<span id="nall"></span> famiglie)</summary><table class="tab" id="rtab"></table></details>
+</section>
+<section class="sec" id="meno">
+ <h2><span>07</span>Danese: i meno venduti</h2>
+ <p><span class="rl">R</span>Due modi di essere «poco venduti». La <b>coda</b>: famiglie che sono solo nel negozio ufficiale e stanno nell’ultimo quarto della sua classifica. Il <b>fuori dalle classifiche</b>: famiglie del catalogo che non compaiono in nessuna delle tre classifiche online, perché non sono vendute online (arredi, contract, pezzi su richiesta) o perché non sono disponibili.</p>
+ <div class="cards" id="lowcards"></div>
+ <p style="margin-top:18px" id="readlow"></p>
+ <details class="more"><summary>le <span id="nnever"></span> famiglie fuori dalle classifiche, per quadrante</summary><div class="dl" id="never"></div></details>
+</section>
+
+<div class="part" id="p-rete"><div><p class="lab">parte 3</p><h2>Rete di vendita</h2></div><p>Dove si compra Danese: la vendita diretta (showroom di Milano e negozio online) e tutti i rivenditori, agenti e sedi Artemide elencati sul sito Danese.</p></div>
+<section class="sec" id="rete">
+ <h2><span>08</span>La rete di vendita</h2>
+ <p><span class="rl">R</span>Danese vende in modo diretto in due posti: lo showroom di Piazza San Nazaro in Brolo 15 a Milano e il negozio online <a class="u" href="https://onlinestore.danesemilano.com" target="_blank" rel="noopener">onlinestore.danesemilano.com</a>. Tutto il resto passa per rivenditori, agenti e la rete del gruppo Artemide, elencati nella pagina <a class="u" href="https://www.danesemilano.com/it/contacts" target="_blank" rel="noopener">contatti</a> del sito Danese, paese per paese e, per l’Italia, regione per regione.</p>
+ <div class="nums" id="nums"></div>
+ <div class="mtool">
+  <div class="seg" id="vseg"><button data-v="eu" aria-pressed="true">europa</button><button data-v="world" aria-pressed="false">mondo</button></div>
+  <div class="seg" id="lseg"><button data-l="0" aria-pressed="true">paesi</button><button data-l="1" aria-pressed="false">punti vendita</button></div>
+  <span class="sp"></span>
+  <div class="seg" id="zseg"><button data-z="out" aria-label="riduci">−</button><button data-z="in" aria-label="ingrandisci">+</button><button data-z="reset">tutto</button></div>
+ </div>
+ <div class="mwrap"><div class="mapbox" id="mapbox"><div id="tip"></div></div><aside class="mpanel" id="mpanel" aria-live="polite"></aside></div>
+ <div class="leg" id="leg"></div>
+ <p class="g" style="font-size:12px;margin-top:6px">Clic su un paese per vederne i punti vendita. Rotella o pizzico per lo zoom, trascina per spostarti. Punti posizionati per città (Italia: capoluogo di provincia indicato dal sito; musei: indirizzo esatto). I contatti senza indirizzo, quasi tutti agenti o distributori di area, sono nell’elenco del paese ma non sulla mappa.</p>
+ <p style="margin-top:16px" id="readnet"></p>
+</section>
+<section class="sec" id="paesi">
+ <h2><span>09</span>Elenco per paese</h2>
+ <p>Clic su un paese per vedere tutti i nomi, indirizzi e contatti. Per l’Italia l’elenco è diviso per regione e provincia, come sul sito Danese. File completo: <a class="u" href="dati/danese_rivenditori.csv" download>danese_rivenditori.csv</a>.</p>
+ <table class="tab" id="ctab"></table>
+</section>
+
+<section class="sec" id="fonti"><span id="limiti"></span>
+ <h2><span>10</span>Fonti e limiti</h2>
+ <h3 class="th3">prezzi</h3>
+ <div class="notes">
+  <div><h3>Da dove vengono i prezzi</h3>
+  <p>Prima fonte il negozio ufficiale, onlinestore.danesemilano.com (prezzo di listino in Italia). Per le famiglie che lì non ci sono: il prezzo pieno «invece di» di shop.mohd.it, che coincide con il listino Danese su tutti i prodotti in comune; il prezzo di listino di agati.it per le lampade prodotte da Artemide.</p>
+  <p>Per arredi e librerie che nessuno dei due vende: designrepublic.com e ambientedirect.com, segnati come «prezzo del rivenditore».</p></div>
+  <div><h3>Quanto sono confrontabili</h3>
+  <p>Sui prodotti in comune Design Republic costa in media circa il 2% meno del listino, AmbienteDirect circa il 5% più. Abbastanza per leggere le fasce, non per confrontare due prodotti vicini.</p>
+  <p>Itka Table ha solo un prezzo consigliato irlandese (lights.ie): l’abbiamo tenuto e segnato. Black Friday: dove un negozio mostra uno sconto abbiamo preso il prezzo pieno.</p></div>
+  <div><h3>Cosa manca</h3>
+  <p id="missing"></p>
+  <p>Mancano soprattutto gli arredi da contract (Bincan, Familia, transenne, leggio), i pezzi su richiesta e alcune novità 2025–2026 non ancora vendute online. Per Sedute e tavoli il prezzo c’è solo per 5 famiglie su 12: quella fascia è la meno affidabile. Il listino completo si può chiedere allo showroom Danese di Milano.</p></div>
+ </div>
+ <h3 class="th3">vendite e rete</h3>
+ <ul class="note">
+  <li><b>Nessun report pubblico per prodotto.</b> Abbiamo cercato bilanci, comunicati e articoli: Danese non pubblica dati di vendita per prodotto. Il gruppo Artemide pubblica il fatturato complessivo, che non separa Danese. Le classifiche «più venduti» dei negozi sono l’unico dato di domanda prodotto per prodotto che si può verificare.</li>
+  <li><b>Le classifiche non hanno un periodo dichiarato.</b> Shopify ordina per vendite ma non dice su quanti mesi; ogni negozio vede solo i propri clienti. Per questo ne usiamo tre e diamo peso alle famiglie che compaiono in più di una.</li>
+  <li><b>Una classifica dice l’ordine, non le quantità.</b> Il primo può vendere dieci volte il decimo o poco di più: non lo sappiamo.</li>
+  <li><b>La rete di vendita è quella dichiarata da Danese</b> sul proprio sito il 28/11/2026. Alcuni negozi vendono Danese senza essere in elenco (per esempio Design Republic e Artemest), altri in elenco potrebbero non averlo più a scaffale.</li>
+  <li><b>Il catalogo cambia di direzione artistica.</b> Ron Gilad è stato direttore artistico nel 2017–2018, Giulio Iacchetti dal 2019 (<a href="https://danesemilano.com/en/manifesto" target="_blank" rel="noopener">danesemilano.com, manifesto</a>).</li>
+ </ul>
+ <ol class="src" id="src"></ol>
+</section>
+
+<footer>
+ <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
+ <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
+ <div><p><b>Fonti</b></p><p>Prezzi: onlinestore.danesemilano.com, shop.mohd.it, agati.it, designrepublic.com, ambientedirect.com, lights.ie (30/11/2026). Vendite e rete: danesemilano.com/contacts, classifiche «più venduti» di onlinestore.danesemilano.com, connox.com, designrepublic.com, seletti.it, designhousestockholm.com, alessi.com (28/11/2026). Confini dei paesi: Natural Earth (world-atlas).</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano. Foto dei prodotti dalle schede di danesemilano.com. I prezzi valgono alla data della rilevazione.</p></div>
+</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d).replace('.',',');
+const pct=v=>String(v).replace('.',',')+'%';
+const QN=['missione','progetto','informazione','euforia','asse'],QL=['missione','progetto','informazione','euforia','sugli assi'],QC=['#000','#7a7a7a','#bdbdbd','#e4e4e4','#fff'];
+const qbar=d=>`<div class="qb">${QN.map((q,i)=>d[q]?`<span style="width:${d[q]}%;background:${QC[i]}" title="${QL[i]} ${pct(d[q])}"></span>`:'').join('')}</div>`;
+const ISO={IT:380,DE:276,CH:756,FR:250,GB:826,PT:620,DK:208,AT:40,SE:752,CZ:203,AU:36,HR:191,HK:344,NL:528,NO:578,US:840,SK:703,CA:124,FI:246,CL:152,KR:410,JP:392,IS:352,PL:616,RO:642,QA:634,SG:702,SI:705,SM:674,ES:724,TW:158,BE:56,EE:233,LV:428,LT:440,BG:100,HU:348};
+let M,G;
+Promise.all([fetch('mercato.json',{cache:'no-cache'}).then(r=>r.json()),fetch('mercato-geo.json').then(r=>r.json())]).then(([m,g])=>{M=m;G=g;init()}).catch(()=>{$('mapbox').innerHTML='<p style="padding:20px">Dati non caricati.</p>'});
+
+function init(){
+ const D=M.dealers,shops=D.filter(o=>o.tipo==='rivenditore'||o.tipo==='rete Artemide');
+ const byC={};D.forEach(o=>{(byC[o.paese]=byC[o.paese]||[]).push(o)});
+ const C=Object.keys(byC),it=D.filter(o=>o.paese==='Italia').length,eu=D.filter(o=>o.continente==='Europa').length;
+ const cont={};D.forEach(o=>cont[o.continente]=(cont[o.continente]||0)+1);
+ $('nums').innerHTML=[[D.length,'contatti di vendita elencati da Danese'],[C.length,'paesi'],[pct(Math.round(1000*eu/D.length)/10),'in Europa'],[pct(Math.round(1000*it/D.length)/10),'in Italia ('+it+')'],['2','canali diretti: showroom di Milano e negozio online']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ const top=Object.entries(byC).sort((a,b)=>b[1].length-a[1].length);
+ const out=Object.entries(cont).filter(([k])=>k!=='Europa').map(([k,v])=>k+' '+v).join(', ');
+ $('readnet').innerHTML=`<span class="rl">L</span>Danese è un marchio europeo, anzi italo-tedesco-svizzero: Italia, Germania, Svizzera e Francia da sole fanno ${top.slice(0,4).reduce((a,b)=>a+b[1].length,0)} contatti su ${D.length}. Fuori dall’Europa la presenza è puntiforme (${out}) e passa quasi sempre per il gruppo Artemide, che in Nord America è distributore esclusivo del marchio (<a class="u" href="https://artemide.net/en/pressroom/introducing-danese-milano" target="_blank" rel="noopener">artemide.net</a>). I rivenditori sono negozi di arredamento e di design, bookshop di tre musei (Tate Britain e Design Museum a Londra, MAKK di Colonia) e grandi negozi online come Connox e AmbienteDirect: il canale di un oggetto da regalo d’autore più che di un arredo.`;
+ mapInit(byC);
+ countries(byC);demand();danese();sources();
+}
+function mapInit(byC){
+ const BIN=n=>n>=50?5:n>=15?4:n>=5?3:n>=2?2:1, BL=['1','2–4','5–14','15–49','50 e oltre'], BC=['#cbcbcb','#a5a5a5','#7a7a7a','#474747','#111'];
+ const byId={};Object.entries(byC).forEach(([p,L])=>byId[ISO[L[0].iso]]={paese:p,L});
+ let view='eu',pts=false,sel=null,vb,g,svg,anim=null;
+ const box=$('mapbox'),tip=$('tip'),panel=$('mpanel');
+ const leg=()=>{$('leg').innerHTML=`<span><b style="color:#000">contatti di vendita per paese</b></span>`+BL.map((l,i)=>`<span><i class="sq" style="background:${BC[i]};border-color:${BC[i]}"></i>${l}</span>`).join('')+(pts?`<span style="margin-left:12px"><i style="background:#000"></i>punto vendita (area = numero nella città)</span><span><i style="background:#2F5BEA"></i>bookshop di museo</span><span><i style="background:#fff;border:2px solid #000"></i>showroom Danese, Milano</span>`:'')};
+ function draw(){
+  g=G[view];vb=[0,0,g.W,g.H];
+  let h=`<svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMidYMid meet"><g>`;
+  h+=g.paths.map(p=>{const c=byId[p.id];return `<path class="c${c?' has b'+BIN(c.L.length):''}${sel===p.id?' sel':''}" data-id="${p.id}" d="${p.d}"/>`}).join('');
+  if(pts){
+   const P=M.punti.map((p,i)=>({p,i,xy:g.pts[i]})).filter(o=>o.xy).sort((a,b)=>(!!a.p.museo-!!b.p.museo)||b.p.n-a.p.n);
+   h+=P.map(o=>`<circle class="pt${o.p.museo?' mus':''}${sel&&ISO[isoOf(o.p.paese)]!==sel?' dim':''}" cx="${o.xy[0]}" cy="${o.xy[1]}" data-r="${(Math.sqrt(o.p.n)*2.2*(o.p.museo?1.3:1)+1.2).toFixed(2)}" data-i="${o.i}"/>`).join('');
+   if(g.dir)h+=`<circle class="dir" cx="${g.dir[0]}" cy="${g.dir[1]}" data-r="7"/>`;
+  }
+  h+='</g></svg><div class="zl">'+(view==='eu'?'Europa · proiezione conica conforme':'Mondo · proiezione Natural Earth')+'</div>';
+  box.innerHTML=h;box.appendChild(tip);box.classList.toggle('pts',pts);svg=box.querySelector('svg');bind();apply();leg();
+ }
+ const isoOf=p=>{const o=M.dealers.find(d=>d.paese===p);return o&&o.iso};
+ function apply(){svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));const z=g.W/vb[2];
+  svg.style.setProperty('--sw',(.7/z)+'px');const f=1/Math.pow(z,.7);
+  svg.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',(+c.dataset.r*f).toFixed(2));c.style.strokeWidth=(c.classList.contains('dir')?2.4:.8)/z})}
+ const clamp=v=>{const w=Math.min(g.W,Math.max(g.W/24,v[2])),h=w*g.H/g.W;return [Math.min(Math.max(v[0],-w*.3),g.W-w*.7),Math.min(Math.max(v[1],-h*.3),g.H-h*.7),w,h]};
+ function animTo(t){t=clamp(t);cancelAnimationFrame(anim);const s0=vb.slice(),t0=performance.now();
+  const st=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);vb=s0.map((v,i)=>v+(t[i]-v)*e);apply();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ function zoomAt(fx,fy,m){const nw=vb[2]/m;vb=clamp([vb[0]+(vb[2]-nw)*fx,vb[1]+(vb[3]-nw*g.H/g.W)*fy,nw,nw*g.H/g.W]);apply()}
+ const rel=e=>{const r=svg.getBoundingClientRect(),sc=Math.min(r.width/g.W,r.height/g.H),ox=(r.width-g.W*sc)/2,oy=(r.height-g.H*sc)/2;return [Math.min(1,Math.max(0,(e.clientX-r.left-ox)/(g.W*sc))),Math.min(1,Math.max(0,(e.clientY-r.top-oy)/(g.H*sc)))]};
+ function focus(id){const el=svg.querySelector(`path[data-id="${id}"]`);if(!el)return;
+  // largest sub-polygon bbox: use getBBox of whole, but for countries with far islands (FR, NO, US) clip to main part via points
+  let b=el.getBBox();const c=byId[id];
+  const ps=c?M.punti.map((p,i)=>p.paese===c.paese?g.pts[i]:null).filter(Boolean):[];
+  if(ps.length>=1&&(b.width>g.W*.25||b.height>g.H*.25)){const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);b={x:x0,y:y0,width:Math.max(x1-x0,g.W*.06),height:Math.max(y1-y0,g.H*.06)}}
+  const pad=.18,w0=b.width*(1+pad*2),h0=b.height*(1+pad*2),ar=g.W/g.H;let w=Math.max(w0,h0*ar);const h=w/ar;
+  animTo([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h])}
+ function select(id,zoom=true){
+  const c=byId[id];if(!c)return;
+  if(view==='world'&&c.L[0].continente==='Europa'){view='eu';setSeg('vseg','eu');sel=id;draw();}
+  else{sel=id;svg.querySelectorAll('path.c').forEach(p=>p.classList.toggle('sel',+p.dataset.id===id));svg.querySelectorAll('circle.pt').forEach(ci=>ci.classList.toggle('dim',M.punti[+ci.dataset.i].paese!==c.paese))}
+  if(zoom)focus(id);showCountry(c)}
+ function clear(){sel=null;svg.querySelectorAll('.sel').forEach(p=>p.classList.remove('sel'));svg.querySelectorAll('.dim').forEach(p=>p.classList.remove('dim'));animTo([0,0,g.W,g.H]);showAll()}
+ function showAll(){const R=Object.values(byId).sort((a,b)=>b.L.length-a.L.length),mx=R[0].L.length;const mus=M.dealers.filter(o=>o.museo).length;
+  panel.innerHTML=`<h3>${M.dealers.length} contatti</h3><p class="k">in ${Object.keys(byC).length} paesi · clic su un paese della lista o della mappa${mus?` · <span style="color:#2F5BEA">${mus} bookshop di museo</span>`:''}</p><ol>`+
+  Object.entries(byC).sort((a,b)=>b[1].length-a[1].length).map(([p,L])=>`<li class="cr" data-iso="${ISO[L[0].iso]}" data-p="${esc(p)}"><span>${esc(p)}${L.some(o=>o.museo)?' <span style="color:#2F5BEA">●</span>':''}</span><b>${L.length}</b><span><i style="width:${Math.max(3,100*Math.sqrt(L.length/mx))}%"></i></span></li>`).join('')+'</ol>';
+  panel.querySelectorAll('.cr').forEach(li=>li.onclick=()=>{const id=+li.dataset.iso;if(byId[id]&&svg.querySelector(`path[data-id="${id}"]`))select(id);else showCountry({paese:li.dataset.p,L:byC[li.dataset.p]})});panel.scrollTop=0}
+ function showCountry(c){const L=c.L,cnt=t=>L.filter(o=>o.tipo===t).length,sh=cnt('rivenditore'),ar=cnt('rete Artemide'),dc=cnt('contatto commerciale Danese'),ag=L.length-sh-ar-dc,mus=L.filter(o=>o.museo);
+  const item=o=>`<div class="sh${o.museo?' mus':''}"><b>${esc(o.nome)}</b><span>${esc(o.citta||o.provincia||'')}${o.museo?' · bookshop di museo: '+esc(o.museo):''}${o.tipo!=='rivenditore'?' · '+esc(o.tipo):''}</span></div>`;
+  let body;if(c.paese==='Italia'){const R={};L.forEach(o=>{(R[o.regione]=R[o.regione]||[]).push(o)});body=`<div class="sh"><b>Danese Milano showroom</b><span>Milano · vendita diretta</span></div>`+Object.entries(R).sort((a,b)=>b[1].length-a[1].length).map(([r,l])=>`<h4>${esc(r)} · ${l.length}</h4>`+l.sort((a,b)=>(a.provincia||'').localeCompare(b.provincia||'')).map(o=>item({...o,citta:o.provincia})).join('')).join('')}
+  else body=L.slice().sort((a,b)=>(!!b.museo-!!a.museo)||(a.citta||'zz').localeCompare(b.citta||'zz')).map(item).join('');
+  panel.innerHTML=`<button class="back" id="pback">← tutti i paesi</button><h3>${esc(c.paese)}</h3><p class="k">${L.length} contatti di vendita</p><div class="bd">${[sh?`<span><b>${sh}</b> rivenditori</span>`:'',ar?`<span><b>${ar}</b> rete Artemide</span>`:'',ag?`<span><b>${ag}</b> agenti o distributori</span>`:'',dc?`<span><b>${dc}</b> contatto Danese</span>`:'',mus.length?`<span style="color:#2F5BEA"><b>${mus.length}</b> bookshop di museo</span>`:''].join('')}</div>${body}`;
+  $('pback').onclick=clear;panel.scrollTop=0}
+ function bind(){
+  svg.addEventListener('wheel',e=>{e.preventDefault();const [fx,fy]=rel(e);zoomAt(fx,fy,Math.exp(-e.deltaY*.0022))},{passive:false});
+  svg.addEventListener('dblclick',e=>{const [fx,fy]=rel(e);zoomAt(fx,fy,2)});
+  const ptr=new Map();let last=null,pinch=null,moved=0;
+  svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];moved=0;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  svg.addEventListener('pointermove',e=>{
+   if(!ptr.has(e.pointerId)){hover(e);return}
+   ptr.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect(),sc=Math.min(r.width/g.W,r.height/g.H)*g.W/vb[2];
+   if(ptr.size===2&&pinch){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const [fx,fy]=rel({clientX:(a[0]+b[0])/2,clientY:(a[1]+b[1])/2});zoomAt(fx,fy,d/pinch);pinch=d;return}
+   const dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<4)return;
+   if(!svg.classList.contains('drag')){svg.classList.add('drag');svg.setPointerCapture(e.pointerId)}
+   vb=clamp([vb[0]-dx/sc,vb[1]-dy/sc,vb[2],vb[3]]);last=[e.clientX,e.clientY];apply();tip.style.display='none'});
+  const up=e=>{const wasDrag=svg.classList.contains('drag');ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)svg.classList.remove('drag');
+   if(!wasDrag&&moved<4&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest('path.c.has');const pt=t&&t.closest('circle.pt');
+    if(pt){const pp=M.punti[+pt.dataset.i];const id=ISO[isoOf(pp.paese)];if(byId[id])select(id,sel!==id)}else if(c)select(+c.dataset.id);else if(sel)clear()}};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('pointerleave',()=>tip.style.display='none');
+ }
+ function hover(e){const t=e.target,r=box.getBoundingClientRect();let h='';
+  if(t.matches('circle.pt')){const p=M.punti[+t.dataset.i];h=`<b>${esc(p.citta)} · ${p.n}</b>${p.museo?'<span style="color:#2F5BEA">bookshop di museo: '+esc(p.museo.join(', '))+'</span><br>':''}${p.nomi.slice(0,8).map(esc).join('<br>')}${p.nomi.length>8?'<br>…':''}`}
+  else if(t.matches('circle.dir'))h='<b>Danese Milano showroom</b>Piazza S. Nazaro in Brolo 15 · vendita diretta';
+  else if(t.matches('path.c.has')){const c=byId[+t.dataset.id];h=`<b>${esc(c.paese)} · ${c.L.length}</b>clic per i punti vendita`}
+  else if(t.matches('path.c')){h='';}
+  if(!h){tip.style.display='none';return}
+  tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-270)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}
+ const setSeg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v||b.dataset.l)===String(v)));
+ $('vseg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===view)return;view=b.dataset.v;setSeg('vseg',view);const s0=sel;draw();if(s0&&svg.querySelector(`path[data-id="${s0}"]`))focus(s0)};
+ $('lseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pts=b.dataset.l==='1';setSeg('lseg',b.dataset.l);const v0=vb.slice();draw();vb=v0;apply()};
+ $('zseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='reset'){animTo([0,0,g.W,g.H]);return}const m=z==='in'?1.7:1/1.7,nw=vb[2]/m,nh=nw*g.H/g.W;animTo([vb[0]+(vb[2]-nw)/2,vb[1]+(vb[3]-nh)/2,nw,nh])};
+ draw();showAll();
+}
+function countries(byC){
+ const rows=Object.entries(byC).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])),mx=rows[0][1].length;
+ const dl=L=>L.map(o=>`<p><b>${esc(o.nome)}</b>${esc(o.indirizzo||'')}${o.indirizzo?'<br>':''}${o.tipo!=='rivenditore'?'<i>'+esc(o.tipo)+'</i><br>':''}${o.museo?'<i style="color:#2F5BEA">bookshop di museo · '+esc(o.museo)+'</i><br>':''}${esc(o.telefono?'tel. '+o.telefono:'')}${o.telefono&&o.email?' · ':''}${esc(o.email||'')}</p>`).join('');
+ const detail=(p,L)=>{if(p!=='Italia')return dl(L);const R={};L.forEach(o=>{(R[o.regione]=R[o.regione]||[]).push(o)});
+  return Object.entries(R).sort((a,b)=>b[1].length-a[1].length).map(([r,l])=>`<h4>${esc(r)} · ${l.length}</h4>`+dl(l.sort((a,b)=>a.provincia.localeCompare(b.provincia)).map(o=>({...o,indirizzo:(o.provincia?o.provincia+' — ':'')+(o.indirizzo||'')})))).join('')};
+ $('ctab').innerHTML=`<tr><th>paese</th><th>continente</th><th style="text-align:right">contatti</th><th style="width:40%"></th><th>di cui</th></tr>`+rows.map(([p,L],i)=>{
+  const c=t=>L.filter(o=>o.tipo===t).length,sh=c('rivenditore'),ar=c('rete Artemide'),dc=c('contatto commerciale Danese'),ag=L.length-sh-ar-dc;
+  const parts=[sh?sh+(sh>1?' rivenditori':' rivenditore'):'',ar?ar+' rete Artemide':'',ag?ag+(ag>1?' agenti o distributori':' agente o distributore')+' senza indirizzo':'',dc?'contatto commerciale diretto Danese (sales@danesemilano.com)':'',L.filter(o=>o.museo).length?'<span style="color:#2F5BEA">'+L.filter(o=>o.museo).length+' in bookshop di museo</span>':''].filter(Boolean).join(', ');
+  return `<tr class="p" data-i="${i}"><td>${esc(p)}</td><td class="g">${esc(L[0].continente)}</td><td class="n">${L.length}</td><td><div class="bar" style="width:${100*L.length/mx}%"></div></td><td class="g">${parts}</td></tr><tr class="d" hidden><td colspan="5"><div class="dl">${detail(p,L)}</div></td></tr>`}).join('');
+ $('ctab').onclick=e=>{const r=e.target.closest('tr.p');if(!r)return;const d=r.nextElementSibling;d.hidden=!d.hidden;r.classList.toggle('open',!d.hidden)};
+}
+function demand(){
+ const N={seletti:['Seletti','#E4007C'],dhs:['Design House Stockholm','#1E7FD8'],alessi:['Alessi','#D62828'],danese:['Danese','#000']};
+ const ord=['seletti','dhs','alessi','danese'];
+ $('bsg').innerHTML=ord.map(k=>{const b=M.bs[k],de=b.top_pct.euforia||0,dc=b.cat.euforia||0,dy=b.bar_top[1]-b.bar_cat[1];
+  const df=de-dc,pass=df>1?'la domanda conferma':df<-1?'la domanda non conferma':'domanda e offerta pari';
+  const host=b.fonte.split('/')[2].replace('www.','');
+  return `<div><h3><i style="background:${N[k][1]}"></i>${N[k][0]}</h3><p class="s">catalogo ${b.n} · primi ${b.m} su <a class="u" href="${esc(b.fonte)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(host)}</a></p>
+  <div class="r"><p>catalogo · euforia <b>${pct(dc)}</b></p>${qbar(b.cat)}</div>
+  <div class="r"><p>più venduti · euforia <b>${pct(de)}</b></p>${qbar(b.top_pct)}</div>
+  <p class="s">baricentro y: catalogo ${fmt(b.bar_cat[1],2)} → più venduti ${fmt(b.bar_top[1],2)}</p>
+  <p class="v">${pass} (${fmt(df)} punti)</p>
+  <p class="e">${{seletti:'Il catalogo è per più di metà in euforia (57%); tra i più venduti l’euforia crolla al 26% e oltre metà sta sull’asse (55%), con il progetto che sale dal 7% al 19%. Il baricentro sale da −0,67 a −0,06: chi compra Seletti sceglie i pezzi più “d’autore”.',dhs:'L’euforia è la stessa nel catalogo e tra i più venduti (44%); il progetto sale dall’11% al 16% e il baricentro sale un po’ (da −1,45 a −1,26). La domanda segue l’offerta.',alessi:'I più venduti sono più euforici del catalogo (72% contro 59%): è il caso in cui la tesi passa davvero alla domanda. Attenzione: i voti Alessi sono ancora di prima versione, per tipo di oggetto.',danese:'I più venduti sono meno euforici del catalogo e quasi metà sta in progetto (46% contro 28%): chi compra Danese compra il pezzo utopico, d’autore.'}[k]}</p></div>`}).join('');
+ $('ql').innerHTML=QL.map((q,i)=>`<span><i style="background:${QC[i]}"></i>${q}</span>`).join('');
+ $('readbs').innerHTML=`<span class="rl">L</span>La tesi passa alla domanda solo per Alessi, che però ha ancora voti di prima versione, dati per tipo di oggetto. Per Design House Stockholm l’euforia è uguale tra catalogo e più venduti. Per Seletti e per Danese succede il contrario: i clienti comprano più in alto sulla mappa di quanto l’azienda offra, e per Seletti lo scarto è il più forte (−31 punti di euforia). Per Danese il dato è netto: il baricentro dei più venduti sale da ${fmt(M.bs.danese.bar_cat[1],2)} a ${fmt(M.bs.danese.bar_top[1],2)}, quasi sull’asse orizzontale. La domanda chiede a Danese i valori utopici del progetto, non l’euforia.`;
+}
+function danese(){
+ const R=M.rank,S=R.stat,F=Object.keys(R.fonti),FN={'onlinestore.danesemilano.com':'Danese','connox.com':'Connox','designrepublic.com':'Design Republic'};
+ const row=(t,s)=>`<div class="row"><div><b>${t}</b><br><span class="g" style="font-size:12px">${s.n} famiglie</span></div>${qbar(s.dist)}<div class="y">progetto ${pct(s.dist.progetto)} · euforia ${pct(s.dist.euforia)}<br>baricentro y ${fmt(s.bar[1],2)}</div></div>`;
+ $('srows').innerHTML=row('catalogo Danese oggi',S.catalogo)+row('primi 20 per indice di vendita',S.top20_consenso)+row('tutte le famiglie in classifica',S.in_classifica)+row('coda (meno vendute online)',S.coda)+row('fuori da tutte le classifiche',S.mai_in_classifica);
+ const byN={};R.righe.forEach(r=>byN[r.famiglia]=r);
+ const xy=v=>{const [U,P,C,L]=v.split('').map(Number);return [L-C,U-P]};
+ const card=(r,lab)=>{const p=xy(r.v);return `<article class="card"><div class="ph">${r.p?`<img src="${esc(r.p)}" alt="${esc(r.famiglia)}" loading="lazy" referrerpolicy="no-referrer">`:''}<em>${lab}</em></div><h4>${esc(r.famiglia)}</h4>
+  <p class="m">${F.filter(f=>r.fonti[f]).map(f=>`${FN[f]} ${r.fonti[f].pos}/${r.fonti[f].su}`).join(' · ')}</p>
+  <p class="q">indice ${String(r.indice).replace('.',',')} · <b>${QL[QN.indexOf(r.q)]}</b> (x ${fmt(p[0],0)}, y ${fmt(p[1],0)})</p>
+  <a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">scheda su danesemilano.com ↗</a></article>`};
+ $('topcards').innerHTML=S.top20_consenso.famiglie.map((n,i)=>card(byN[n],i+1)).join('');
+ $('readtop').innerHTML=`<span class="rl">L</span>I più venduti sono quasi tutti di Enzo Mari e Bruno Munari (18 su 20, contro il 46% del catalogo): i calendari Timor e Formosa, il posacenere Cubo, gli oggetti da scrivania (Flores, Sumatra, Ameland, Ellice, Maiorca) e soprattutto le serigrafie della Serie della Natura, che da sole sono 9 dei primi 20. Sono oggetti piccoli, sotto i 200 € per la scrivania e tra 150 e 450 € per le stampe: il regalo d’autore. Metà sta in progetto, nessuno in missione e uno solo in euforia (Flores). Il nuovo catalogo dal 2017 compare una volta sola.`;
+ $('nall').textContent=R.righe.length;
+ $('rtab').innerHTML=`<tr><th>#</th><th>famiglia</th><th>quadrante</th><th style="text-align:right">indice</th>${F.map(f=>`<th>${FN[f]}</th>`).join('')}</tr>`+R.righe.slice().sort((a,b)=>b.n_fonti-a.n_fonti||b.indice-a.indice).map((r,i)=>`<tr><td class="g">${i+1}</td><td><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.famiglia)}</a></td><td>${QL[QN.indexOf(r.q)]}</td><td class="n">${String(r.indice).replace('.',',')}</td>${F.map(f=>`<td class="g">${r.fonti[f]?r.fonti[f].pos+'/'+r.fonti[f].su:'–'}</td>`).join('')}</tr>`).join('');
+ $('lowcards').innerHTML=S.coda.famiglie.map(n=>card(byN[n],'coda')).join('');
+ $('readlow').innerHTML=`<span class="rl">L</span>La coda è il catalogo nuovo: 11 delle 17 famiglie meno vendute sono entrate dal 2017, 8 sono di Ron Gilad (Surface+Border, Border No. 2, Drawing, Fruit Bowl No. 10, Vase 96, Venezia / Pisa / Torcello). Stanno soprattutto sugli assi e in progetto, con il baricentro più alto di tutti (y ${fmt(S.coda.bar[1],2)}): pezzi da collezione, cari, poco richiesti. Le famiglie fuori da ogni classifica (${S.mai_in_classifica.n}) sono invece in basso (y ${fmt(S.mai_in_classifica.bar[1],2)}): arredi Bincan e Familia, vasi Paros e Window Garden, oggetti da contract che non si comprano con un clic.`;
+ const D=M.never||null;
+ $('nnever').textContent=S.mai_in_classifica.n;
+ const qOf={};R.righe.forEach(r=>qOf[r.famiglia]=r.q);
+ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{const it=B.find(b=>b.id==='danese').items,I={};it.forEach(i=>I[i.n]=i);
+  const g={};S.mai_in_classifica.famiglie.forEach(n=>{const i=I[n];if(!i)return;const [x,y]=xy(i.v);const q=x===0||y===0?4:y>0&&x<0?0:y>0?1:x<0?2:3;(g[q]=g[q]||[]).push(i)});
+  $('never').innerHTML=[0,1,2,3,4].filter(q=>g[q]).map(q=>`<h4>${QL[q]} · ${g[q].length}</h4>`+g[q].map(i=>`<p><a href="${esc(i.u)}" target="_blank" rel="noopener"><b>${esc(i.n)}</b></a>${esc(i.i||'')}</p>`).join('')).join('')}).catch(()=>{});
+}
+function sources(){
+ const L=[['danesemilano.com · contatti e rivenditori (con le chiamate /it/contacts/country e /it/contacts/region)','https://www.danesemilano.com/it/contacts'],
+ ['onlinestore.danesemilano.com · tutti i prodotti, ordinati per più venduti',M.rank.fonti['onlinestore.danesemilano.com']],
+ ['connox.com · Danese Milano, ordinati per più venduti',M.rank.fonti['connox.com']],
+ ['designrepublic.com · Danese, ordinati per più venduti',M.rank.fonti['designrepublic.com']],
+ ['seletti.it · tutti i prodotti per più venduti',M.bs.seletti.fonte],['designhousestockholm.com · tutti i prodotti per più venduti',M.bs.dhs.fonte],['alessi.com · tutti i prodotti per più venduti',M.bs.alessi.fonte],
+ ['artemide.net · Artemide distributore esclusivo di Danese in Nord America','https://artemide.net/en/pressroom/introducing-danese-milano'],
+ ['artemide.com · il gruppo: 24 società, circa 55 showroom, 98 paesi','https://artemide.com/en/vacancies'],
+ ['danesemilano.com · manifesto (direzione artistica Iacchetti dal 2019)','https://danesemilano.com/en/manifesto'],
+ ['Artribune 2017 · intervista a Ron Gilad','https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/'],
+ ['dati: danese_rivenditori.csv','dati/danese_rivenditori.csv'],['dati: danese_classifiche_vendita.csv','dati/danese_classifiche_vendita.csv'],['dati: piu_venduti_top50.csv','dati/piu_venduti_top50.csv'],['dati: piu_venduti_confronto.csv','dati/piu_venduti_confronto.csv']];
+ $('src').innerHTML=L.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+}
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const th=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>v==null?'—':th(v)+' €';
+const SRCN={'onlinestore.danesemilano.com':'negozio ufficiale Danese','shop.mohd.it':'shop.mohd.it','agati.it':'agati.it','designrepublic.com':'designrepublic.com','ambientedirect.com':'ambientedirect.com','lights.ie':'lights.ie'};
+// nove aree del quadrato 7x7: centro 3x3, quattro valori lungo i semiassi (3 caselle di larghezza), quattro quadranti negli angoli (2x2)
+const ZONE=[['utopica','prevale l’utopica',[0,1]],['progetto','utopica + ludica',[1,1]],['ludica','prevale la ludica',[1,0]],['euforia','ludica + pratica',[1,-1]],
+ ['pratica','prevale la pratica',[0,-1]],['informazione','pratica + critica',[-1,-1]],['critica','prevale la critica',[-1,0]],['missione','utopica + critica',[-1,1]],['centro','nessun valore prevale',[0,0]]];
+const band=v=>v>=2?1:v<=-2?-1:0;
+// colori delle nove aree (validati: separazione tra aree vicine, ognuna ha comunque il suo nome scritto)
+const ZCOL={utopica:'#1f4fa3',progetto:'#c99700',ludica:'#d7261e',euforia:'#2e8b57',pratica:'#7B5EA7',informazione:'#e8772e',critica:'#0e8fa8',missione:'#E8426A',centro:'#777777'};
+// colori delle categorie: gli stessi della pagina mappe con «colora per categoria» (palette in ordine di numero di famiglie)
+const PAL=['#000000','#f0b400','#d7261e','#1f4fa3','#2e8b57','#7B5EA7','#8B5A2B','#e8772e','#E8426A','#7fb6e0','#B5AEA2','#3B8F4E'];
+const light=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150};
+const zona=p=>{const bx=band(p.x),by=band(p.y);return ZONE.find(z=>z[2][0]===bx&&z[2][1]===by)[0]};
+let D,G0,G1,G2;
+const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
+function group(key,label,sub,items,dir,col){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
+ return {key,label,sub,items,dir,col,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr}}
+function glyph(x,y,d,col){const S=22,u=S/7,R=[[0,2],[2,5],[5,7]];const cx=R[d[0]+1],cy=R[1-d[1]];
+ return `<g class="gl" transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#bbb"/><rect fill="${col}" x="${cx[0]*u}" y="${cy[0]*u}" width="${(cx[1]-cx[0])*u}" height="${(cy[1]-cy[0])*u}"/></g>`}
+function schema(){const C=36,O=6,S=7*C;let s=`<svg viewBox="0 0 ${S+2*O} ${S+2*O}" role="img" aria-label="Le nove aree del quadrato dei valori">`;
+ for(let i=0;i<=7;i++)s+=`<line x1="${O+i*C}" y1="${O}" x2="${O+i*C}" y2="${O+S}" stroke="#e4e4e4"/><line x1="${O}" y1="${O+i*C}" x2="${O+S}" y2="${O+i*C}" stroke="#e4e4e4"/>`;
+ s+=`<line x1="${O+S/2}" y1="${O}" x2="${O+S/2}" y2="${O+S}" stroke="#bbb"/><line x1="${O}" y1="${O+S/2}" x2="${O+S}" y2="${O+S/2}" stroke="#bbb"/>`;
+ const R=[[0,2],[2,5],[5,7]];
+ ZONE.forEach(z=>{const cx=R[z[2][0]+1],cy=R[1-z[2][1]];const x=O+cx[0]*C,y=O+cy[0]*C,w=(cx[1]-cx[0])*C,h=(cy[1]-cy[0])*C;const n=G2.find(g=>g.key===z[0]).n;
+  const c=ZCOL[z[0]],tc=light(c)?"#000":"#fff";s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2-2}" font-size="10.5" font-weight="700" fill="${tc}" text-anchor="middle">${z[0]}</text><text x="${x+w/2}" y="${y+h/2+12}" font-size="11" fill="${tc}" text-anchor="middle">${n}</text>`});
+ $('schema').innerHTML=s+'</svg><p class="g" style="font-size:12px;line-height:16px;margin:6px 0 0">le nove aree; il numero è quante famiglie Danese ci stanno</p>'}
+function draw(el,groups,aria){
+ const NW=el.clientWidth<700;const W=NW?420:1000,LW=250,RW=150,X0=NW?20:LW+12,X1=NW?W-24:W-RW-14,RH=NW?78:58,TOP=34;
+ const K=20,MAXP=3000;const sx=v=>X0+Math.log1p(v/K)/Math.log1p(MAXP/K)*(X1-X0);
+ const ticks=NW?[0,50,250,1000,3000]:[0,25,50,100,250,500,1000,3000];
+ const lay=groups.map(g=>{const placed=[];g.pr.forEach(p=>{const x=sx(p.prezzo);let k=0;while(placed.some(q=>Math.abs(q.x-x)<7.5&&q.k===k))k++;placed.push({p,x,k})});
+  const mk=Math.max(0,...placed.map(q=>q.k));return {g,placed,rh:Math.max(RH,(Math.ceil(mk/2)*2+1)*7.5+26+(NW?36:0))}});
+ const H=TOP+lay.reduce((a,l)=>a+l.rh,0)+8;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+ ticks.forEach(t=>{const x=sx(t);s+=`<line x1="${x}" y1="${TOP-6}" x2="${x}" y2="${H-4}" stroke="#e4e4e4"/><text x="${x}" y="${TOP-14}" font-size="12" fill="#464646" text-anchor="middle">${th(t)} €</text>`});
+ let y=TOP;lay.forEach(({g,placed,rh})=>{const cy=y+rh/2+(NW?14:0),ly=NW?y+18:cy-3,ly2=NW?y+32:cy+14,lx=g.dir?32:0;
+  s+=`<g class="prow" data-c="${esc(g.key)}"><rect class="hl" x="0" y="${y}" width="${W}" height="${rh}" fill="#fff"/><line x1="0" y1="${y+rh}" x2="${W}" y2="${y+rh}" stroke="#d6d6d6"/>`;
+  if(g.dir)s+=glyph(0,ly-15,g.dir,g.col);
+  if(!g.dir&&g.key!=='tutto')s+=`<rect x="0" y="${ly-11}" width="12" height="12" fill="${g.col}"/>`;const lx2=g.dir||g.key==='tutto'?lx:20;s+=`<text x="${lx2}" y="${ly}" font-size="15" font-weight="700" fill="#000">${esc(g.label)}</text><text x="${lx2}" y="${ly2}" font-size="12" fill="#464646">${g.sub?esc(g.sub)+' · ':''}${g.con} su ${g.n}</text>`;
+  s+=`<rect class="track" x="${sx(0)}" y="${cy-7}" width="${sx(MAXP)-sx(0)}" height="14"/>`;
+  if(g.con){const a=sx(g.min),b=sx(g.max);s+=`<rect x="${a}" y="${cy-7}" width="${Math.max(3,b-a)}" height="14" fill="${g.col}"/>`;
+   const m=sx(g.mediana);s+=`<line class="medw" x1="${m}" y1="${cy-16}" x2="${m}" y2="${cy+16}"/><line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`;}
+  placed.forEach(({p,x,k})=>{const yy=cy+(k%2?1:-1)*Math.ceil(k/2)*7.5;s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${yy}" r="3.6" data-n="${esc(p.famiglia)}"><title>${esc(p.famiglia)} · ${eur(p.prezzo)}</title></circle>`});
+  s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${g.con?eur(g.min)+' – '+eur(g.max):g.n?'nessun prezzo pubblico':'nessuna famiglia'}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">${g.con?'mediana '+eur(g.mediana):''}</text></g>`;y+=rh});
+ el.innerHTML=s+'</svg><div class="tip" id="tip_'+el.id+'"></div>';
+}
+function table(tb,groups){
+ tb.innerHTML=groups.map(g=>{const ps=g.items.slice().sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
+  const list=ps.map(p=>p.prezzo?`<p><span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.famiglia)}</a>`:esc(p.famiglia)}<small>${esc(SRCN[p.fonte]||p.fonte)}${p.tipo==='negozio'?' · prezzo del rivenditore':''}${p.nota?' · '+esc(p.nota):''}</small></span><b>${eur(p.prezzo)}</b></p>`:`<p class="no"><span>${esc(p.famiglia)}<small>nessun prezzo pubblico trovato</small></span><b>—</b></p>`).join('');
+  return `<tr class="p" data-c="${esc(g.key)}"><td><b><span class="sw" style="background:${g.col}"></span>${esc(g.label)}</b>${g.sub?`<small class="g" style="display:block;font-size:12px">${esc(g.sub)}</small>`:''}</td><td class="n">${g.n}</td><td class="n">${g.con}</td><td class="n">${eur(g.min)}</td><td class="n">${eur(g.mediana)}</td><td class="n">${eur(g.max)}</td><td class="g">${g.con?esc(g.eco.famiglia)+' · '+esc(g.caro.famiglia):''}</td></tr><tr class="d" hidden data-c="${esc(g.key)}"><td colspan="7"><div class="pl">${list}</div></td></tr>`}).join('');
+}
+function toggle(tbody,c,scroll){tbody.querySelectorAll('tr.p').forEach(r=>{const on=r.dataset.c===c&&!r.classList.contains('open');r.classList.toggle('open',on);r.nextElementSibling.hidden=!on;if(on&&scroll)r.scrollIntoView({behavior:'smooth',block:'start'})})}
+function drawAll(){draw($('chart0'),G0,'Fascia di prezzo di tutto il catalogo Danese, dal minimo al massimo con la mediana');draw($('chart1'),G1,'Fasce di prezzo Danese per categoria, dal minimo al massimo con la mediana');draw($('chart2'),G2,'Fasce di prezzo Danese per valori del quadrato, dal minimo al massimo con la mediana')}
+function init(d){D=d;
+ G0=[group('tutto','tutto il catalogo','',D.prodotti,null,'#464646')];
+ const cc=D.categorie.slice().sort((a,b)=>b.n-a.n||a.categoria.localeCompare(b.categoria)),CCOL={};cc.forEach((c,i)=>CCOL[c.categoria]=PAL[i]);
+ G1=D.categorie.map(c=>group(c.categoria,c.categoria,'',D.prodotti.filter(p=>p.categoria===c.categoria),null,CCOL[c.categoria]));
+ G2=ZONE.map(z=>group(z[0],z[0],z[1],D.prodotti.filter(p=>zona(p)===z[0]),z[2],ZCOL[z[0]]));
+ const pr=D.prodotti.filter(p=>p.prezzo).map(p=>p.prezzo).sort((a,b)=>a-b);
+ const uff=D.prodotti.filter(p=>p.fonte==='onlinestore.danesemilano.com').length;
+ $('pnums').innerHTML=`<div><b>${pr.length} / ${D.prodotti.length}</b><span>famiglie del catalogo con un prezzo pubblico</span></div><div><b>${eur(pr[0])} – ${eur(pr[pr.length-1])}</b><span>dal più economico al più caro</span></div><div><b>${eur(med(pr))}</b><span>mediana di tutto il catalogo</span></div><div><b>${uff}</b><span>prezzi dal negozio ufficiale Danese, gli altri da rivenditori</span></div>`;
+ const big=G2.filter(g=>g.con>=10).sort((a,b)=>a.mediana-b.mediana),small=G2.filter(g=>g.con>0&&g.con<10);
+ $('lettura').innerHTML=`<span class="rl">L</span>Nelle aree con almeno 10 prodotti con prezzo (${big.map(g=>esc(g.label)).join(', ')}) la mediana va da ${eur(big[0].mediana)} (${esc(big[0].label)}) a ${eur(big[big.length-1].mediana)} (${esc(big[big.length-1].label)}): il prezzo tipico cambia poco con il valore. Cambiano invece gli estremi: i pezzi più cari stanno in ${[...new Set(G2.filter(g=>g.max>=1000).map(g=>g.label))].map(esc).join(', ')}. ${small.length?`Le aree ${small.map(g=>esc(g.label)+' ('+g.con+')').join(', ')} hanno troppo pochi prezzi per dire qualcosa.`:''} ${G2.filter(g=>!g.con).map(g=>g.n?`In ${esc(g.label)} c’è ${g.n===1?'una sola famiglia':g.n+' famiglie'}, senza prezzo pubblico.`:`In ${esc(g.label)} non c’è nessuna famiglia Danese.`).join(' ')}`;
+ const miss=D.prodotti.filter(p=>!p.prezzo);$('missing').textContent=`${miss.length} famiglie su ${D.prodotti.length} senza prezzo pubblico: `+miss.map(p=>p.famiglia).join(', ')+'.';
+ schema();drawAll();table($('tab1').querySelector('tbody'),G1);table($('tab2').querySelector('tbody'),G2);}
+function tipOn(c){const ch=$(c);
+ ch.addEventListener('pointermove',e=>{const tip=$('tip_'+c);if(!tip)return;const cc=e.target.closest('.pd');if(!cc){tip.style.display='none';return}
+  const p=D.prodotti.find(x=>x.famiglia===cc.dataset.n);const box=ch.getBoundingClientRect();
+  tip.innerHTML=`${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(p.famiglia)}</b>${eur(p.prezzo)} · ${esc(p.categoria)}<br><span class="g">${esc(zona(p))} · U${p.voti[0]} P${p.voti[1]} C${p.voti[2]} L${p.voti[3]}<br>${esc(SRCN[p.fonte]||p.fonte)}${p.designer?' · '+esc(p.designer):''}</span>`;
+  tip.style.display='block';const x=e.clientX-box.left+14,y=e.clientY-box.top+14;tip.style.left=Math.min(x,box.width-tip.offsetWidth-4)+'px';tip.style.top=y+'px'});
+ ch.addEventListener('pointerleave',()=>{const tip=$('tip_'+c);if(tip)tip.style.display='none'})}
+tipOn('chart0');
+[['tab1','chart1'],['tab2','chart2']].forEach(([t,c])=>{const tb=$(t).querySelector('tbody');
+ $(t).addEventListener('click',e=>{const r=e.target.closest('tr.p');if(r&&!e.target.closest('a'))toggle(tb,r.dataset.c)});
+ const ch=$(c);ch.addEventListener('click',e=>{const r=e.target.closest('.prow');if(r)toggle(tb,r.dataset.c,true)});
+ tipOn(c)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>D&&drawAll(),150)});
+if(window.PREZZI)init(window.PREZZI);else fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json()).then(init).catch(()=>{$('chart1').textContent='Dati non caricati.'});
+}
+</script>
+</body>
+</html>
