@@ -16,7 +16,7 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
 | `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |
 | `mercato.html` | rete di vendita Danese (mappa paesi, rivenditori), offerta vs domanda (più venduti), più e meno venduti Danese | `mercato.json`, `mercato-geo.json` |
-| `prezzi.html` | fasce di prezzo Danese per categoria (min–max + mediana, un cerchio per famiglia), elenco con fonte | `prezzi.json` |
+| `prezzi.html` | fasce di prezzo Danese (min–max + mediana, un cerchio per famiglia, scala logaritmica) per categoria e per valori del quadrato; elenchi con fonte | `prezzi.json` |
 | `progetto.html` | progetto, fonti, cosa manca | testo |
 
 Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
@@ -64,6 +64,7 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 
 - Regola: prezzo d'ingresso = variante più economica della famiglia, IVA inclusa, euro. Ordine delle fonti: negozio ufficiale onlinestore.danesemilano.com → prezzo pieno «invece di» di shop.mohd.it (coincide col listino) → listino agati.it per le lampade Artemide → designrepublic.com (~2% sotto listino) e ambientedirect.com (~5% sopra), segnati come «prezzo del rivenditore».
 - 135 famiglie su 180 hanno un prezzo; mancano soprattutto contract (Bincan, Familia) e novità 2025–2026. Per aggiornare: rileggere `/products.json` del negozio ufficiale, aggiornare `strumenti/prezzi/store_danese.tsv` e il dizionario `M` in `build.py`, poi `python3 strumenti/prezzi/build.py`.
+- Fasce per valori: 8 zone, calcolate nella pagina da x e y. Fuori dagli assi = quadrante (missione, progetto, informazione, euforia); su un semiasse = il valore di quel semiasse (utopica in alto, ludica a destra, pratica in basso, critica a sinistra); (0,0) = «centro», riga mostrata solo se c'è almeno un prodotto. Ordine in senso orario dall'alto. Scelte di Ale: una sola scala (logaritmica), categorie solo nell'ordine delle tavole, nessun pulsante per cambiare vista; edizioni d'arte contate come gli altri prodotti.
 - Idea non ancora fatta: stesse fasce per i concorrenti (Ale per ora ha chiesto solo Danese).
 
 ## strumenti/
