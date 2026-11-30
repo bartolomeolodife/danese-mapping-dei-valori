@@ -58,13 +58,14 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 
 - Verificati con il metodo: Danese (8 tabelle), Seletti (v2, 256 voti corretti il 27/11), DHS (14 corretti), Gufram, Memphis, Meritalia.
 - Prima versione, da verificare scheda per scheda: Alessi (voti per tipo di oggetto e autore: 480 famiglie in 11 caselle), Fornasetti (34 tipi), Artemide, Artek, Vitra (da rivenditore, senza ufficio/contract), Danese fuori catalogo.
+- 30/11: Putrella da C3 a C2 (a 740 € il prezzo pesa contro l'economia di mezzi): ora sta al centro (0,0); aggiornati data.json, tavola 2, fonti-quadrato.csv, classifiche, mercato.json, metodo.
 - Dubbio aperto su Alessi: i 41 pezzi di Marcello Jori stanno tutti a (3,2); gli addobbi natalizi dovrebbero essere P1 → (3,1).
 
 ## Prezzi (pagina prezzi.html)
 
 - Regola: prezzo d'ingresso = variante più economica della famiglia, IVA inclusa, euro. Ordine delle fonti: negozio ufficiale onlinestore.danesemilano.com → prezzo pieno «invece di» di shop.mohd.it (coincide col listino) → listino agati.it per le lampade Artemide → designrepublic.com (~2% sotto listino) e ambientedirect.com (~5% sopra), segnati come «prezzo del rivenditore».
 - 135 famiglie su 180 hanno un prezzo; mancano soprattutto contract (Bincan, Familia) e novità 2025–2026. Per aggiornare: rileggere `/products.json` del negozio ufficiale, aggiornare `strumenti/prezzi/store_danese.tsv` e il dizionario `M` in `build.py`, poi `python3 strumenti/prezzi/build.py`.
-- Fasce per valori: 8 zone, calcolate nella pagina da x e y. Fuori dagli assi = quadrante (missione, progetto, informazione, euforia); su un semiasse = il valore di quel semiasse (utopica in alto, ludica a destra, pratica in basso, critica a sinistra); (0,0) = «centro», riga mostrata solo se c'è almeno un prodotto. Ordine in senso orario dall'alto. Scelte di Ale: una sola scala (logaritmica), categorie solo nell'ordine delle tavole, nessun pulsante per cambiare vista; edizioni d'arte contate come gli altri prodotti.
+- Fasce per valori: 9 aree sul quadrato 7×7, calcolate nella pagina da x e y (schema disegnato da Ale il 30/11): centro = |x|≤1 e |y|≤1 (3×3 caselle); valori = aree larghe tre caselle lungo i semiassi (utopica |x|≤1, y≥2; pratica |x|≤1, y≤−2; ludica |y|≤1, x≥2; critica |y|≤1, x≤−2); quadranti = angoli 2×2 (|x|≥2 e |y|≥2). Ogni prodotto sta in un'area sola, le righe vuote restano visibili. Scelte di Ale: una sola scala (logaritmica), categorie solo nell'ordine delle tavole, nessun pulsante per cambiare vista; edizioni d'arte contate come gli altri prodotti.
 - Idea non ancora fatta: stesse fasce per i concorrenti (Ale per ora ha chiesto solo Danese).
 
 ## strumenti/

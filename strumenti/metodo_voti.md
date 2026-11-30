@@ -85,7 +85,7 @@ Usa questi voti come metro. I voti sono scritti U·P·C·L.
 | Livorno (libreria) | 0·3·2·1 | |
 | Itka (lampade) | 0·3·0·1 | lampada-attrezzo |
 | Falkland (Munari) | 0·1·3·3 | tubo di maglia elastica: mezzi minimi, forma |
-| Putrella (Mari) | 1·1·3·2 | trave industriale piegata |
+| Putrella (Mari) | 1·1·2·2 | trave industriale piegata; C2 e non C3: a 740 € il prezzo pesa contro l'economia di mezzi (correzione del 30/11/2026) |
 | Oh Signore! | 2·1·2·3 | lamiere piegate e unite: un po' di critica nella produzione |
 | Apax | 2·1·2·3 | origami da un'unica lastra di ottone |
 | Bali (Munari) | 1·2·3·2 | flat pack da montare |

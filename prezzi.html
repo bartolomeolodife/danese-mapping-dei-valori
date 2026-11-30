@@ -59,6 +59,9 @@
 .notes p{margin:0 0 10px;font-size:14px;line-height:20px}
 @media(max-width:866px){.notes{grid-template-columns:1fr}}
 .note{font-size:13px;line-height:18px;margin:0 0 4px;max-width:90ch}
+.aree{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start;margin-bottom:8px}.aree p{margin:0 0 10px;max-width:80ch;font-size:16px;line-height:23px}
+@media(max-width:700px){.aree{grid-template-columns:1fr}.schema{max-width:260px}}
+.schema svg{display:block;width:100%;height:auto}
 .th3{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:22px 0 0}
 .chart .gl rect.q{fill:#000}.chart .gl line.a{stroke:#000;stroke-width:3}
 .dl{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
@@ -87,8 +90,11 @@
 
 <section class="sec" id="valori">
  <h2><span>02</span>Fasce di prezzo per valori</h2>
- <p><span class="rl">L</span>Gli stessi prodotti, divisi secondo dove stanno sul quadrato dei valori (x = L − C, y = U − P, come nella pagina <a class="u" href="index.html#danese">mappe</a>). Chi ha due valori forti sta in un <b>quadrante</b>: missione, progetto, informazione, euforia. Chi sta su un asse è associato al <b>valore</b> di quel semiasse: utopica, ludica, pratica o critica prevale, mentre i due valori ai lati si pareggiano.</p>
- <p class="g note" id="centronote"></p>
+ <div class="aree">
+  <div><p><span class="rl">L</span>Gli stessi prodotti, divisi secondo dove stanno sul quadrato dei valori (x = L − C, y = U − P, come nella pagina <a class="u" href="index.html#danese">mappe</a>). Il quadrato di 7 × 7 caselle è diviso in nove aree, e ogni prodotto sta in una sola:</p>
+  <p>il <b>centro</b>, le 3 × 3 caselle intorno all’origine, dove nessun valore prevale;<br>quattro aree larghe tre caselle lungo i semiassi, una per <b>valore</b>: utopica in alto, ludica a destra, pratica in basso, critica a sinistra;<br>quattro angoli di 2 × 2 caselle, i <b>quadranti</b>, dove due valori sono forti insieme: missione, progetto, informazione, euforia.</p></div>
+  <div class="schema" id="schema"></div>
+ </div>
  <div class="chart" id="chart2"></div>
  <p id="lettura" style="margin-top:16px"></p>
 </section>
@@ -131,16 +137,24 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const th=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>v==null?'—':th(v)+' €';
 const SRCN={'onlinestore.danesemilano.com':'negozio ufficiale Danese','shop.mohd.it':'shop.mohd.it','agati.it':'agati.it','designrepublic.com':'designrepublic.com','ambientedirect.com':'ambientedirect.com','lights.ie':'lights.ie'};
-// zone del quadrato: 4 semiassi (valori) e 4 quadranti, in giro dall'alto in senso orario
-const ZONE=[['utopica','sull’asse in alto: prevale l’utopica',[0,1]],['progetto','utopica + ludica',[1,1]],['ludica','sull’asse a destra: prevale la ludica',[1,0]],['euforia','ludica + pratica',[1,-1]],
- ['pratica','sull’asse in basso: prevale la pratica',[0,-1]],['informazione','pratica + critica',[-1,-1]],['critica','sull’asse a sinistra: prevale la critica',[-1,0]],['missione','utopica + critica',[-1,1]]];
-const zona=p=>{const sx=Math.sign(p.x),sy=Math.sign(p.y);if(!sx&&!sy)return 'centro';const z=ZONE.find(z=>z[2][0]===sx&&z[2][1]===sy);return z[0]};
+// nove aree del quadrato 7x7: centro 3x3, quattro valori lungo i semiassi (3 caselle di larghezza), quattro quadranti negli angoli (2x2)
+const ZONE=[['utopica','prevale l’utopica',[0,1]],['progetto','utopica + ludica',[1,1]],['ludica','prevale la ludica',[1,0]],['euforia','ludica + pratica',[1,-1]],
+ ['pratica','prevale la pratica',[0,-1]],['informazione','pratica + critica',[-1,-1]],['critica','prevale la critica',[-1,0]],['missione','utopica + critica',[-1,1]],['centro','nessun valore prevale',[0,0]]];
+const band=v=>v>=2?1:v<=-2?-1:0;
+const zona=p=>{const bx=band(p.x),by=band(p.y);return ZONE.find(z=>z[2][0]===bx&&z[2][1]===by)[0]};
 let D,G1,G2;
 const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null};
 function group(key,label,sub,items,dir){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
  return {key,label,sub,items,dir,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr}}
-function glyph(x,y,d){const S=22,c=S/2;let g=`<g class="gl" transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${c}" y1="0" x2="${c}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${c}" x2="${S}" y2="${c}" stroke="#bbb"/>`;
- if(d[0]&&d[1])g+=`<rect class="q" x="${d[0]>0?c:0}" y="${d[1]>0?0:c}" width="${c}" height="${c}"/>`;else g+=`<line class="a" x1="${c}" y1="${c}" x2="${c+d[0]*c}" y2="${c-d[1]*c}"/>`;return g+'</g>'}
+function glyph(x,y,d){const S=22,u=S/7,R=[[0,2],[2,5],[5,7]];const cx=R[d[0]+1],cy=R[1-d[1]];
+ return `<g class="gl" transform="translate(${x},${y})"><rect x="0" y="0" width="${S}" height="${S}" fill="#fff" stroke="#000"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#bbb"/><line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#bbb"/><rect class="q" x="${cx[0]*u}" y="${cy[0]*u}" width="${(cx[1]-cx[0])*u}" height="${(cy[1]-cy[0])*u}"/></g>`}
+function schema(){const C=36,O=6,S=7*C;let s=`<svg viewBox="0 0 ${S+2*O} ${S+2*O}" role="img" aria-label="Le nove aree del quadrato dei valori">`;
+ for(let i=0;i<=7;i++)s+=`<line x1="${O+i*C}" y1="${O}" x2="${O+i*C}" y2="${O+S}" stroke="#e4e4e4"/><line x1="${O}" y1="${O+i*C}" x2="${O+S}" y2="${O+i*C}" stroke="#e4e4e4"/>`;
+ s+=`<line x1="${O+S/2}" y1="${O}" x2="${O+S/2}" y2="${O+S}" stroke="#bbb"/><line x1="${O}" y1="${O+S/2}" x2="${O+S}" y2="${O+S/2}" stroke="#bbb"/>`;
+ const R=[[0,2],[2,5],[5,7]];
+ ZONE.forEach(z=>{const cx=R[z[2][0]+1],cy=R[1-z[2][1]];const x=O+cx[0]*C,y=O+cy[0]*C,w=(cx[1]-cx[0])*C,h=(cy[1]-cy[0])*C;const n=G2.find(g=>g.key===z[0]).n;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2-2}" font-size="10.5" font-weight="700" text-anchor="middle">${z[0]}</text><text x="${x+w/2}" y="${y+h/2+12}" font-size="11" fill="#464646" text-anchor="middle">${n}</text>`});
+ $('schema').innerHTML=s+'</svg><p class="g" style="font-size:12px;line-height:16px;margin:6px 0 0">le nove aree; il numero è quante famiglie Danese ci stanno</p>'}
 function draw(el,groups,aria){
  const NW=el.clientWidth<700;const W=NW?420:1000,LW=250,RW=150,X0=NW?8:LW+12,X1=NW?W-8:W-RW-14,RH=NW?78:58,TOP=34;
  const LMIN=25,LMAX=3000;const sx=v=>X0+(Math.log(v)-Math.log(LMIN))/(Math.log(LMAX)-Math.log(LMIN))*(X1-X0);
@@ -157,7 +171,7 @@ function draw(el,groups,aria){
   if(g.con){const a=sx(g.min),b=sx(g.max);s+=`<rect class="band" x="${a}" y="${cy-7}" width="${Math.max(2,b-a)}" height="14"/>`;
    const m=sx(g.mediana);s+=`<line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`;}
   placed.forEach(({p,x,k})=>{const yy=cy+(k%2?1:-1)*Math.ceil(k/2)*7.5;s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${yy}" r="3.6" data-n="${esc(p.famiglia)}"><title>${esc(p.famiglia)} · ${eur(p.prezzo)}</title></circle>`});
-  s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${g.con?eur(g.min)+' – '+eur(g.max):'nessun prezzo'}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">${g.con?'mediana '+eur(g.mediana):''}</text></g>`;y+=rh});
+  s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${g.con?eur(g.min)+' – '+eur(g.max):g.n?'nessun prezzo pubblico':'nessuna famiglia'}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">${g.con?'mediana '+eur(g.mediana):''}</text></g>`;y+=rh});
  el.innerHTML=s+'</svg><div class="tip" id="tip_'+el.id+'"></div>';
 }
 function table(tb,groups){
@@ -170,15 +184,13 @@ function drawAll(){draw($('chart1'),G1,'Fasce di prezzo Danese per categoria, da
 function init(d){D=d;
  G1=D.categorie.map(c=>group(c.categoria,c.categoria,'',D.prodotti.filter(p=>p.categoria===c.categoria),null));
  G2=ZONE.map(z=>group(z[0],z[0],z[1],D.prodotti.filter(p=>zona(p)===z[0]),z[2]));
- const cen=D.prodotti.filter(p=>zona(p)==='centro');if(cen.length)G2.push(group('centro','centro','sull’origine: tutti i valori si pareggiano',cen,null));
- $('centronote').textContent=cen.length?`${cen.length} famiglie stanno esattamente al centro: sono nella riga «centro».`:'Nessuna famiglia Danese sta esattamente al centro del quadrato, quindi non c’è una riga «centro».';
  const pr=D.prodotti.filter(p=>p.prezzo).map(p=>p.prezzo).sort((a,b)=>a-b);
  const uff=D.prodotti.filter(p=>p.fonte==='onlinestore.danesemilano.com').length;
  $('nums').innerHTML=`<div><b>${pr.length} / ${D.prodotti.length}</b><span>famiglie del catalogo con un prezzo pubblico</span></div><div><b>${eur(pr[0])} – ${eur(pr[pr.length-1])}</b><span>dal più economico al più caro</span></div><div><b>${eur(med(pr))}</b><span>mediana di tutto il catalogo</span></div><div><b>${uff}</b><span>prezzi dal negozio ufficiale Danese, gli altri da rivenditori</span></div>`;
  const big=G2.filter(g=>g.con>=10).sort((a,b)=>a.mediana-b.mediana),small=G2.filter(g=>g.con>0&&g.con<10);
- $('lettura').innerHTML=`<span class="rl">L</span>Nelle zone con almeno 10 prodotti con prezzo (${big.map(g=>esc(g.label)).join(', ')}) la mediana va da ${eur(big[0].mediana)} (${esc(big[0].label)}) a ${eur(big[big.length-1].mediana)} (${esc(big[big.length-1].label)}): il prezzo tipico cambia poco con il valore. Cambiano invece gli estremi: i pezzi più cari stanno in ${[...new Set(G2.filter(g=>g.max>=1000).map(g=>g.label))].map(esc).join(', ')}. ${small.length?`Le zone ${small.map(g=>esc(g.label)+' ('+g.con+')').join(', ')} hanno troppo pochi prezzi per dire qualcosa.`:''}`;
+ $('lettura').innerHTML=`<span class="rl">L</span>Nelle aree con almeno 10 prodotti con prezzo (${big.map(g=>esc(g.label)).join(', ')}) la mediana va da ${eur(big[0].mediana)} (${esc(big[0].label)}) a ${eur(big[big.length-1].mediana)} (${esc(big[big.length-1].label)}): il prezzo tipico cambia poco con il valore. Cambiano invece gli estremi: i pezzi più cari stanno in ${[...new Set(G2.filter(g=>g.max>=1000).map(g=>g.label))].map(esc).join(', ')}. ${small.length?`Le aree ${small.map(g=>esc(g.label)+' ('+g.con+')').join(', ')} hanno troppo pochi prezzi per dire qualcosa.`:''} ${G2.filter(g=>!g.con).map(g=>g.n?`In ${esc(g.label)} c’è ${g.n===1?'una sola famiglia':g.n+' famiglie'}, senza prezzo pubblico.`:`In ${esc(g.label)} non c’è nessuna famiglia Danese.`).join(' ')}`;
  const miss=D.prodotti.filter(p=>!p.prezzo);$('missing').textContent=`${miss.length} famiglie su ${D.prodotti.length} senza prezzo pubblico: `+miss.map(p=>p.famiglia).join(', ')+'.';
- drawAll();table($('tab1').querySelector('tbody'),G1);table($('tab2').querySelector('tbody'),G2);}
+ schema();drawAll();table($('tab1').querySelector('tbody'),G1);table($('tab2').querySelector('tbody'),G2);}
 [['tab1','chart1'],['tab2','chart2']].forEach(([t,c])=>{const tb=$(t).querySelector('tbody');
  $(t).addEventListener('click',e=>{const r=e.target.closest('tr.p');if(r&&!e.target.closest('a'))toggle(tb,r.dataset.c)});
  const ch=$(c);ch.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)toggle(tb,r.dataset.c,true)});
