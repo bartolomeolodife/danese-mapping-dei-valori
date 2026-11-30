@@ -247,7 +247,13 @@
 .rank span{display:block;font-size:13px;line-height:17px;color:var(--grey)}
 .rank small{display:block;font-size:11px;line-height:15px;color:var(--grey)}
 
-@media(max-width:700px){#tab1 :is(tr.p,thead tr)>:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7)),#tab2 :is(tr.p,thead tr)>:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7)){display:none}}
+.plist{margin:10px 0 18px;padding-left:20px;list-style:disc;font-size:15px;line-height:22px}
+.plist li{margin:0 0 6px;padding-left:2px}
+.plist summary{cursor:pointer;list-style:none}.plist summary::-webkit-details-marker{display:none}
+.plist summary:hover{text-decoration:underline;text-underline-offset:3px}
+.plist details[open] summary{margin-bottom:6px}
+.plist details.vuoto summary{cursor:default;color:var(--light)}.plist details.vuoto summary:hover{text-decoration:none}
+.plist .pl{margin:4px 0 14px}
 </style>
 </head>
 <body>
@@ -294,8 +300,18 @@
  <p style="margin-top:18px;max-width:80ch" id="readtop"></p>
  <details class="more"><summary>classifica completa delle tre fonti (<span id="nall"></span> famiglie)</summary><table class="tab" id="rtab"></table></details>
 </section>
+
+<section class="sec" id="elenco">
+ <h2><span>04</span>Elenco dei prezzi</h2>
+ <p>Clic su una voce per vedere tutte le famiglie, dalla più economica alla più cara, con la fonte del prezzo. In grigio le famiglie di cui non abbiamo trovato un prezzo pubblico.</p>
+ <h3 class="th3">per categoria</h3>
+ <ul class="plist" id="tab1"></ul>
+ <h3 class="th3">per valori</h3>
+ <ul class="plist" id="tab2"></ul>
+ <a class="pdl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
+</section>
 <section class="sec" id="fonti"><span id="limiti"></span>
- <h2><span>04</span>Fonti e limiti</h2>
+ <h2><span>05</span>Fonti e limiti</h2>
  <h3 class="th3">prezzi</h3>
  <div class="notes">
   <div><h3>Da dove vengono i prezzi</h3>
@@ -317,15 +333,6 @@
   <li><b>Il catalogo cambia di direzione artistica.</b> Ron Gilad è stato direttore artistico nel 2017–2018, Giulio Iacchetti dal 2019 (<a href="https://danesemilano.com/en/manifesto" target="_blank" rel="noopener">danesemilano.com, manifesto</a>).</li>
  </ul>
  <ol class="src" id="src"></ol>
-</section>
-<section class="sec" id="elenco">
- <h2><span>05</span>Elenco dei prezzi</h2>
- <p>Clic su una riga per vedere tutte le famiglie, dalla più economica alla più cara, con la fonte del prezzo. In grigio le famiglie di cui non abbiamo trovato un prezzo pubblico.</p>
- <h3 class="th3">per categoria</h3>
- <table class="tab" id="tab1"><thead><tr><th>categoria</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n">min</th><th class="n">mediana</th><th class="n">max</th><th>più economico · più caro</th></tr></thead><tbody></tbody></table>
- <h3 class="th3">per valori</h3>
- <table class="tab" id="tab2"><thead><tr><th>valore</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n">min</th><th class="n">mediana</th><th class="n">max</th><th>più economico · più caro</th></tr></thead><tbody></tbody></table>
- <a class="pdl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
 </section>
 
 <footer>
@@ -497,12 +504,14 @@ const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1
 let D,ALL=[],CATS=[],CCOL={},WV='c';
 function group(key,label,sub,items,dir,col){const pr=items.filter(p=>p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);
  return {key,label,sub,items,dir,col,n:items.length,con:pr.length,min:pr.length?pr[0].prezzo:null,max:pr.length?pr[pr.length-1].prezzo:null,mediana:med(pr.map(p=>p.prezzo)),eco:pr[0],caro:pr[pr.length-1],pr}}
-function table(tb,groups){
- tb.innerHTML=groups.map(g=>{const ps=g.items.slice().sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
+// elenco puntato: una voce per categoria o area; clic per aprire le famiglie
+function plist(ul,groups){
+ ul.innerHTML=groups.map(g=>{const ps=g.items.slice().sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
   const list=ps.map(p=>p.prezzo?`<p><span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.famiglia)}</a>`:esc(p.famiglia)}<small>${esc(SRCN[p.fonte]||p.fonte)}${p.tipo==='negozio'?' · prezzo del rivenditore':''}${p.nota?' · '+esc(p.nota):''}</small></span><b>${eur(p.prezzo)}</b></p>`:`<p class="no"><span>${esc(p.famiglia)}<small>nessun prezzo pubblico trovato</small></span><b>—</b></p>`).join('');
-  return `<tr class="p" data-c="${esc(g.key)}"><td><b><span class="sw" style="background:${g.col}"></span>${esc(g.label)}</b>${g.sub?`<small class="g" style="display:block;font-size:12px">${esc(g.sub)}</small>`:''}</td><td class="n">${g.n}</td><td class="n">${g.con}</td><td class="n">${eur(g.min)}</td><td class="n">${eur(g.mediana)}</td><td class="n">${eur(g.max)}</td><td class="g">${g.con?esc(g.eco.famiglia)+' · '+esc(g.caro.famiglia):''}</td></tr><tr class="d" hidden data-c="${esc(g.key)}"><td colspan="7"><div class="pl">${list}</div></td></tr>`}).join('');
+  const fam=n=>n+(n===1?' famiglia':' famiglie');
+  const txt=g.con?`${fam(g.n)}, ${g.con} con prezzo · da ${eur(g.min)} a ${eur(g.max)}, mediana <b>${eur(g.mediana)}</b> · la più economica ${esc(g.eco.famiglia)}, la più cara ${esc(g.caro.famiglia)}`:g.n?`${fam(g.n)}, nessun prezzo pubblico`:'nessuna famiglia';
+  return `<li><details${g.n?'':' class="vuoto"'}><summary><b>${esc(g.label)}</b>${g.sub?` <span class="g">(${esc(g.sub)})</span>`:''} — ${txt}</summary>${g.n?`<div class="pl">${list}</div>`:''}</details></li>`}).join('');
 }
-function toggle(tbody,c,scroll){tbody.querySelectorAll('tr.p').forEach(r=>{const on=r.dataset.c===c&&!r.classList.contains('open');r.classList.toggle('open',on);r.nextElementSibling.hidden=!on;if(on&&scroll)r.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function tipOn(ch){ch.addEventListener('pointermove',e=>{const tip=ch.querySelector('.tip');if(!tip)return;const cc=e.target.closest('.pd,.rt');if(!cc){tip.style.display='none';return}
   const p=ALL[+cc.dataset.i];const box=ch.getBoundingClientRect();
@@ -573,8 +582,7 @@ function init(d){D=d;
  // 03 elenco dei prezzi
  const G1=D.categorie.map(c=>group(c.categoria,c.categoria,'',D.prodotti.filter(p=>p.categoria===c.categoria),null,CCOL[c.categoria]));
  const G2=ZONE.map(z=>group(z[0],z[0],z[1],D.prodotti.filter(p=>zona(p)===z[0]),z[2],ZCOL[z[0]]));
- table($('tab1').querySelector('tbody'),G1);table($('tab2').querySelector('tbody'),G2);
- ['tab1','tab2'].forEach(t=>{const tb=$(t).querySelector('tbody');$(t).addEventListener('click',e=>{const r=e.target.closest('tr.p');if(r&&!e.target.closest('a'))toggle(tb,r.dataset.c)})});
+ plist($('tab1'),G1);plist($('tab2'),G2);
  const miss=D.prodotti.filter(p=>!p.prezzo);$('missing').textContent=`${miss.length} famiglie su ${D.prodotti.length} senza prezzo pubblico: `+miss.map(p=>p.famiglia).join(', ')+'.';
  if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
 }
