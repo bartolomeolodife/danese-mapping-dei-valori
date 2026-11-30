@@ -16,7 +16,7 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
 | `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |
 | `economia.html` (economia danese) | parte 1 prezzi: 01 tutto il catalogo, 02 per categoria, 03 per valori (9 aree), 04 elenchi; parte 2 domanda: 05 offerta o domanda, 06 più venduti, 07 meno venduti; parte 3 rete: 08 mappa rivenditori, 09 elenco per paese; 10 fonti e limiti. `mercato.html` e `prezzi.html` sono solo rimandi qui | `prezzi.json`, `mercato.json`, `mercato-geo.json` |
-| `competitor.html` | prezzi di Alessi, Seletti, Fornasetti, DHS, Artek, Vitra, Italian Radical Design (Gufram+Memphis+Meritalia insieme): parte 1 panoramica (01 una fascia per catalogo con Danese, 02 tabella mediane: aziende in righe, 9 aree in colonne, in nero la più cara di ogni area tra le celle con ≥5 prezzi); parte 2 si sceglie un competitor (link `#b-<id>`) e si vedono solo i suoi prezzi: fasce per le 8 categorie Danese (prodotti riposizionati, campo `cd`) con la riga di Danese sotto ognuna, fasce per le 9 aree con Danese sotto ogni area, elenco; 03 fonti e limiti | `competitor_prezzi.json`, `prezzi.json` |
+| `competitor.html` | prezzi di Alessi, Seletti, Fornasetti, DHS, Artek, Vitra, Italian Radical Design (Gufram+Memphis+Meritalia insieme): parte 1 panoramica (01 una fascia per catalogo con Danese, 02 tabella mediane: aziende in righe, 9 aree in colonne, in nero la più cara di ogni area tra le celle con ≥5 prezzi; 03 grafici radiali interattivi, uno per categoria Danese e per area: si sceglie dalla lista, un anello per azienda, Danese esterno, tabella accanto, link al PNG per il libro); parte 2 si sceglie un competitor (link `#b-<id>`) e si vedono solo i suoi prezzi: fasce per le 8 categorie Danese (prodotti riposizionati, campo `cd`) con la riga di Danese sotto ognuna, fasce per le 9 aree con Danese sotto ogni area, elenco; 04 fonti e limiti | `competitor_prezzi.json`, `prezzi.json` |
 | `progetto.html` | progetto, fonti, cosa manca | testo |
 
 Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
@@ -75,6 +75,10 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 - Scala LINEARE (chiesto da Ale il 30/11, per vedere il distacco): panoramica da 0 al prezzo più alto rilevato (calcolato, ora 35.000 €, La Cova di Gufram); nella scheda di un marchio da 0 al più alto tra quel marchio e Danese. economia.html resta compressa 0–3.000 €.
 - Disegno delle fasce (schizzo di Ale del 30/11, «sì / no»): ogni riga è una fascia alta incorniciata di nero; il tratto colorato riempie tutta l'altezza dal min al max; i pallini stanno DENTRO la fascia, impilati (se non ci stanno si sovrappongono), mai fuori; mediana = linea nera che sporge un poco. Danese = riga sottile vuota bordata di nero; competitor nel colore della pagina mappe; categorie colorate in ordine di numero di famiglie (oltre la 12ª grigio chiaro).
 - Scelte di Ale: competitor = alessi, seletti, fornasetti, dhs, artek, vitra + gruppo Italian Radical Design; categorie = le 8 di Danese (dal 30/11, prima erano quelle dei loro siti), con i colori della pagina mappe; confronto «metodo 1» (riga sottile di Danese sotto ogni riga).
+
+## Grafici radiali (libro e sito)
+
+- `strumenti/competitor/radiali/radiali.py` genera i 17 PNG per il libro (3200×3280, Archivo da npm `@fontsource/archivo`, Chromium) in `competitor/radiali/` (categoria_N_slug.png, valori_N_area.png). Stesso disegno ridisegnato in JS in competitor.html (funzione `radial`). Scelta di Ale del 30/11: come il suo esempio «freezer», anelli su 270° da 0 € in alto, scala lineare fino al prezzo più alto del grafico (nessun tetto «+»).
 
 ## strumenti/
 
