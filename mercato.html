@@ -25,24 +25,48 @@
 .nums b{display:block;font:700 32px/36px Archivo,sans-serif}
 .nums span{font-size:12px;line-height:17px;color:var(--grey)}
 @media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
-.views{display:flex;gap:6px 22px;align-items:center;margin:0 0 8px}
-.mapbox{position:relative;border:1px solid var(--hair);background:#fff}
-.mapbox svg{display:block;width:100%;height:auto;max-height:calc(100vh - 120px)}
-.mapbox .c{fill:#f1f1f1;stroke:#fff;stroke-width:.6}
-.mapbox svg{touch-action:none;cursor:grab}.mapbox svg.drag{cursor:grabbing}
-.mapbox .c{stroke-width:var(--sw,.6px)}
-.mapbox .c.cd{fill:#7d7d7d}.mapbox .c.cr{fill:#b8b8b8}.mapbox .c.ca{fill:#F6C9A4}.mapbox .c.cg{fill:url(#hat)}
-.mapbox .zb{position:absolute;right:10px;top:10px;display:flex;gap:4px;background:#fff;border:1px solid #000;padding:0 8px}
-.mapbox .zb .act{min-width:22px;font-size:16px}
-.mapbox .pt{fill:#000;fill-opacity:.72;stroke:#fff;stroke-width:.8;cursor:pointer}
-.mapbox .pt.art{fill:#E8772E;fill-opacity:.9}
-.mapbox .pt.mus{fill:#2F5BEA;fill-opacity:1}
-.mapbox .c.cm{stroke:#2F5BEA;stroke-width:calc(var(--sw,.6px)*3)}
-.views .sp{flex:1}.ptsbtn{font:700 14px/20px Archivo,sans-serif;border:1px solid #000;background:#fff;padding:5px 12px;cursor:pointer}.ptsbtn[aria-pressed=true]{background:#000;color:#fff}
-.mapbox .pt:hover{fill-opacity:1;stroke:#000}
-.mapbox .dir{fill:none;stroke:#000;stroke-width:2.5}
-.mapbox text{font:700 11px Archivo,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}
-#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 8px;font-size:12px;line-height:16px;max-width:280px;display:none;z-index:3}
+.mtool{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:0 0 10px}
+.seg{display:inline-flex;border:1px solid #000}
+.seg button{font:700 13px/18px Archivo,sans-serif;background:#fff;color:#000;border:0;padding:6px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid #000}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+.seg button:hover:not([aria-pressed=true]){background:#f2f2f2}
+.mtool .sp{flex:1}
+.mtool .lab{font-size:12px;color:var(--grey);margin-right:-14px}
+.mwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid #000;height:min(78vh,720px)}
+@media(max-width:866px){.mwrap{grid-template-columns:1fr;height:auto}.mapbox{height:62vh}.mpanel{border-left:0!important;border-top:1px solid #000;max-height:50vh}}
+.mapbox{position:relative;background:#fff;overflow:hidden;min-height:0}
+.mapbox svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.mapbox svg.drag{cursor:grabbing}
+.mapbox .c{fill:#f4f4f4;stroke:#fff;stroke-width:var(--sw,.7px);transition:fill .15s,opacity .2s}
+.mapbox .c.b1{fill:#cbcbcb}.mapbox .c.b2{fill:#a5a5a5}.mapbox .c.b3{fill:#7a7a7a}.mapbox .c.b4{fill:#474747}.mapbox .c.b5{fill:#111}
+.mapbox .c.has{cursor:pointer}
+.mapbox .c.has:hover{stroke:#000;stroke-width:calc(var(--sw,.7px)*2)}
+.mapbox .c.sel{stroke:#000;stroke-width:calc(var(--sw,.7px)*2.6)}
+.mapbox.pts .c{opacity:.38}
+.mapbox.pts .c.sel{opacity:.6}
+.mapbox .pt{fill:#000;stroke:#fff;cursor:pointer}
+.mapbox .pt.mus{fill:#2F5BEA}
+.mapbox .pt.dim{opacity:.15}
+.mapbox .pt:hover{stroke:#000}
+.mapbox .dir{fill:none;stroke:#000}
+.mapbox .zl{position:absolute;left:10px;bottom:8px;font-size:11px;line-height:15px;color:var(--grey);pointer-events:none}
+.mpanel{border-left:1px solid #000;overflow:auto;min-height:0;padding:14px 16px 18px;font-size:13px;line-height:18px}
+.mpanel h3{font:700 20px/24px Archivo,sans-serif;margin:0 0 2px}
+.mpanel .k{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 12px}
+.mpanel .back{font:700 12px/16px Archivo,sans-serif;background:none;border:0;padding:0;margin:0 0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mpanel ol{list-style:none;margin:0;padding:0}
+.mpanel .cr{display:grid;grid-template-columns:minmax(0,1fr) 34px 70px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--hair);cursor:pointer}
+.mpanel .cr:hover{background:#f6f6f6}
+.mpanel .cr b{text-align:right}
+.mpanel .cr i{display:block;height:7px;background:#000}
+.mpanel .sh{padding:7px 0;border-bottom:1px solid var(--hair)}
+.mpanel .sh b{display:block;font-size:13px}
+.mpanel .sh span{color:var(--grey);font-size:12px}
+.mpanel .sh.mus b{color:#2F5BEA}
+.mpanel h4{font:700 11px/16px Archivo,sans-serif;text-transform:uppercase;margin:14px 0 2px;color:#000}
+.mpanel .bd{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;font-size:12px}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:5px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
 #tip b{display:block}
 .leg[hidden]{display:none!important}
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;line-height:17px;color:var(--grey);margin:8px 0 0}
@@ -118,12 +142,15 @@
  <h2><span>01</span>La rete di vendita</h2>
  <p><span class="rl">R</span>Danese vende in modo diretto in due posti: lo showroom di Piazza San Nazaro in Brolo 15 a Milano e il negozio online <a class="u" href="https://onlinestore.danesemilano.com" target="_blank" rel="noopener">onlinestore.danesemilano.com</a>. Tutto il resto passa per rivenditori, agenti e la rete del gruppo Artemide, elencati nella pagina <a class="u" href="https://www.danesemilano.com/it/contacts" target="_blank" rel="noopener">contatti</a> del sito Danese, paese per paese e, per l’Italia, regione per regione.</p>
  <div class="nums" id="nums"></div>
- <div class="views" id="views"></div>
- <div class="mapbox" id="mapbox"><div id="tip"></div></div>
- <div class="leg"><span><b style="color:#000">Paesi:</b></span><span><i class="sq" style="background:#7d7d7d"></i>vendita diretta e rivenditori (Italia)</span><span><i class="sq" style="background:#b8b8b8"></i>rivenditori</span><span><i class="sq" style="background:#F6C9A4"></i>solo rete Artemide</span><span><i class="sq" style="background:repeating-linear-gradient(45deg,#8a8a8a 0 1.5px,#f1f1f1 1.5px 4px)"></i>solo agenti o distributori senza negozio indicato</span><span><i class="sq" style="background:#fff;border:2px solid #2F5BEA"></i>bordo blu: Danese è venduto anche nel bookshop di un museo</span></div>
- <div class="leg" id="legpts" hidden><span><b style="color:#000">Punti:</b></span><span><i style="background:#000"></i>rivenditori (area = numero in quella città)</span><span><i style="background:#2F5BEA"></i>bookshop di museo (Tate Britain e Design Museum a Londra, MAKK a Colonia)</span><span><i style="background:#E8772E"></i>showroom e sedi Artemide</span><span><i style="background:#fff;border:2px solid #000"></i>showroom Danese, Milano</span></div>
- <div class="leg"><span>rotella o pizzico per zoomare, trascina per spostarti, doppio clic per avvicinarti</span></div>
- <p class="g" style="font-size:12px;margin-top:8px">Con i punti accesi: posizione per città (per l’Italia: capoluogo di provincia indicato dal sito; per i musei: indirizzo esatto). I contatti senza indirizzo, quasi tutti agenti o distributori di area, non sono sulla mappa ma sono nell’elenco per paese.</p>
+ <div class="mtool">
+  <div class="seg" id="vseg"><button data-v="eu" aria-pressed="true">europa</button><button data-v="world" aria-pressed="false">mondo</button></div>
+  <div class="seg" id="lseg"><button data-l="0" aria-pressed="true">paesi</button><button data-l="1" aria-pressed="false">punti vendita</button></div>
+  <span class="sp"></span>
+  <div class="seg" id="zseg"><button data-z="out" aria-label="riduci">−</button><button data-z="in" aria-label="ingrandisci">+</button><button data-z="reset">tutto</button></div>
+ </div>
+ <div class="mwrap"><div class="mapbox" id="mapbox"><div id="tip"></div></div><aside class="mpanel" id="mpanel" aria-live="polite"></aside></div>
+ <div class="leg" id="leg"></div>
+ <p class="g" style="font-size:12px;margin-top:6px">Clic su un paese per vederne i punti vendita. Rotella o pizzico per lo zoom, trascina per spostarti. Punti posizionati per città (Italia: capoluogo di provincia indicato dal sito; musei: indirizzo esatto). I contatti senza indirizzo, quasi tutti agenti o distributori di area, sono nell’elenco del paese ma non sulla mappa.</p>
  <p style="margin-top:16px" id="readnet"></p>
 </section>
 
@@ -186,7 +213,7 @@ const pct=v=>String(v).replace('.',',')+'%';
 const QN=['missione','progetto','informazione','euforia','asse'],QL=['missione','progetto','informazione','euforia','sugli assi'],QC=['#000','#7a7a7a','#bdbdbd','#e4e4e4','#fff'];
 const qbar=d=>`<div class="qb">${QN.map((q,i)=>d[q]?`<span style="width:${d[q]}%;background:${QC[i]}" title="${QL[i]} ${pct(d[q])}"></span>`:'').join('')}</div>`;
 const ISO={IT:380,DE:276,CH:756,FR:250,GB:826,PT:620,DK:208,AT:40,SE:752,CZ:203,AU:36,HR:191,HK:344,NL:528,NO:578,US:840,SK:703,CA:124,FI:246,CL:152,KR:410,JP:392,IS:352,PL:616,RO:642,QA:634,SG:702,SI:705,SM:674,ES:724,TW:158,BE:56,EE:233,LV:428,LT:440,BG:100,HU:348};
-let M,G,view='mondo',showPts=false;
+let M,G;
 Promise.all([fetch('mercato.json',{cache:'no-cache'}).then(r=>r.json()),fetch('mercato-geo.json').then(r=>r.json())]).then(([m,g])=>{M=m;G=g;init()}).catch(()=>{$('mapbox').innerHTML='<p style="padding:20px">Dati non caricati.</p>'});
 
 function init(){
@@ -198,51 +225,89 @@ function init(){
  const top=Object.entries(byC).sort((a,b)=>b[1].length-a[1].length);
  const out=Object.entries(cont).filter(([k])=>k!=='Europa').map(([k,v])=>k+' '+v).join(', ');
  $('readnet').innerHTML=`<span class="rl">L</span>Danese è un marchio europeo, anzi italo-tedesco-svizzero: Italia, Germania, Svizzera e Francia da sole fanno ${top.slice(0,4).reduce((a,b)=>a+b[1].length,0)} contatti su ${D.length}. Fuori dall’Europa la presenza è puntiforme (${out}) e passa quasi sempre per il gruppo Artemide, che in Nord America è distributore esclusivo del marchio (<a class="u" href="https://artemide.net/en/pressroom/introducing-danese-milano" target="_blank" rel="noopener">artemide.net</a>). I rivenditori sono negozi di arredamento e di design, bookshop di tre musei (Tate Britain e Design Museum a Londra, MAKK di Colonia) e grandi negozi online come Connox e AmbienteDirect: il canale di un oggetto da regalo d’autore più che di un arredo.`;
- $('views').innerHTML=['mondo','europa','italia'].map(v=>`<button class="word" aria-pressed="${v===view}" data-v="${v}">${v}</button>`).join('')+`<span class="sp"></span><button class="ptsbtn" id="ptsbtn" aria-pressed="false">mostra i punti vendita</button>`;
- $('views').onclick=e=>{const t=e.target.closest('#ptsbtn');if(t){showPts=!showPts;t.setAttribute('aria-pressed',showPts);t.textContent=showPts?'nascondi i punti vendita':'mostra i punti vendita';$('legpts').hidden=!showPts;drawMap();return}
-  const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;[...$('views').querySelectorAll('[data-v]')].forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()};
- drawMap();countries(byC);demand();danese();sources();
+ mapInit(byC);
+ countries(byC);demand();danese();sources();
 }
-function drawMap(){
- const g=view==='mondo'?G.world:view==='europa'?G.eu:G.it,[x0,x1,y0,y1]=g.box,P=(lo,la)=>[(lo-x0)*g.kx,(y1-la)*g.ky];
- const T={};M.dealers.forEach(o=>{const id=ISO[o.iso],t=T[id]||(T[id]={r:0,a:0,g:0});if(o.tipo==='rivenditore')t.r++;else if(o.tipo==='rete Artemide')t.a++;else t.g++});
- const MU={};M.dealers.forEach(o=>{if(o.museo)(MU[ISO[o.iso]]=MU[ISO[o.iso]]||[]).push(o.museo)});
- const cls=id=>{const t=T[id];if(!t)return '';return (id===380?' cd':t.r?' cr':t.a?' ca':' cg')+(MU[id]?' cm':'')};
- const tit=(p)=>{const t=T[+p.id];if(!t)return p.name;return p.name+' · '+[t.r?t.r+' rivenditori':'',t.a?t.a+' rete Artemide':'',t.g?t.g+' agenti/distributori':''].filter(Boolean).join(', ')+(MU[+p.id]?' · bookshop di museo: '+MU[+p.id].join(', '):'')};
- const k=view==='mondo'?1.6:view==='europa'?2.2:2.6;
- let s=`<svg viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="Mappa dei rivenditori Danese, vista ${view}"><defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f1f1f1"/><line x1="0" y1="0" x2="0" y2="5" stroke="#8a8a8a" stroke-width="1.6"/></pattern></defs><g id="zg">`;
- s+=g.paths.map(p=>`<path class="c${cls(+p.id)}" d="${p.d}"><title>${esc(tit(p))}</title></path>`).join('');
- const pts=showPts?M.punti.filter(p=>p.lon>=x0-1&&p.lon<=x1+1&&p.lat>=y0-1&&p.lat<=y1+1).sort((a,b)=>(!!a.museo-!!b.museo)||b.n-a.n):[];
- pts.forEach(p=>{const [x,y]=P(p.lon,p.lat);s+=`<circle class="pt${p.museo?' mus':p.tipo==='rete Artemide'?' art':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" data-r="${(k*1.9*Math.sqrt(p.n)*(p.museo?1.5:1)).toFixed(2)}" data-i="${M.punti.indexOf(p)}"/>`});
- const d=M.diretto[0],[dx,dy]=P(d.lon,d.lat);
- if(showPts&&d.lon>=x0&&d.lon<=x1){s+=`<circle class="dir" cx="${dx}" cy="${dy}" data-r="${k*4.5}"/><text id="dirt" x="${dx}" y="${dy}" data-k="${k}">showroom Danese</text>`}
- s+='</g></svg><div class="zb"><button class="act" data-z="in" aria-label="ingrandisci">+</button><button class="act" data-z="out" aria-label="riduci">−</button><button class="act" data-z="reset">reset</button></div>';
- const box=$('mapbox'),tip=$('tip');box.innerHTML=s;box.appendChild(tip);
- const svg=box.querySelector('svg');let vb=[0,0,g.W,g.H];
- const apply=()=>{svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));const z=g.W/vb[2],f=1/Math.pow(z,.75);
-  svg.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',(+c.dataset.r*f).toFixed(2));c.style.strokeWidth=(c.classList.contains('dir')?2.5:.8)/z});
-  svg.querySelectorAll('path.c').forEach(()=>{});svg.style.setProperty('--sw',(.6/z)+'px');
-  const t=svg.querySelector('#dirt');if(t){const kk=+t.dataset.k*f;t.setAttribute('x',dx+kk*6);t.setAttribute('y',dy-kk*5);t.style.fontSize=(11/z)+'px';t.style.strokeWidth=(3/z)+'px'}};
- const zoomAt=(fx,fy,m)=>{const z=g.W/vb[2],nz=Math.min(16,Math.max(1,z*m)),nw=g.W/nz,nh=g.H/nz;
-  vb=[vb[0]+(vb[2]-nw)*fx,vb[1]+(vb[3]-nh)*fy,nw,nh];clamp();apply()};
- const clamp=()=>{vb[0]=Math.min(Math.max(vb[0],0),g.W-vb[2]);vb[1]=Math.min(Math.max(vb[1],0),g.H-vb[3])};
- const rel=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
- svg.addEventListener('wheel',e=>{e.preventDefault();const [fx,fy]=rel(e);zoomAt(fx,fy,Math.exp(-e.deltaY*.0022))},{passive:false});
- svg.addEventListener('dblclick',e=>{const [fx,fy]=rel(e);zoomAt(fx,fy,2)});
- const ptr=new Map();let last=null,pinch=null;
- svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}svg.classList.add('drag')});
- svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect();
-  if(ptr.size===2&&pinch){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(((a[0]+b[0])/2-r.left)/r.width,((a[1]+b[1])/2-r.top)/r.height,d/pinch);pinch=d;return}
-  const dxp=(e.clientX-last[0])*vb[2]/r.width,dyp=(e.clientY-last[1])*vb[3]/r.height;vb[0]-=dxp;vb[1]-=dyp;last=[e.clientX,e.clientY];clamp();apply();tip.style.display='none'});
- const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)svg.classList.remove('drag');else last=[...ptr.values()][0]};
- svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
- box.querySelector('.zb').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;if(b.dataset.z==='reset'){vb=[0,0,g.W,g.H];apply()}else zoomAt(.5,.5,b.dataset.z==='in'?1.6:1/1.6)};
- apply();
- box.onmousemove=e=>{if(ptr.size)return;const c=e.target.closest('circle.pt');if(!c){tip.style.display='none';return}
-  const p=M.punti[+c.dataset.i],r=box.getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(p.citta)} · ${p.n}</b>${p.museo?'<i>bookshop di museo: '+esc(p.museo.join(', '))+'</i><br>':''}${p.nomi.slice(0,10).map(esc).join('<br>')}${p.nomi.length>10?'<br>…':''}`;
-  tip.style.display='block';const lx=e.clientX-r.left+14;tip.style.left=Math.min(lx,r.width-290)+'px';tip.style.top=(e.clientY-r.top+14)+'px'};
- box.onmouseleave=()=>tip.style.display='none';
+function mapInit(byC){
+ const BIN=n=>n>=50?5:n>=15?4:n>=5?3:n>=2?2:1, BL=['1','2–4','5–14','15–49','50 e oltre'], BC=['#cbcbcb','#a5a5a5','#7a7a7a','#474747','#111'];
+ const byId={};Object.entries(byC).forEach(([p,L])=>byId[ISO[L[0].iso]]={paese:p,L});
+ let view='eu',pts=false,sel=null,vb,g,svg,anim=null;
+ const box=$('mapbox'),tip=$('tip'),panel=$('mpanel');
+ const leg=()=>{$('leg').innerHTML=`<span><b style="color:#000">contatti di vendita per paese</b></span>`+BL.map((l,i)=>`<span><i class="sq" style="background:${BC[i]};border-color:${BC[i]}"></i>${l}</span>`).join('')+(pts?`<span style="margin-left:12px"><i style="background:#000"></i>punto vendita (area = numero nella città)</span><span><i style="background:#2F5BEA"></i>bookshop di museo</span><span><i style="background:#fff;border:2px solid #000"></i>showroom Danese, Milano</span>`:'')};
+ function draw(){
+  g=G[view];vb=[0,0,g.W,g.H];
+  let h=`<svg viewBox="0 0 ${g.W} ${g.H}" preserveAspectRatio="xMidYMid meet"><g>`;
+  h+=g.paths.map(p=>{const c=byId[p.id];return `<path class="c${c?' has b'+BIN(c.L.length):''}${sel===p.id?' sel':''}" data-id="${p.id}" d="${p.d}"/>`}).join('');
+  if(pts){
+   const P=M.punti.map((p,i)=>({p,i,xy:g.pts[i]})).filter(o=>o.xy).sort((a,b)=>(!!a.p.museo-!!b.p.museo)||b.p.n-a.p.n);
+   h+=P.map(o=>`<circle class="pt${o.p.museo?' mus':''}${sel&&ISO[isoOf(o.p.paese)]!==sel?' dim':''}" cx="${o.xy[0]}" cy="${o.xy[1]}" data-r="${(Math.sqrt(o.p.n)*2.2*(o.p.museo?1.3:1)+1.2).toFixed(2)}" data-i="${o.i}"/>`).join('');
+   if(g.dir)h+=`<circle class="dir" cx="${g.dir[0]}" cy="${g.dir[1]}" data-r="7"/>`;
+  }
+  h+='</g></svg><div class="zl">'+(view==='eu'?'Europa · proiezione conica conforme':'Mondo · proiezione Natural Earth')+'</div>';
+  box.innerHTML=h;box.appendChild(tip);box.classList.toggle('pts',pts);svg=box.querySelector('svg');bind();apply();leg();
+ }
+ const isoOf=p=>{const o=M.dealers.find(d=>d.paese===p);return o&&o.iso};
+ function apply(){svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));const z=g.W/vb[2];
+  svg.style.setProperty('--sw',(.7/z)+'px');const f=1/Math.pow(z,.7);
+  svg.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',(+c.dataset.r*f).toFixed(2));c.style.strokeWidth=(c.classList.contains('dir')?2.4:.8)/z})}
+ const clamp=v=>{const w=Math.min(g.W,Math.max(g.W/24,v[2])),h=w*g.H/g.W;return [Math.min(Math.max(v[0],-w*.3),g.W-w*.7),Math.min(Math.max(v[1],-h*.3),g.H-h*.7),w,h]};
+ function animTo(t){t=clamp(t);cancelAnimationFrame(anim);const s0=vb.slice(),t0=performance.now();
+  const st=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);vb=s0.map((v,i)=>v+(t[i]-v)*e);apply();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ function zoomAt(fx,fy,m){const nw=vb[2]/m;vb=clamp([vb[0]+(vb[2]-nw)*fx,vb[1]+(vb[3]-nw*g.H/g.W)*fy,nw,nw*g.H/g.W]);apply()}
+ const rel=e=>{const r=svg.getBoundingClientRect(),sc=Math.min(r.width/g.W,r.height/g.H),ox=(r.width-g.W*sc)/2,oy=(r.height-g.H*sc)/2;return [Math.min(1,Math.max(0,(e.clientX-r.left-ox)/(g.W*sc))),Math.min(1,Math.max(0,(e.clientY-r.top-oy)/(g.H*sc)))]};
+ function focus(id){const el=svg.querySelector(`path[data-id="${id}"]`);if(!el)return;
+  // largest sub-polygon bbox: use getBBox of whole, but for countries with far islands (FR, NO, US) clip to main part via points
+  let b=el.getBBox();const c=byId[id];
+  const ps=c?M.punti.map((p,i)=>p.paese===c.paese?g.pts[i]:null).filter(Boolean):[];
+  if(ps.length>=1&&(b.width>g.W*.25||b.height>g.H*.25)){const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);b={x:x0,y:y0,width:Math.max(x1-x0,g.W*.06),height:Math.max(y1-y0,g.H*.06)}}
+  const pad=.18,w0=b.width*(1+pad*2),h0=b.height*(1+pad*2),ar=g.W/g.H;let w=Math.max(w0,h0*ar);const h=w/ar;
+  animTo([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h])}
+ function select(id,zoom=true){
+  const c=byId[id];if(!c)return;
+  if(view==='world'&&c.L[0].continente==='Europa'){view='eu';setSeg('vseg','eu');sel=id;draw();}
+  else{sel=id;svg.querySelectorAll('path.c').forEach(p=>p.classList.toggle('sel',+p.dataset.id===id));svg.querySelectorAll('circle.pt').forEach(ci=>ci.classList.toggle('dim',M.punti[+ci.dataset.i].paese!==c.paese))}
+  if(zoom)focus(id);showCountry(c)}
+ function clear(){sel=null;svg.querySelectorAll('.sel').forEach(p=>p.classList.remove('sel'));svg.querySelectorAll('.dim').forEach(p=>p.classList.remove('dim'));animTo([0,0,g.W,g.H]);showAll()}
+ function showAll(){const R=Object.values(byId).sort((a,b)=>b.L.length-a.L.length),mx=R[0].L.length;const mus=M.dealers.filter(o=>o.museo).length;
+  panel.innerHTML=`<h3>${M.dealers.length} contatti</h3><p class="k">in ${Object.keys(byC).length} paesi · clic su un paese della lista o della mappa${mus?` · <span style="color:#2F5BEA">${mus} bookshop di museo</span>`:''}</p><ol>`+
+  Object.entries(byC).sort((a,b)=>b[1].length-a[1].length).map(([p,L])=>`<li class="cr" data-iso="${ISO[L[0].iso]}" data-p="${esc(p)}"><span>${esc(p)}${L.some(o=>o.museo)?' <span style="color:#2F5BEA">●</span>':''}</span><b>${L.length}</b><span><i style="width:${Math.max(3,100*Math.sqrt(L.length/mx))}%"></i></span></li>`).join('')+'</ol>';
+  panel.querySelectorAll('.cr').forEach(li=>li.onclick=()=>{const id=+li.dataset.iso;if(byId[id]&&svg.querySelector(`path[data-id="${id}"]`))select(id);else showCountry({paese:li.dataset.p,L:byC[li.dataset.p]})});panel.scrollTop=0}
+ function showCountry(c){const L=c.L,cnt=t=>L.filter(o=>o.tipo===t).length,sh=cnt('rivenditore'),ar=cnt('rete Artemide'),dc=cnt('contatto commerciale Danese'),ag=L.length-sh-ar-dc,mus=L.filter(o=>o.museo);
+  const item=o=>`<div class="sh${o.museo?' mus':''}"><b>${esc(o.nome)}</b><span>${esc(o.citta||o.provincia||'')}${o.museo?' · bookshop di museo: '+esc(o.museo):''}${o.tipo!=='rivenditore'?' · '+esc(o.tipo):''}</span></div>`;
+  let body;if(c.paese==='Italia'){const R={};L.forEach(o=>{(R[o.regione]=R[o.regione]||[]).push(o)});body=`<div class="sh"><b>Danese Milano showroom</b><span>Milano · vendita diretta</span></div>`+Object.entries(R).sort((a,b)=>b[1].length-a[1].length).map(([r,l])=>`<h4>${esc(r)} · ${l.length}</h4>`+l.sort((a,b)=>(a.provincia||'').localeCompare(b.provincia||'')).map(o=>item({...o,citta:o.provincia})).join('')).join('')}
+  else body=L.slice().sort((a,b)=>(!!b.museo-!!a.museo)||(a.citta||'zz').localeCompare(b.citta||'zz')).map(item).join('');
+  panel.innerHTML=`<button class="back" id="pback">← tutti i paesi</button><h3>${esc(c.paese)}</h3><p class="k">${L.length} contatti di vendita</p><div class="bd">${[sh?`<span><b>${sh}</b> rivenditori</span>`:'',ar?`<span><b>${ar}</b> rete Artemide</span>`:'',ag?`<span><b>${ag}</b> agenti o distributori</span>`:'',dc?`<span><b>${dc}</b> contatto Danese</span>`:'',mus.length?`<span style="color:#2F5BEA"><b>${mus.length}</b> bookshop di museo</span>`:''].join('')}</div>${body}`;
+  $('pback').onclick=clear;panel.scrollTop=0}
+ function bind(){
+  svg.addEventListener('wheel',e=>{e.preventDefault();const [fx,fy]=rel(e);zoomAt(fx,fy,Math.exp(-e.deltaY*.0022))},{passive:false});
+  svg.addEventListener('dblclick',e=>{const [fx,fy]=rel(e);zoomAt(fx,fy,2)});
+  const ptr=new Map();let last=null,pinch=null,moved=0;
+  svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];moved=0;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  svg.addEventListener('pointermove',e=>{
+   if(!ptr.has(e.pointerId)){hover(e);return}
+   ptr.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect(),sc=Math.min(r.width/g.W,r.height/g.H)*g.W/vb[2];
+   if(ptr.size===2&&pinch){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const [fx,fy]=rel({clientX:(a[0]+b[0])/2,clientY:(a[1]+b[1])/2});zoomAt(fx,fy,d/pinch);pinch=d;return}
+   const dx=e.clientX-last[0],dy=e.clientY-last[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<4)return;
+   if(!svg.classList.contains('drag')){svg.classList.add('drag');svg.setPointerCapture(e.pointerId)}
+   vb=clamp([vb[0]-dx/sc,vb[1]-dy/sc,vb[2],vb[3]]);last=[e.clientX,e.clientY];apply();tip.style.display='none'});
+  const up=e=>{const wasDrag=svg.classList.contains('drag');ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)svg.classList.remove('drag');
+   if(!wasDrag&&moved<4&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);const c=t&&t.closest('path.c.has');const pt=t&&t.closest('circle.pt');
+    if(pt){const pp=M.punti[+pt.dataset.i];const id=ISO[isoOf(pp.paese)];if(byId[id])select(id,sel!==id)}else if(c)select(+c.dataset.id);else if(sel)clear()}};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('pointerleave',()=>tip.style.display='none');
+ }
+ function hover(e){const t=e.target,r=box.getBoundingClientRect();let h='';
+  if(t.matches('circle.pt')){const p=M.punti[+t.dataset.i];h=`<b>${esc(p.citta)} · ${p.n}</b>${p.museo?'<span style="color:#2F5BEA">bookshop di museo: '+esc(p.museo.join(', '))+'</span><br>':''}${p.nomi.slice(0,8).map(esc).join('<br>')}${p.nomi.length>8?'<br>…':''}`}
+  else if(t.matches('circle.dir'))h='<b>Danese Milano showroom</b>Piazza S. Nazaro in Brolo 15 · vendita diretta';
+  else if(t.matches('path.c.has')){const c=byId[+t.dataset.id];h=`<b>${esc(c.paese)} · ${c.L.length}</b>clic per i punti vendita`}
+  else if(t.matches('path.c')){h='';}
+  if(!h){tip.style.display='none';return}
+  tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-270)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}
+ const setSeg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v||b.dataset.l)===String(v)));
+ $('vseg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===view)return;view=b.dataset.v;setSeg('vseg',view);const s0=sel;draw();if(s0&&svg.querySelector(`path[data-id="${s0}"]`))focus(s0)};
+ $('lseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pts=b.dataset.l==='1';setSeg('lseg',b.dataset.l);const v0=vb.slice();draw();vb=v0;apply()};
+ $('zseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='reset'){animTo([0,0,g.W,g.H]);return}const m=z==='in'?1.7:1/1.7,nw=vb[2]/m,nh=nw*g.H/g.W;animTo([vb[0]+(vb[2]-nw)/2,vb[1]+(vb[3]-nh)/2,nw,nh])};
+ draw();showAll();
 }
 function countries(byC){
  const rows=Object.entries(byC).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])),mx=rows[0][1].length;
