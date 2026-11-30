@@ -26,8 +26,6 @@
 .nums b{display:block;font:700 32px/36px Archivo,sans-serif}
 .nums span{font-size:12px;line-height:17px;color:var(--grey)}
 @media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
-.views{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin:6px 0 4px}
-.views .lab{margin:0 6px 0 0}
 .chart{position:relative;margin-top:6px}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .row{cursor:pointer}
@@ -80,9 +78,6 @@
 <section class="sec" id="fasce">
  <h2><span>01</span>Fasce di prezzo per categoria</h2>
  <div class="nums" id="nums"></div>
- <div class="views">
-  <p class="lab">ordine</p><button class="word" aria-pressed="true" data-o="cat">come le tavole</button><button class="word" aria-pressed="false" data-o="med">per mediana</button>
- </div>
  <p class="g" style="font-size:13px;line-height:18px;margin:0;max-width:90ch" id="scalenote"></p>
  <div class="chart" id="chart"><div id="tip"></div></div>
 </section>
@@ -122,10 +117,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const th=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>v==null?'—':th(v)+' €';
 const SRCN={'onlinestore.danesemilano.com':'negozio ufficiale Danese','shop.mohd.it':'shop.mohd.it','agati.it':'agati.it','designrepublic.com':'designrepublic.com','ambientedirect.com':'ambientedirect.com','lights.ie':'lights.ie'};
-let D,order='cat';
+let D;
 function draw(){
  const NW=$('chart').clientWidth<700;const W=NW?420:1000,LW=230,RW=150,X0=NW?8:LW+12,X1=NW?W-8:W-RW-14,RH=NW?78:58,TOP=34,OFF=NW?12:0;
- const cats=D.categorie.slice();if(order==='med')cats.sort((a,b)=>b.mediana-a.mediana);
+ const cats=D.categorie.slice();
  const all=D.prodotti.filter(p=>p.prezzo);const mx=Math.max(...all.map(p=>p.prezzo)),mn=Math.min(...all.map(p=>p.prezzo));
  const LMIN=25,LMAX=3000;
  const sx=v=>X0+(Math.log(v)-Math.log(LMIN))/(Math.log(LMAX)-Math.log(LMIN))*(X1-X0);
@@ -160,7 +155,6 @@ function init(d){D=d;const pr=D.prodotti.filter(p=>p.prezzo).map(p=>p.prezzo).so
  $('nums').innerHTML=`<div><b>${pr.length} / ${D.prodotti.length}</b><span>famiglie del catalogo con un prezzo pubblico</span></div><div><b>${eur(pr[0])} – ${eur(pr[pr.length-1])}</b><span>dal più economico al più caro</span></div><div><b>${eur(med)}</b><span>mediana di tutto il catalogo</span></div><div><b>${uff}</b><span>prezzi dal negozio ufficiale Danese, gli altri da rivenditori</span></div>`;
  const miss=D.prodotti.filter(p=>!p.prezzo);$('missing').textContent=`${miss.length} famiglie su ${D.prodotti.length} senza prezzo pubblico: `+miss.map(p=>p.famiglia).join(', ')+'.';
  draw();table();}
-document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{order=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('tab').addEventListener('click',e=>{const r=e.target.closest('tr.p');if(r&&!e.target.closest('a'))toggle(r.dataset.c)});
 $('chart').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){toggle(r.dataset.c,true)}});
 $('chart').addEventListener('pointermove',e=>{const tip=$('tip');const c=e.target.closest('.pd');if(!c){tip.style.display='none';return}
