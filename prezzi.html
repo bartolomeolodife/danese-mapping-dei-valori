@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prezzi danese · mapping dei valori</title>
+<meta name="description" content="Fasce di prezzo del catalogo Danese Milano per categoria. Progetto di studio, ISIA Roma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lead{padding:26px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.lead h1{font:700 32px/36px Archivo,sans-serif;margin:0}
+.lead p{margin:0 0 10px;font-size:16px;line-height:23px;max-width:66ch}
+.lead a,.sec a.u{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
+.idx{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px 0;border-bottom:1px solid var(--ink);font:700 14px/20px Archivo,sans-serif}
+.idx a{color:var(--grey)}
+.sec{border-bottom:1px solid var(--ink);padding:26px 0 30px;scroll-margin-top:10px}
+.sec>h2{font:700 24px/30px Archivo,sans-serif;margin:0 0 6px}
+.sec>h2 span{color:var(--grey);font-weight:400;margin-right:10px}
+.sec>p{margin:0 0 10px;max-width:80ch;font-size:16px;line-height:23px}
+.rl{font:700 11px/16px Archivo,sans-serif;border:1px solid #000;padding:0 4px;margin-right:6px;vertical-align:1px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:18px 0}
+.nums div{padding:12px 14px 12px 0;border-right:1px solid var(--hair)}.nums div+div{padding-left:14px}.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 32px/36px Archivo,sans-serif}
+.nums span{font-size:12px;line-height:17px;color:var(--grey)}
+@media(max-width:866px){.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important}}
+.views{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin:6px 0 4px}
+.views .lab{margin:0 6px 0 0}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .row{cursor:pointer}
+.chart .row:hover .hl{fill:#f4f4f4}
+.chart .pd{fill:#fff;stroke:#000;stroke-width:1.2px;cursor:pointer}
+.chart .pd:hover,.chart .pd.on{fill:#000}
+.chart .band{fill:#c8c8c8}
+.chart .med{stroke:#000;stroke-width:3px}
+.chart text{font-family:Archivo,Helvetica,sans-serif}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 8px;font-size:12px;line-height:16px;max-width:260px;display:none;z-index:3}
+#tip b{display:block;font-size:13px}
+#tip img{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:6px}
+.tab{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:14px}
+.tab th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 8px 6px 0}
+.tab th.n,.tab td.n{text-align:right}
+.tab td{border-bottom:1px solid var(--hair);padding:7px 8px 7px 0;vertical-align:top}
+.tab td.n{font-weight:700;white-space:nowrap}
+.tab tr.p{cursor:pointer}.tab tr.p:hover td{background:#f6f6f6}
+.tab tr.p td:first-child::before{content:'+ ';font-weight:700}
+.tab tr.p.open td:first-child::before{content:'− '}
+.tab tr.d td{padding:0 0 16px;background:#fff!important}
+.tab tr.d[hidden]{display:none}
+.pl{columns:3 250px;column-gap:24px;font-size:13px;line-height:18px;margin:8px 0 0}
+.pl p{margin:0 0 6px;break-inside:avoid;display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.pl p b{white-space:nowrap}
+.pl p.no{color:var(--light)}
+.pl a{text-decoration:underline;text-underline-offset:2px}
+.pl small{display:block;color:var(--grey);font-size:11px;line-height:15px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:12px}
+.notes h3{font:700 16px/22px Archivo,sans-serif;margin:0 0 6px}
+.notes p{margin:0 0 10px;font-size:14px;line-height:20px}
+@media(max-width:866px){.notes{grid-template-columns:1fr}}
+.dl{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
+ <nav class="menu"><a href="index.html">mappe</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="mercato.html">mercato danese</a><a href="prezzi.html" aria-current="page">prezzi danese</a><a href="progetto.html">progetto e fonti</a></nav>
+</header>
+<div class="lead">
+ <h1>Prezzi Danese</h1>
+ <div><p>Le fasce di prezzo del catalogo Danese 2026, una per ognuna delle otto categorie delle tavole tipologiche. Per ogni famiglia contiamo il <b>prezzo d’ingresso</b>: la versione più economica (misura, finitura o colore), IVA inclusa, in euro.</p>
+ <p>La barra va dal prodotto più economico al più caro della categoria, il segno nero è la mediana (metà dei prodotti costa meno, metà di più), ogni cerchio è una famiglia.</p>
+ <p class="g"><span class="rl">R</span>prezzi rilevati dai negozi, ognuno con la sua fonte. Rilevazione del 30/11/2026. Dati scaricabili: <a href="dati/danese_prezzi.csv">danese_prezzi.csv</a>.</p></div>
+</div>
+<nav class="idx"><a href="#fasce">fasce per categoria</a><a href="#elenco">elenco dei prezzi</a><a href="#fonti">fonti e limiti</a></nav>
+
+<section class="sec" id="fasce">
+ <h2><span>01</span>Fasce di prezzo per categoria</h2>
+ <div class="nums" id="nums"></div>
+ <div class="views">
+  <p class="lab">scala</p><button class="word" aria-pressed="true" data-s="log">logaritmica</button><button class="word" aria-pressed="false" data-s="lin">lineare</button>
+  <p class="lab" style="margin-left:18px">ordine</p><button class="word" aria-pressed="true" data-o="cat">come le tavole</button><button class="word" aria-pressed="false" data-o="med">per mediana</button>
+ </div>
+ <p class="g" style="font-size:13px;line-height:18px;margin:0;max-width:90ch" id="scalenote"></p>
+ <div class="chart" id="chart"><div id="tip"></div></div>
+</section>
+
+<section class="sec" id="elenco">
+ <h2><span>02</span>Elenco dei prezzi</h2>
+ <p>Clic su una categoria per vedere tutte le famiglie, dalla più economica alla più cara, con la fonte del prezzo. In grigio le famiglie di cui non abbiamo trovato un prezzo pubblico.</p>
+ <table class="tab" id="tab"><thead><tr><th>categoria</th><th class="n">famiglie</th><th class="n">con prezzo</th><th class="n">min</th><th class="n">mediana</th><th class="n">max</th><th>più economico · più caro</th></tr></thead><tbody></tbody></table>
+ <a class="dl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
+</section>
+
+<section class="sec" id="fonti">
+ <h2><span>03</span>Fonti e limiti</h2>
+ <div class="notes">
+  <div><h3>Da dove vengono i prezzi</h3>
+  <p>Prima fonte il negozio ufficiale, onlinestore.danesemilano.com (prezzo di listino in Italia). Per le famiglie che lì non ci sono: il prezzo pieno «invece di» di shop.mohd.it, che coincide con il listino Danese su tutti i prodotti in comune; il prezzo di listino di agati.it per le lampade prodotte da Artemide.</p>
+  <p>Per arredi e librerie che nessuno dei due vende: designrepublic.com e ambientedirect.com, segnati come «prezzo del rivenditore».</p></div>
+  <div><h3>Quanto sono confrontabili</h3>
+  <p>Sui prodotti in comune Design Republic costa in media circa il 2% meno del listino, AmbienteDirect circa il 5% più. Abbastanza per leggere le fasce, non per confrontare due prodotti vicini.</p>
+  <p>Itka Table ha solo un prezzo consigliato irlandese (lights.ie): l’abbiamo tenuto e segnato. Black Friday: dove un negozio mostra uno sconto abbiamo preso il prezzo pieno.</p></div>
+  <div><h3>Cosa manca</h3>
+  <p id="missing"></p>
+  <p>Mancano soprattutto gli arredi da contract (Bincan, Familia, transenne, leggio), i pezzi su richiesta e alcune novità 2025–2026 non ancora vendute online. Per Sedute e tavoli il prezzo c’è solo per 5 famiglie su 12: quella fascia è la meno affidabile. Il listino completo si può chiedere allo showroom Danese di Milano.</p></div>
+ </div>
+</section>
+
+<footer>
+ <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
+ <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
+ <div><p><b>Fonti</b></p><p>onlinestore.danesemilano.com, shop.mohd.it, agati.it, designrepublic.com, ambientedirect.com, lights.ie, consultati il 30/11/2026. Categorie e famiglie dal Danese Catalogue 2026.</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano. I prezzi possono cambiare: valgono alla data della rilevazione.</p></div>
+</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const th=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const eur=v=>v==null?'—':th(v)+' €';
+const SRCN={'onlinestore.danesemilano.com':'negozio ufficiale Danese','shop.mohd.it':'shop.mohd.it','agati.it':'agati.it','designrepublic.com':'designrepublic.com','ambientedirect.com':'ambientedirect.com','lights.ie':'lights.ie'};
+let D,scale='log',order='cat',open=null;
+function draw(){
+ const NW=$('chart').clientWidth<700;const W=NW?420:1000,LW=230,RW=150,X0=NW?8:LW+12,X1=NW?W-8:W-RW-14,RH=NW?78:58,TOP=34,OFF=NW?12:0;
+ const cats=D.categorie.slice();if(order==='med')cats.sort((a,b)=>b.mediana-a.mediana);
+ const all=D.prodotti.filter(p=>p.prezzo);const mx=Math.max(...all.map(p=>p.prezzo)),mn=Math.min(...all.map(p=>p.prezzo));
+ const LMIN=25,LMAX=3000;
+ const sx=scale==='log'?v=>X0+(Math.log(v)-Math.log(LMIN))/(Math.log(LMAX)-Math.log(LMIN))*(X1-X0):v=>X0+v/3000*(X1-X0);
+ const ticks=scale==='log'?(NW?[50,100,250,500,1000,2500]:[25,50,100,250,500,1000,2500]):(NW?[0,1000,2000,3000]:[0,500,1000,1500,2000,2500,3000]);
+ // posizioni dei cerchi: impilati in verticale quando cadono vicini
+ const lay=cats.map(c=>{const ps=D.prodotti.filter(p=>p.categoria===c.categoria&&p.prezzo).sort((a,b)=>a.prezzo-b.prezzo);const placed=[];
+  ps.forEach(p=>{const x=sx(p.prezzo);let k=0;while(placed.some(q=>Math.abs(q.x-x)<7.5&&q.k===k))k++;placed.push({p,x,k})});
+  const mk=Math.max(0,...placed.map(q=>q.k));return {c,placed,rh:Math.max(RH,(Math.ceil(mk/2)*2+1)*7.5+26+(NW?36:0))}});
+ const H=TOP+lay.reduce((a,l)=>a+l.rh,0)+8;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fasce di prezzo Danese per categoria, dal minimo al massimo con la mediana">`;
+ ticks.forEach(t=>{const x=sx(Math.max(t,scale==='log'?LMIN:0));s+=`<line x1="${x}" y1="${TOP-6}" x2="${x}" y2="${H-4}" stroke="#e4e4e4"/><text x="${x}" y="${TOP-14}" font-size="12" fill="#464646" text-anchor="middle">${th(t)} €</text>`});
+ let y=TOP;lay.forEach(({c,placed,rh})=>{const cy=y+rh/2+(NW?14:0),ly=NW?y+18:cy-3,ly2=NW?y+32:cy+14;
+  s+=`<g class="row" data-c="${esc(c.categoria)}"><rect class="hl" x="0" y="${y}" width="${W}" height="${rh}" fill="#fff"/><line x1="0" y1="${y+rh}" x2="${W}" y2="${y+rh}" stroke="#d6d6d6"/>`;
+  s+=`<text x="0" y="${ly}" font-size="15" font-weight="700" fill="#000">${esc(c.categoria)}</text><text x="0" y="${ly2}" font-size="12" fill="#464646">${c.con_prezzo} famiglie con prezzo su ${c.n}</text>`;
+  const a=sx(c.min),b=sx(c.max);s+=`<rect class="band" x="${a}" y="${cy-7}" width="${Math.max(2,b-a)}" height="14"/>`;
+  const m=sx(c.mediana);s+=`<line class="med" x1="${m}" y1="${cy-15}" x2="${m}" y2="${cy+15}"/>`;
+  placed.forEach(({p,x,k})=>{const yy=cy+(k%2?1:-1)*Math.ceil(k/2)*7.5;s+=`<circle class="pd" cx="${x.toFixed(1)}" cy="${yy}" r="3.6" data-n="${esc(p.famiglia)}"><title>${esc(p.famiglia)} · ${eur(p.prezzo)}</title></circle>`});
+  s+=`<text x="${W}" y="${ly}" font-size="15" font-weight="700" text-anchor="end">${eur(c.min)} – ${eur(c.max)}</text><text x="${W}" y="${ly2}" font-size="12" fill="#464646" text-anchor="end">mediana ${eur(c.mediana)}</text></g>`;y+=rh});
+ s+='</svg>';
+ const ch=$('chart');const tip=$('tip');ch.innerHTML=s;ch.appendChild(tip);
+ $('scalenote').textContent=scale==='log'?'Scala logaritmica: ogni tacca raddoppia o più il prezzo. Serve perché il catalogo va da 35 € a quasi 3.000 €: in scala lineare tutti gli oggetti sotto i 500 € finirebbero schiacciati a sinistra.':'Scala lineare: le distanze sono proporzionali agli euro. Si vede quanto pochi pezzi (Gondola, Paros H, le librerie) stiano lontani da tutto il resto.';
+}
+function table(){
+ const tb=$('tab').querySelector('tbody');
+ tb.innerHTML=D.categorie.map(c=>{const ps=D.prodotti.filter(p=>p.categoria===c.categoria).sort((a,b)=>(a.prezzo==null)-(b.prezzo==null)||(a.prezzo||0)-(b.prezzo||0));
+  const list=ps.map(p=>p.prezzo?`<p><span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.famiglia)}</a>`:esc(p.famiglia)}<small>${esc(SRCN[p.fonte]||p.fonte)}${p.tipo==='negozio'?' · prezzo del rivenditore':''}${p.nota?' · '+esc(p.nota):''}</small></span><b>${eur(p.prezzo)}</b></p>`:`<p class="no"><span>${esc(p.famiglia)}<small>nessun prezzo pubblico trovato</small></span><b>—</b></p>`).join('');
+  return `<tr class="p" data-c="${esc(c.categoria)}"><td><b>${esc(c.categoria)}</b></td><td class="n">${c.n}</td><td class="n">${c.con_prezzo}</td><td class="n">${eur(c.min)}</td><td class="n">${eur(c.mediana)}</td><td class="n">${eur(c.max)}</td><td class="g">${esc(c.piu_economico)} · ${esc(c.piu_caro)}</td></tr><tr class="d" hidden data-c="${esc(c.categoria)}"><td colspan="7"><div class="pl">${list}</div></td></tr>`}).join('');
+}
+function toggle(c,scroll){const tbody=$('tab').querySelector('tbody');tbody.querySelectorAll('tr.p').forEach(r=>{const on=r.dataset.c===c&&!r.classList.contains('open');r.classList.toggle('open',on);r.nextElementSibling.hidden=!on;if(on&&scroll)r.scrollIntoView({behavior:'smooth',block:'start'})})}
+function init(d){D=d;const pr=D.prodotti.filter(p=>p.prezzo).map(p=>p.prezzo).sort((a,b)=>a-b);const med=pr.length%2?pr[(pr.length-1)/2]:(pr[pr.length/2-1]+pr[pr.length/2])/2;
+ const uff=D.prodotti.filter(p=>p.fonte==='onlinestore.danesemilano.com').length;
+ $('nums').innerHTML=`<div><b>${pr.length} / ${D.prodotti.length}</b><span>famiglie del catalogo con un prezzo pubblico</span></div><div><b>${eur(pr[0])} – ${eur(pr[pr.length-1])}</b><span>dal più economico al più caro</span></div><div><b>${eur(med)}</b><span>mediana di tutto il catalogo</span></div><div><b>${uff}</b><span>prezzi dal negozio ufficiale Danese, gli altri da rivenditori</span></div>`;
+ const miss=D.prodotti.filter(p=>!p.prezzo);$('missing').textContent=`${miss.length} famiglie su ${D.prodotti.length} senza prezzo pubblico: `+miss.map(p=>p.famiglia).join(', ')+'.';
+ draw();table();}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{scale=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{order=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('tab').addEventListener('click',e=>{const r=e.target.closest('tr.p');if(r&&!e.target.closest('a'))toggle(r.dataset.c)});
+$('chart').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){toggle(r.dataset.c,true)}});
+$('chart').addEventListener('pointermove',e=>{const tip=$('tip');const c=e.target.closest('.pd');if(!c){tip.style.display='none';return}
+ const p=D.prodotti.find(x=>x.famiglia===c.dataset.n);const box=$('chart').getBoundingClientRect();
+ tip.innerHTML=`${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(p.famiglia)}</b>${eur(p.prezzo)} · ${esc(p.categoria)}<br><span class="g">${esc(SRCN[p.fonte]||p.fonte)}${p.designer?' · '+esc(p.designer):''}</span>`;
+ tip.style.display='block';const x=e.clientX-box.left+14,y=e.clientY-box.top+14;tip.style.left=Math.min(x,box.width-tip.offsetWidth-4)+'px';tip.style.top=y+'px'});
+$('chart').addEventListener('pointerleave',()=>$('tip').style.display='none');
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>D&&draw(),150)});
+if(window.PREZZI)init(window.PREZZI);else fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json()).then(init).catch(()=>{$('chart').textContent='Dati non caricati.'});
+}
+</script>
+</body>
+</html>

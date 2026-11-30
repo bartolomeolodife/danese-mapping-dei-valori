@@ -14,6 +14,7 @@ R = rilevato da una fonte; L = nostra lettura. Una cosa senza fonte non esiste.
 - `danese_classifiche_vendita.csv` — per ogni famiglia Danese: posizione nelle classifiche «più venduti» di onlinestore.danesemilano.com, connox.com e designrepublic.com, indice di vendita 0–100 (media delle posizioni normalizzate: 100 = primo), quadrante e voti; in fondo le famiglie del catalogo che non compaiono in nessuna classifica.
 - `piu_venduti_top50.csv` — i primi 50 prodotti diversi (per famiglia) ordinati per «più venduti» sui negozi Shopify di Seletti, Design House Stockholm, Alessi e Danese, abbinati alla famiglia della mappa.
 - `piu_venduti_confronto.csv` — per le stesse aziende: quote dei quadranti e baricentro del catalogo e dei primi 50; per Danese anche primi 20 per indice, coda e famiglie fuori classifica.
+- `danese_prezzi.csv` — per ogni famiglia del catalogo Danese 2026: prezzo d'ingresso (la versione più economica, IVA inclusa, euro), fonte (negozio ufficiale, shop.mohd.it, agati.it, designrepublic.com, ambientedirect.com, lights.ie), tipo di prezzo (listino o prezzo del rivenditore), nota, voti e posizione; 45 famiglie senza prezzo pubblico. Rilevato il 30/11/2026. Gli stessi dati in `../prezzi.json` per la pagina prezzi.html.
 - `../mercato.json` — tutti i dati della pagina mercato.html in un solo file. `../mercato-geo.json` — confini dei paesi (Natural Earth via world-atlas) già proiettati.
 
 ## Metodo dei voti

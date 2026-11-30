@@ -1,0 +1,82 @@
+# mapping dei valori · Fare book Danese — istruzioni per Claude
+
+Sito di studio di Alessandro dell'Aquila (Ale) e Bartolomeo Lodi-Fè per il Fare book su Danese Milano
+(Design del Prodotto 3, prof. Datti, ISIA Roma, 2026). Pubblicato con GitHub Pages dal branch `main`:
+https://bartolomeolodife.github.io/danese-mapping-dei-valori/ — ogni push su `main` va online in circa un minuto.
+Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si scrive in italiano.
+
+## Pagine e dati
+
+Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<style>` e usa `style.css`.
+
+| pagina | cosa fa | legge |
+|---|---|---|
+| `index.html` (mappe) | quadrato dei valori interattivo: aziende selezionabili, viste pallini / macchie / baricentri, ricerca, scheda prodotto | `data.json`, `search.js`, `d3-contour.js` |
+| `metodo.html` | Floch → Petitimbert → Semprini, calcolo dei voti, scale 0–3, regole fisse, perché queste aziende | numeri scritti a mano nel testo |
+| `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
+| `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |
+| `mercato.html` | rete di vendita Danese (mappa paesi, rivenditori), offerta vs domanda (più venduti), più e meno venduti Danese | `mercato.json`, `mercato-geo.json` |
+| `prezzi.html` | fasce di prezzo Danese per categoria (min–max + mediana, un cerchio per famiglia), elenco con fonte | `prezzi.json` |
+| `progetto.html` | progetto, fonti, cosa manca | testo |
+
+Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
+
+### data.json
+Array di aziende: `id, name, site, col` (colore), `note` (fonte e data, stato dei voti), `groups` (gruppi per «colora per»), `items`.
+Ogni item: `n` nome famiglia, `v` voti U P C L come stringa ("0321" = U0 P3 C2 L1), `u` link alla scheda, `i` info breve,
+`g` gruppi (`{"categoria":[...], "designer":[...], ...}`), `p` foto, `d` descrizione dalla scheda, `s:1` se il link è una ricerca, `src` se la fonte non è il sito del marchio.
+Aziende: danese (180), danese_fc (139 fuori catalogo 2015–2016), dhs (71), seletti (418), alessi (480), fornasetti (34 tipi), artemide (133), artek (145), vitra (96), gufram (38), memphis (198), meritalia (60). gufram+memphis+meritalia = «Italian Radical Design» nel menu.
+Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistra), progetto (U+L, in alto a destra), informazione (P+C, in basso a sinistra), euforia (P+L, in basso a destra); x o y = 0 → «sugli assi».
+
+### Altri file
+- `aziende.json`: per id → `perche`, `storia[]`, `valori[]`, `fonti[[titolo,url]]`.
+- `mercato.json`: `dealers` (391 contatti), `punti` (per città), `diretto`, `bs` (catalogo vs primi 50 più venduti per seletti/dhs/alessi/danese), `rank` (classifiche Danese da 3 negozi).
+- `prezzi.json`: `categorie[]` (n, con_prezzo, min, max, mediana, q1, q3) e `prodotti[]` (famiglia, categoria, prezzo, fonte, tipo, nota, voti, x, y, link, foto).
+- `dati/`: CSV scaricabili, descritti in `dati/LEGGIMI.md`. Ogni nuovo file di dati va aggiunto lì e in `archivio.html#a-dati`.
+- `strumenti/`: script e note di lavoro (vedi sotto).
+
+## Regole di stile (da rispettare)
+
+- Linee guida in testa a `style.css`: fondo bianco, nero pieno, grigio #464646 per il secondario, Archivo 400/700, filetti 1px, raggio 0, nessuna ombra, contenitore all'80%, menu e categorie in minuscolo, azioni scritte come parole («vedi tutte», «chiudi»), non bottoni colorati.
+- Sezioni numerate `01 02 03` come in mercato/prezzi; `R` = dato rilevato da una fonte con link, `L` = nostra lettura. Ogni pagina dice la data della rilevazione.
+- «Una cosa senza fonte non esiste»: ogni numero ha la sua fonte; se manca, si scrive che manca (mai inventare o stimare).
+- Testi: italiano piano, frasi brevi, niente tono da presentazione commerciale; dire i limiti dei dati.
+- Footer a quattro colonne (Progetto, Autori, Fonti/Lettura, Avvertenza): «Progetto di studio, non è un sito di Danese Milano né dei marchi citati».
+- Le pagine devono funzionare a 375 px: controllare anche il telefono.
+
+## Metodo dei voti (sintesi; per intero in `strumenti/metodo_voti.md`)
+
+- Quattro voti 0–3 per famiglia: U utopica, P pratica, C critica, L ludica. Si basano su foto, prodotto, prezzo, costruzione, descrizione della scheda.
+- P (tarata su Danese): 3 = attrezzo; 2 = uso e forma pesano uguale (lampade, sedie d'autore, specchi, tazze); 1 = uso nominale (vasi e lampade scultura, centrotavola, figure); 0 = nessun uso. Un mobile davvero usato non scende sotto P2.
+- U: 0 nessuna; 1 riferimento culturale; 2 tema di senso (identità, cura, memoria, messaggio dichiarato); 3 un modo di vivere, raro: prima di darlo si scrive quale.
+- C = economia di mezzi, ingegno, durata, semilavorato, flat pack, sostenibilità come calcolo. NON è provocazione o critica sociale: ironia e provocazione vanno in L (o U se portano un tema).
+- L = forma, gioco, ironia, lusso.
+- Famiglia = stessa linea + stesso tipo di oggetto; varianti, colori, misure ed edizioni contano una volta. Stessa linea e stesso tipo → stessi voti, salvo differenza scritta nella scheda.
+- Quando cambiano dei voti vanno ricalcolati: baricentri (automatici in index/archivio), `mercato.json` → `bs` e i testi di `mercato.html` che citano percentuali, `piu_venduti_confronto.csv`, e i numeri scritti a mano in `metodo.html` (sezione 8) e `progetto.html`.
+
+## Stato dei voti (30/11/2026)
+
+- Verificati con il metodo: Danese (8 tabelle), Seletti (v2, 256 voti corretti il 27/11), DHS (14 corretti), Gufram, Memphis, Meritalia.
+- Prima versione, da verificare scheda per scheda: Alessi (voti per tipo di oggetto e autore: 480 famiglie in 11 caselle), Fornasetti (34 tipi), Artemide, Artek, Vitra (da rivenditore, senza ufficio/contract), Danese fuori catalogo.
+- Dubbio aperto su Alessi: i 41 pezzi di Marcello Jori stanno tutti a (3,2); gli addobbi natalizi dovrebbero essere P1 → (3,1).
+
+## Prezzi (pagina prezzi.html)
+
+- Regola: prezzo d'ingresso = variante più economica della famiglia, IVA inclusa, euro. Ordine delle fonti: negozio ufficiale onlinestore.danesemilano.com → prezzo pieno «invece di» di shop.mohd.it (coincide col listino) → listino agati.it per le lampade Artemide → designrepublic.com (~2% sotto listino) e ambientedirect.com (~5% sopra), segnati come «prezzo del rivenditore».
+- 135 famiglie su 180 hanno un prezzo; mancano soprattutto contract (Bincan, Familia) e novità 2025–2026. Per aggiornare: rileggere `/products.json` del negozio ufficiale, aggiornare `strumenti/prezzi/store_danese.tsv` e il dizionario `M` in `build.py`, poi `python3 strumenti/prezzi/build.py`.
+- Idea non ancora fatta: stesse fasce per i concorrenti (Ale per ora ha chiesto solo Danese).
+
+## strumenti/
+
+- `metodo_voti.md` — il metodo completo.
+- `prezzi/` — `build.py` + `store_danese.tsv`: rigenerano `prezzi.json` e `dati/danese_prezzi.csv`.
+- `seletti/` — `score.py` + `fam2.json`: famiglie e voti Seletti v2.
+- `verifica/` — `ird_fix.py` + `ird_barto.json` (correzione Italian Radical Design), `dhs_correzioni.md`, `verifica_27-11-2026.txt` (log completo della verifica di tutte le mappe).
+- Gli script con cui Barto ha raccolto i dati di Alessi, Artemide, Artek, Vitra, Fornasetti, mercato, rivenditori e archivio web 2015–2016 non sono stati salvati (persi con la sua sessione): i dati finiti sono nei JSON/CSV. Per rifarli: Shopify `/products.json?limit=250&page=n` e `/collections/<handle>/products.json`; WordPress `/wp-json/wp/v2/...`; Memphis con richieste lente (limite di frequenza).
+
+## Come lavorare
+
+- Prima di cambiare una pagina leggerla tutta: molto codice è in una riga sola dentro `<script>`.
+- Dopo ogni modifica: aprire la pagina in un browser headless (desktop 1440 px e telefono 390 px), controllare la console, guardare lo screenshot.
+- Commit piccoli con messaggio in italiano che dice cosa cambia per chi guarda il sito. Poi push su `main` e controllare il sito online.
+- Non sostituire file interi con versioni vecchie: Barto e Ale possono aver modificato nel frattempo. `git pull` prima di lavorare.
