@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>metodo e vision · analisi danese 2026</title>
+<meta name="description" content="Come abbiamo letto Danese su una mappa valoriale e come siamo arrivati alla nuova vision e mission.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* stesso sistema di mission e vision (griglia di 10 colonne, filetti neri 1 px, numero a sinistra), con caratteri più grandi:
+   una frase grande per passo (30/36 bold), testo 20/28, poche righe. I dettagli stanno in fondo, chiusi. */
+.page{margin-top:70px}
+.open{display:grid;grid-template-columns:2fr 8fr;margin:0 0 56px}
+.open p{grid-column:2;font:700 36px/44px Archivo,sans-serif;margin:0;max-width:24ch}
+.open p+p{font:400 20px/28px Archivo,sans-serif;margin-top:22px;max-width:52ch;color:#464646}
+.rw{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid #000}
+.rw>.n{grid-column:1/3;border-right:1px solid #000;display:flex;align-items:flex-start;justify-content:center;padding-top:28px;font:700 35px/35px Archivo,sans-serif}
+.rw>.x{grid-column:3/11;padding:28px 32px 40px}
+.rw>.x.h{grid-column:3/7}
+.rw>.f{grid-column:7/11;border-left:1px solid #000}
+.rw>.f svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
+.x h2{font:700 30px/36px Archivo,sans-serif;margin:0 0 18px;max-width:26ch}
+.x p{font:400 20px/28px Archivo,sans-serif;margin:0 0 16px;max-width:46ch}
+.x p.s{font-size:15px;line-height:21px;color:#464646;max-width:60ch}
+.x a{text-decoration:underline;text-underline-offset:4px}
+.pt{list-style:none;margin:6px 0 18px;padding:0}
+.pt li{position:relative;padding:0 0 0 30px;margin:0 0 12px;font:400 20px/28px Archivo,sans-serif;max-width:46ch}
+.pt li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;background:#000}
+.pt li b{font-weight:700}
+/* tre passaggi, tre figure */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #000;margin:8px -32px -40px}
+.tri figure{margin:0;border-right:1px solid #000}.tri figure:last-child{border-right:0}
+.tri svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
+.tri figcaption{padding:6px 18px 24px;font:400 17px/24px Archivo,sans-serif}
+.tri figcaption b{display:block;font-weight:700;font-size:20px;line-height:26px;margin-bottom:4px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #000;margin:24px -32px 24px;border-bottom:1px solid #000}
+.duo figure{margin:0;border-right:1px solid #000}.duo figure:last-child{border-right:0}
+.duo svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
+.duo figcaption{padding:4px 18px 18px;font:400 17px/24px Archivo,sans-serif}.duo figcaption b{font-weight:700}
+.big{font:700 30px/38px Archivo,sans-serif!important;max-width:30ch!important;margin-top:8px!important}
+/* il voto: quattro barre e il punto */
+.ex{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px}
+.ex button{font:inherit;font-size:17px;line-height:24px;background:none;border:0;border-bottom:2px solid transparent;padding:0;color:#464646;cursor:pointer}
+.ex button[aria-pressed=true]{color:#000;font-weight:700;border-bottom-color:#000}
+.vt{display:grid;grid-template-columns:150px 1fr 24px;gap:8px 14px;align-items:center;max-width:460px;font:400 18px/24px Archivo,sans-serif;margin:0 0 16px}
+.vt i{display:block;height:12px;background:#ececec;position:relative}.vt i span{position:absolute;left:0;top:0;bottom:0;background:#000}
+.vt b{text-align:right}
+.calc{font:400 18px/26px Archivo,sans-serif;margin:0}.calc b{font-weight:700}
+/* vision e mission */
+.vm{margin:0 0 30px}
+.vm span{display:block;font:700 14px/20px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.vm q{display:block;font:700 30px/38px Archivo,sans-serif;max-width:32ch;quotes:"«" "»"}
+.more{margin:0}
+.more summary{cursor:pointer;font:700 18px/26px Archivo,sans-serif;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'+ '}.more[open] summary::before{content:'− '}
+.more p,.more li{font-size:16px!important;line-height:23px!important}
+.rw:last-of-type{border-bottom:1px solid #000}
+@media(max-width:866px){
+ .open{grid-template-columns:1fr}.open p{grid-column:1;font-size:28px;line-height:34px}
+ .rw{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:22px 0 0;font-size:28px}
+ .rw>.x,.rw>.x.h{grid-column:1;padding:12px 0 28px}.rw>.f{grid-column:1;border-left:0;border-top:1px solid #000;margin-bottom:24px}
+ .x h2,.big,.vm q{font-size:24px!important;line-height:30px!important}
+ .x p,.pt li{font-size:18px;line-height:26px}
+ .tri{grid-template-columns:1fr;margin:8px 0 0}.tri figure{border-right:0;border-bottom:1px solid #000}
+ .duo{margin:20px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
+ <nav class="menu"><a href="storia.html">storia</a><a href="lavoro.html" aria-current="page">metodo e vision</a><a href="mission.html">mission e vision</a><a href="tipologiche.html">tipologiche</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
+</header>
+<div class="page">
+
+<div class="open">
+ <p>Abbiamo messo ogni oggetto di Danese su una mappa valoriale, per capire che cosa racconta il catalogo. Da lì abbiamo riscritto vision e mission.</p>
+ <p>Il punto di partenza: il manifesto di Danese dice chi è stata, non dove vuole andare.</p>
+</div>
+
+<div class="rw" id="valori"><div class="n">01</div>
+ <div class="x h">
+  <h2>Un oggetto può avere quattro tipi di valore.</h2>
+  <ul class="pt">
+   <li><b>Pratico</b>: serve, si usa ogni giorno.</li>
+   <li><b>Utopico</b>: dice chi siamo o come vogliamo vivere.</li>
+   <li><b>Ludico</b>: piace, diverte, vale anche se non servisse.</li>
+   <li><b>Critico</b>: è intelligente, fatto con pochi mezzi, conviene.</li>
+  </ul>
+  <p>Quasi ogni oggetto li ha tutti e quattro, in misura diversa. Capire quale pesa di più dice che cosa propone un’azienda.</p>
+ </div>
+ <div class="f"><svg viewBox="0 0 600 600" id="fq" role="img" aria-label="I quattro valori: pratico, utopico, ludico, critico"></svg></div>
+</div>
+
+<div class="rw" id="teoria"><div class="n">02</div>
+ <div class="x">
+  <h2>Il modello viene dalla semiotica: da Greimas a Floch a Semprini.</h2>
+  <p>Tre passaggi, ognuno costruito sul precedente.</p>
+  <div class="tri">
+   <figure><svg viewBox="0 0 600 600" id="tg"></svg><figcaption><b>Greimas</b>Il quadrato semiotico: un concetto, il suo contrario e le loro negazioni.</figcaption></figure>
+   <figure><svg viewBox="0 0 600 600" id="tf"></svg><figcaption><b>Floch</b>Lo usa per il consumo: quattro modi di dare valore a un prodotto.</figcaption></figure>
+   <figure><svg viewBox="0 0 600 600" id="ts"></svg><figcaption><b>Semprini</b>Apre il quadrato in una mappa a due assi: ogni prodotto diventa un punto, in uno di quattro quadranti.</figcaption></figure>
+  </div>
+ </div>
+</div>
+
+<div class="rw" id="voti"><div class="n">03</div>
+ <div class="x h">
+  <h2>Per misurare i valori abbiamo creato un sistema di voti.</h2>
+  <p>A ogni prodotto diamo quattro voti da 0 a 3, uno per valore. Li decidiamo guardando cinque cose: le foto, il prodotto, il prezzo, come è costruito, come lo descrive la scheda.</p>
+  <p>I quattro voti diventano un punto: in orizzontale il gioco contro la critica, in verticale il senso contro l’uso.</p>
+  <div class="ex" id="ex"></div>
+  <div class="vt" id="vt"></div>
+  <p class="calc" id="calc"></p>
+ </div>
+ <div class="f"><svg viewBox="0 0 1000 1000" id="vm" role="img" aria-label="Il punto del prodotto sulla mappa"></svg></div>
+</div>
+
+<div class="rw" id="danese"><div class="n">04</div>
+ <div class="x h">
+  <h2>Abbiamo votato tutti i 180 prodotti di Danese e li abbiamo messi nel quadrato.</h2>
+  <p>Così si vede la posizione di Danese. Non sta in un angolo: si allarga su quasi tutta la mappa.</p>
+  <p class="big" id="dnum"></p>
+  <p class="s">Ogni pallino è una casella del quadrato; più è grande, più prodotti ci sono. La mappa completa, con i concorrenti, è in <a href="mappe.html">mappe</a>.</p>
+ </div>
+ <div class="f"><svg viewBox="0 0 1000 1000" id="dm" role="img" aria-label="I prodotti Danese sul quadrato dei valori"></svg></div>
+</div>
+
+<div class="rw" id="gilad"><div class="n">05</div>
+ <div class="x">
+  <h2>Nel 2017 Ron Gilad ha tolto gran parte del catalogo. Volevamo capire perché.</h2>
+  <p>Abbiamo messo sulla mappa le famiglie tolte e quelle aggiunte dal 2017.</p>
+  <div class="duo">
+   <figure><svg viewBox="0 0 1000 1000" id="gt"></svg><figcaption><b id="gtn"></b> tolte: quasi tutte in basso, verso l’uso.</figcaption></figure>
+   <figure><svg viewBox="0 0 1000 1000" id="ge"></svg><figcaption><b id="gen"></b> aggiunte: salgono verso il senso e il gioco.</figcaption></figure>
+  </div>
+  <p class="big">Danese nasce e vuole crescere come editore: si sposta verso il centro per toccare tutti i valori.</p>
+ </div>
+</div>
+
+<div class="rw" id="vision"><div class="n">06</div>
+ <div class="x">
+  <div class="vm"><span>Vision</span><q>Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo, e proporre ogni oggetto secondo diverse valorizzazioni.</q></div>
+  <div class="vm"><span>Mission</span><q>Danese Milano edita oggetti d’uso quotidiano, disegnati da autori diversi, che rendono visibili nei gesti di ogni giorno i temi di oggi.</q></div>
+  <p>La prima parte della vision viene dalla storia, la seconda dalla mappa. «Edita» è la parola del fondatore, Bruno Danese.</p>
+ </div>
+</div>
+
+<div class="rw" id="fase2"><div class="n">07</div>
+ <div class="x">
+  <h2>Fase 2: capire le opportunità che escono dai quadrati valoriali.</h2>
+  <ul class="pt" id="opp"></ul>
+ </div>
+</div>
+
+<div class="rw"><div class="n"></div>
+ <div class="x">
+  <details class="more"><summary>i dettagli: voti, regole e fonti</summary>
+   <p>Le scale da 0 a 3, le regole fisse e le aziende confrontate sono nella pagina <a href="metodo.html">metodo analisi dei valori</a>. L’analisi completa del catalogo prima e dopo Gilad, degli autori e del quadrato è in <a href="mission.html">mission e vision</a>. Ogni voto ha la sua scheda di origine in <a href="archivio.html">archivio</a> e nelle <a href="tipologiche.html">tipologiche</a>.</p>
+   <p>Fonti: A. J. Greimas e F. Rastier, «The Interaction of Semiotic Constraints», Yale French Studies 41, 1968; J.-M. Floch, Sémiotique, marketing et communication, PUF 1990; J.-P. Petitimbert, Acta Semiotica 3, 2022 (la critica come ingegno, non solo prezzo); A. Semprini, Le marketing de la marque, Liaisons 1992. Manifesto di danesemilano.com, letto il 1/12/2026; Artribune, 6/4/2017, intervista a Ron Gilad; famiglie tolte dal sito Danese 2015–2016 su web.archive.org. I voti sono una nostra lettura: le tolte sono in prima versione, da verificare.</p>
+  </details>
+ </div>
+</div>
+
+</div>
+<footer>
+ <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
+ <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
+ <div><p><b>Posizione</b></p><p>Vision e mission proposte sono nostre: siamo indipendenti, l’azienda potrebbe non essere d’accordo.</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano né dei marchi citati.</p></div>
+</footer>
+</div>
+<script src="d3-contour.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=v=>500+v*130,GN=200,GS=1000/GN,SIG=58,FONT='font-family="Archivo,sans-serif"';
+const xy=v=>{const [U,Pr,C,L]=v.split('').map(Number);return [L-C,U-Pr]};
+// cornice del quadrato 7x7: pallini grigi per le caselle, assi, nomi dei valori
+function frame(lab){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="5" fill="#c8c8c8"/>`);
+ f.push(`<line x1="70" y1="500" x2="930" y2="500" stroke="#000" stroke-width="2"/><line x1="500" y1="70" x2="500" y2="930" stroke="#000" stroke-width="2"/>`);
+ if(lab){const T=(x,y,s,a)=>f.push(`<text x="${x}" y="${y}" ${FONT} font-size="30" font-weight="700" text-anchor="${a}">${s}</text>`);
+  T(500,50,'UTOPICA','middle');T(500,980,'PRATICA','middle');T(40,488,'CRITICA','start');T(960,488,'LUDICA','end')}
+ return f.join('')}
+function blob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join(',');(cells[c]=cells[c]||{p,n:0}).n++});
+ const cl=Object.values(cells),mx=Math.max(...cl.map(c=>c.n)),f=new Float64Array(GN*GN);
+ cl.forEach(c=>{const cx=P(c.p[0]),cy=P(-c.p[1]),w=.75+.5*Math.sqrt(c.n/mx);
+  const i0=Math.max(0,Math.floor((cx-3*SIG)/GS)),i1=Math.min(GN-1,Math.ceil((cx+3*SIG)/GS)),j0=Math.max(0,Math.floor((cy-3*SIG)/GS)),j1=Math.min(GN-1,Math.ceil((cy+3*SIG)/GS));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=(i+.5)*GS-cx,dy=(j+.5)*GS-cy;f[j*GN+i]+=w*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG))}});
+ const mp=d3.contours().size([GN,GN]).thresholds([.5])(f)[0];
+ return {d:mp.coordinates.map(poly=>poly.map(r=>'M'+r.map(([x,y])=>(x*GS).toFixed(1)+','+(y*GS).toFixed(1)).join('L')+'Z').join('')).join(''),cl,mx}}
+function mapOf(items,col,M){const b=blob(items);let s=frame(true)+`<path d="${b.d}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="4"/>`;
+ b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(8+22*Math.sqrt(c.n/(M||b.mx))).toFixed(1)}" fill="${col}"><title>${c.n} prodotti</title></circle>`});return s}
+
+// 01 i quattro valori agli angoli (come Floch)
+{const C=(x,y,a,t,s)=>`<text x="${x}" y="${y}" ${FONT} font-size="34" font-weight="700" text-anchor="${a}">${t}</text><text x="${x}" y="${y+34}" ${FONT} font-size="24" fill="#464646" text-anchor="${a}">${s}</text>`;
+ $('fq').innerHTML=`<rect x="140" y="170" width="320" height="260" fill="none" stroke="#000" stroke-width="2"/><line x1="140" y1="170" x2="460" y2="430" stroke="#bbb" stroke-width="2"/><line x1="460" y1="170" x2="140" y2="430" stroke="#bbb" stroke-width="2"/>`+
+ [[140,170],[460,170],[140,430],[460,430]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#000"/>`).join('')+
+ C(140,110,'middle','PRATICO','serve')+C(460,110,'middle','UTOPICO','dice chi siamo')+C(140,490,'middle','CRITICO','è intelligente')+C(460,490,'middle','LUDICO','piace')}
+// 02 tre schemi: Greimas, Floch, Semprini
+{const sq=(a,b,c,d,sub)=>{const T=(x,y,t,an)=>`<text x="${x}" y="${y}" ${FONT} font-size="32" font-weight="700" text-anchor="${an}">${t}</text>`;
+  return `<rect x="130" y="160" width="340" height="280" fill="none" stroke="#000" stroke-width="2"/><line x1="130" y1="160" x2="470" y2="440" stroke="#bbb" stroke-width="2"/><line x1="470" y1="160" x2="130" y2="440" stroke="#bbb" stroke-width="2"/>`+
+  [[130,160],[470,160],[130,440],[470,440]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#000"/>`).join('')+T(130,120,a,'middle')+T(470,120,b,'middle')+T(130,500,c,'middle')+T(470,500,d,'middle')+(sub?`<text x="300" y="300" ${FONT} font-size="22" fill="#464646" text-anchor="middle">${sub}</text>`:'')};
+ $('tg').innerHTML=sq('A','B','non B','non A','');
+ $('tf').innerHTML=sq('pratico','utopico','critico','ludico','');
+ const T=(x,y,t,an,w,c,fs)=>`<text x="${x}" y="${y}" ${FONT} font-size="${fs||30}" font-weight="${w||700}" text-anchor="${an}" fill="${c||'#000'}">${t}</text>`;
+ $('ts').innerHTML=`<line x1="300" y1="70" x2="300" y2="530" stroke="#000" stroke-width="2"/><line x1="70" y1="300" x2="530" y2="300" stroke="#000" stroke-width="2"/>`+
+  T(300,52,'UTOPICO','middle')+T(300,570,'PRATICO','middle')+T(60,288,'CRITICO','start')+T(540,288,'LUDICO','end')+
+  T(180,190,'missione','middle',400,'#464646',24)+T(420,190,'progetto','middle',400,'#464646',24)+T(180,420,'informazione','middle',400,'#464646',24)+T(420,420,'euforia','middle',400,'#464646',24)}
+
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
+ const D=B.find(b=>b.id==='danese'),it=D.items,FC=B.find(b=>b.id==='danese_fc').items;
+ // 03 un prodotto alla volta: quattro barre, il calcolo, il punto
+ const EX=['16 Animali','Cubo','Timor','Putrella','Bali'].map(n=>it.find(i=>i.n===n)).filter(Boolean);
+ const NM=['utopica','pratica','critica','ludica'],QN=(x,y)=>x===0||y===0?'su un asse':y>0&&x<0?'in missione':y>0?'in progetto':x<0?'in informazione':'in euforia';
+ const show=i=>{const v=i.v.split('').map(Number),[x,y]=xy(i.v);
+  $('ex').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===i.n));
+  $('vt').innerHTML=v.map((n,k)=>`<span>${NM[k]}</span><i><span style="width:${n/3*100}%"></span></i><b>${n}</b>`).join('');
+  $('calc').innerHTML=`ludica − critica = <b>${String(x).replace('-','−')}</b> · utopica − pratica = <b>${String(y).replace('-','−')}</b> · il punto sta <b>${QN(x,y)}</b>`;
+  $('vm').innerHTML=frame(true)+`<circle cx="${P(x)}" cy="${P(-y)}" r="34" fill="#000"/><text x="${P(x)}" y="${P(-y)-50}" ${FONT} font-size="34" font-weight="700" text-anchor="middle" fill="#000" stroke="#fff" stroke-width="8" paint-order="stroke">${i.n}</text>`};
+ $('ex').innerHTML=EX.map(i=>`<button aria-pressed="false">${i.n}</button>`).join('');
+ $('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(EX.find(i=>i.n===b.textContent))});show(EX[0]);
+ // 04 Danese sul quadrato
+ $('dm').innerHTML=mapOf(it,'#000');
+ const cells=L=>new Set(L.map(i=>xy(i.v).join())).size;
+ const others=B.filter(b=>!/^danese/.test(b.id)).map(b=>({n:b.name,c:cells(b.items)})).sort((a,b)=>b.c-a.c);
+ $('dnum').textContent=`${cells(it)} caselle su 49: più di ogni concorrente (la seconda, ${others[0].n}, ne occupa ${others[0].c}).`;
+ // 05 tolte ed entrate dal 2017, stessa scala
+ const dal=it.filter(i=>(i.g.epoca||[]).includes('Dal 2017'));const M=Math.max(blob(FC).mx,blob(dal).mx);
+ $('gt').innerHTML=mapOf(FC,'#8a8a8a',M);$('ge').innerHTML=mapOf(dal,'#000',M);
+ $('gtn').textContent=FC.length+' famiglie';$('gen').textContent=dal.length+' famiglie';
+ // 07 opportunità, calcolate sui voti
+ const art=i=>(i.g.categoria||[]).some(c=>/arte/i.test(c)),noArt=it.filter(i=>!art(i));
+ const inQ=(L,f)=>L.filter(i=>{const [x,y]=xy(i.v);return f(x,y)}).length;
+ const cat=n=>it.filter(i=>(i.g.categoria||[]).includes(n));
+ const ing=cat('Ingresso e spazi comuni'),scr=cat('Scrivania e oggetti personali');
+ $('opp').innerHTML=[
+  `<b>Riempire la missione</b>, tra senso e critica: senza le edizioni d’arte c’è ${inQ(noArt,(x,y)=>x<0&&y>0)===1?'un solo oggetto':inQ(noArt,(x,y)=>x<0&&y>0)+' oggetti'} su ${noArt.length}.`,
+  `<b>Spostare l’ingresso</b>: ${inQ(ing,(x,y)=>y<0)} oggetti su ${ing.length} stanno sotto l’asse, verso l’uso. Si può pensare un oggetto per l’ingresso che dica qualcosa.`,
+  `<b>Spostare la scrivania</b>: solo ${inQ(scr,(x,y)=>y>0)} oggetti su ${scr.length} stanno sopra l’asse.`,
+  `<b>Ogni oggetto, più valori</b>: prendere un gesto quotidiano e portarlo in una parte del quadrato dove Danese oggi non lo racconta.`
+ ].map(t=>'<li>'+t+'</li>').join('');
+}).catch(e=>console.error(e));
+}
+</script>
+</body>
+</html>
