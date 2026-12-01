@@ -23,17 +23,7 @@
 .rw>.x{grid-column:5/11;padding:18px 32px 32px}
 .rw>.f.w+.x{grid-column:7/11}
 .rw>.f.f2{grid-column:5/7}.rw>.f.f2+.x{grid-column:7/11}
-.rows{margin:0 0 15px;font:400 14px/18px Archivo,sans-serif}
-.rows .rh{display:grid;grid-template-columns:44px 1fr;color:#464646;margin:4px 0}
-.rows .rr{display:grid;grid-template-columns:44px 1fr 70px;align-items:center;gap:0 8px;height:22px}
-.rows .rr.lo{font-weight:700}
-.rows .bb{position:relative;height:14px}
-.rows .bb b{position:absolute;left:0;top:0;height:14px}
-.rows .b0{border:2px solid #d0021b;background:#fff;box-sizing:border-box}
-.rows .b1{background:#000;top:3px!important;height:8px!important}
-.rows .nn{text-align:right}
-.rows i{display:inline-block;width:12px;height:10px;vertical-align:-1px;margin:0 3px 0 8px}
-.rows i.k0{border:2px solid #d0021b;box-sizing:border-box}.rows i.k1{background:#000}
+.rw>.n.gcell{display:block;font:400 14px/18px Archivo,sans-serif;padding:18px 15px}.gauge .gh{font-weight:700;text-align:center;margin:0 0 6px}.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;font-family:Archivo,sans-serif}
 .fc{display:block;font:400 14px/18px Archivo,sans-serif;padding:0 15px 15px;text-align:center}
 .rw>.x.full{grid-column:3/11;padding-right:31.25%}
 .x.full p{max-width:none}
@@ -58,7 +48,7 @@
 .sm figcaption b{font-weight:700}
 .gr+.rw{border-top:0}
 @media(max-width:866px){.rw,.gr{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:18px 0 0;font-size:28px}.rw>.n.e{display:none}.rw>.f,.rw>.f.w{grid-column:1;border-right:0}.rw>.x,.rw>.f.w+.x,.rw>.x.full{grid-column:1;padding:15px 0 25px}.gr>.n{display:none}.gr>.sm{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}.sm figure:nth-child(4n){border-right:1px solid #000}.sm figure:nth-child(2n){border-right:0}.plab{grid-template-columns:1fr}.plab b{grid-column:1}}
-@media(max-width:866px){.rw>.f.f2,.rw>.f.f2+.x{grid-column:1}}
+@media(max-width:866px){.rw>.f.f2,.rw>.f.f2+.x{grid-column:1}.rw>.n.e.gcell{display:block;order:9;padding:15px 0 25px;border-top:1px solid #000}.gauge svg{max-width:180px}}
 </style>
 </head>
 <body>
@@ -91,13 +81,12 @@
  <p>Siamo partiti dalla <a href="storia.html">storia del marchio</a> e dalle diverse direzioni artistiche, e abbiamo analizzato come Danese ha presentato i suoi prodotti nei cataloghi e sul sito. Due cose tornano sempre: gli oggetti sono d’uso quotidiano, piccoli e semplici, e ognuno racconta qualcosa del modo in cui viviamo.</p>
  <p>Poi ci siamo accorti che la Danese di oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori il catalogo prima del 2017, le famiglie tolte e quelle entrate dal 2017.</p>
 </div></div>
-<div class="rw"><div class="n e"></div><div class="f"><svg id="gm0" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese prima del 2017"></svg><figcaption class="fc">prima del 2017 · <span id="g0n"></span> famiglie</figcaption></div><div class="f f2"><svg id="gmD" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese oggi"></svg><figcaption class="fc">oggi · <span id="gDn"></span> famiglie · <span style="color:#d0021b">○</span> prima</figcaption></div><div class="x">
+<div class="rw"><div class="n e gcell"><div class="gauge" id="ggau"></div></div><div class="f"><svg id="gm0" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese prima del 2017"></svg><figcaption class="fc">prima del 2017 · <span id="g0n"></span> famiglie</figcaption></div><div class="f f2"><svg id="gmD" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese oggi"></svg><figcaption class="fc">oggi · <span id="gDn"></span> famiglie · <span style="color:#d0021b">○</span> prima · □ nuova</figcaption></div><div class="x">
  <h2>Il catalogo prima e dopo Gilad</h2>
  <p>A sinistra tutto il catalogo prima del rebranding: le <span id="g0f"></span> famiglie poi tolte più le <span id="g0k"></span> rimaste. A destra il catalogo di oggi, dopo le revisioni di Gilad.</p>
- <p>Gilad non ha svuotato parti del quadrato: tutte le <span id="g0c"></span> caselle occupate prima lo sono ancora oggi (oggi sono <span id="gDc"></span>). Ha tolto densità nella pratica: sotto l’asse le famiglie passano da <span id="g0b"></span> a <span id="gDb"></span>, e il baricentro verticale sale da <span id="g0y"></span> a <span id="gDy"></span>. <span class="rl">L</span></p>
+ <p>Gilad non ha svuotato parti del quadrato: tutte le <span id="g0c"></span> caselle occupate prima lo sono ancora oggi. Anzi, con <span id="gmn"></span> famiglie in meno il catalogo ne copre di più: <span id="gDc"></span> (nella mappa di oggi le caselle nuove sono nel riquadro nero). Ha tolto densità nella pratica: sotto l’asse le famiglie passano da <span id="g0b"></span> a <span id="gDb"></span>, e il baricentro verticale sale da <span id="g0y"></span> a <span id="gDy"></span>. <span class="rl">L</span></p>
  <p>C’entra anche la proprietà. Dal 2014 Danese fa parte del gruppo Artemide (<a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a>), e nel 2017 le lampade ad alto contenuto tecnologico passano al catalogo Artemide: in Danese restano poche lampade storiche, e quelle nuove dovranno essere tecnicamente molto semplici (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Dei cataloghi luce 2015 e 2016 restano solo Itka e Falkland (<a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, sezione 3 bis</a>). Tra le famiglie tolte le lampade sono <span id="gLn"></span> su <span id="gLt"></span>, e <span id="gLb"></span> stanno sotto l’asse: buona parte della pratica che manca oggi è luce passata ad Artemide. <span class="rl">L</span></p>
- <div class="rows" id="grows"></div>
- <p class="s">Ricostruzione nostra: le famiglie tolte vengono dal sito 2015–2016 archiviato su web.archive.org (voti in prima versione, da verificare); le rimaste sono quelle del catalogo di oggi senza il segno «Dal 2017» nella pagina <a href="mappe.html">mappe</a>. Il catalogo di oggi comprende anche le novità della direzione di Iacchetti (dal 2019). Le due mappe hanno la stessa scala: a pallino uguale, numero di famiglie uguale; nella mappa di oggi il cerchio rosso vuoto segna quante famiglie c’erano prima del 2017 nelle caselle che si sono svuotate. Il mirino è il baricentro.</p>
+ <p class="s">Ricostruzione nostra: le famiglie tolte vengono dal sito 2015–2016 archiviato su web.archive.org (voti in prima versione, da verificare); le rimaste sono quelle del catalogo di oggi senza il segno «Dal 2017» nella pagina <a href="mappe.html">mappe</a>. Il catalogo di oggi comprende anche le novità della direzione di Iacchetti (dal 2019). Le due mappe hanno la stessa scala: a pallino uguale, numero di famiglie uguale; nella mappa di oggi il mirino rosso è il baricentro di prima e la freccia porta a quello di oggi (a sinistra lo stesso spostamento sulla sola scala verticale); il cerchio rosso vuoto segna quante famiglie c’erano prima del 2017 nelle caselle che si sono svuotate. Il mirino è il baricentro.</p>
 </div></div>
 <div class="rw"><div class="n e"></div><div class="f"><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg></div><div class="x">
  <h2>Tolte dal catalogo</h2>
@@ -196,6 +185,11 @@ function mapOf(items,col,lab,extra,M,G){const b=blob(items),[bx,by]=bar(items);
  let s=frame(lab)+`<path d="${b.d}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="${lab===1?2:4}"/>`;
  if(G)blob(G).cl.forEach(c=>{const r=(5+15*Math.sqrt(c.n/(M||b.mx)))*(lab===1?1:1.5),h=b.cl.find(q=>q.p.join()===c.p.join());if(!h||h.n<c.n)s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${r}" fill="#fff" stroke="#d0021b" stroke-width="4"><title>prima del 2017: ${c.n}</title></circle>`});
  b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(5+15*Math.sqrt(c.n/(M||b.mx)))*(lab===1?1:1.5)}" fill="${col}"><title>${c.n} prodotti</title></circle>`});
+ if(G){const old=new Set(G.map(i=>xy(i.v).join()));b.cl.filter(c=>!old.has(c.p.join())).forEach(c=>{const X=P(c.p[0]),Y=P(-c.p[1]);s+=`<rect x="${X-52}" y="${Y-52}" width="104" height="104" fill="none" stroke="#000" stroke-width="6"/><text x="${X}" y="${Y-62}" text-anchor="middle" font-size="30" font-weight="700">nuova</text>`})}
+ if(G){const [gx,gy]=bar(G),x0=P(gx),y0=P(-gy),x1=P(bx),y1=P(-by),L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,e=20;
+  s+=`<g transform="translate(${x0},${y0})"><circle r="16" fill="#fff" stroke="#d0021b" stroke-width="5"/><line x1="-26" x2="26" stroke="#d0021b" stroke-width="4"/><line y1="-26" y2="26" stroke="#d0021b" stroke-width="4"/></g>`;
+  const ax=x1-ux*e,ay=y1-uy*e,bx0=x0+ux*e,by0=y0+uy*e,hx=ax-ux*30,hy=ay-uy*30;
+  s+=`<line x1="${bx0}" y1="${by0}" x2="${hx}" y2="${hy}" stroke="#000" stroke-width="10"/><path d="M${ax},${ay}L${hx-uy*26},${hy+ux*26}L${hx+uy*26},${hy-ux*26}Z" fill="#000"/>`}
  if(extra)s+=`<g transform="translate(${P(bx)},${P(-by)})"><circle r="16" fill="#fff" stroke="#000" stroke-width="5"/><line x1="-26" x2="26" stroke="#000" stroke-width="4"/><line y1="-26" y2="26" stroke="#000" stroke-width="4"/></g>`;
  return s}
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
@@ -206,10 +200,17 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  document.getElementById('gmD').innerHTML=mapOf(it,'#000',2,true,blob(PRE).mx,PRE);
  {const T=(k,v)=>document.getElementById(k).textContent=v,F=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2).replace('.',','),cells=L=>new Set(L.map(i=>xy(i.v).join())),below=L=>L.filter(i=>xy(i.v)[1]<0).length;
   const c0=cells(PRE),cD=cells(it),lost=[...c0].filter(c=>!cD.has(c)).length;
-  T('g0f',FC.length);T('g0k',KEEP.length);T('g0n',PRE.length);T('gDn',it.length);T('g0c',c0.size);T('gDc',cD.size+(lost?', '+lost+' perse':''));
+  T('g0f',FC.length);T('gmn',PRE.length-it.length);T('g0k',KEEP.length);T('g0n',PRE.length);T('gDn',it.length);T('g0c',c0.size);T('gDc',cD.size+(lost?', '+lost+' perse':''));
   {const LF=FC.filter(i=>(i.g.categoria||[]).some(c=>/lamp/i.test(c)));T('gLn',LF.length);T('gLt',FC.length);T('gLb',below(LF));}
-  {const cnt=(L,y)=>L.filter(i=>xy(i.v)[1]===y).length,mx=Math.max(...[3,2,1,0,-1,-2,-3].map(y=>cnt(PRE,y)));
-   document.getElementById('grows').innerHTML='<div class="rh"><span></span><span>famiglie per riga <i class="k0"></i>prima del 2017 <i class="k1"></i>oggi</span></div>'+[3,2,1,0,-1,-2,-3].map(y=>{const a=cnt(PRE,y),c=cnt(it,y);return `<div class="rr${y<0?' lo':''}"><span>${y>0?'+'+y:y===0?'asse':'−'+(-y)}</span><span class="bb">${a?`<b class="b0" style="width:${100*a/mx}%"></b>`:''}<b class="b1" style="width:${100*c/mx}%"></b></span><span class="nn">${a} → ${c}</span></div>`}).join('')+'<div class="rh"><span></span><span>utopica in alto, pratica in basso</span></div>';}
+  {const y0=bar(PRE)[1],y1=bar(it)[1],W=220,H=520,Y=v=>H/2-v*70,F2=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2).replace('.',','),cx=70;
+   let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Baricentro verticale: sale da ${F2(y0)} a ${F2(y1)}"><text x="${cx}" y="${Y(3)-26}" text-anchor="middle" font-size="13" font-weight="700">UTOPICA</text><text x="${cx}" y="${Y(-3)+38}" text-anchor="middle" font-size="13" font-weight="700">PRATICA</text><line x1="${cx}" x2="${cx}" y1="${Y(3)}" y2="${Y(-3)}" stroke="#000"/>`;
+   for(let v=-3;v<=3;v++)g+=`<line x1="${cx-8}" x2="${cx+8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#000" stroke-width="${v?1:2}"/><text x="${cx-16}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#464646">${v>0?'+'+v:v<0?'−'+(-v):'0'}</text>`;
+   g+=`<rect x="${cx-14}" y="${Y(y1)}" width="28" height="${Y(y0)-Y(y1)}" fill="#000" fill-opacity=".08"/>`;
+   g+=`<line x1="${cx}" x2="${cx}" y1="${Y(y0)-12}" y2="${Y(y1)+30}" stroke="#000" stroke-width="6"/><path d="M${cx},${Y(y1)+12}L${cx-11},${Y(y1)+32}L${cx+11},${Y(y1)+32}Z"/>`;
+   g+=`<circle cx="${cx}" cy="${Y(y0)}" r="9" fill="#fff" stroke="#d0021b" stroke-width="3"/><circle cx="${cx}" cy="${Y(y1)}" r="9" fill="#000"/>`;
+   g+=`<text x="${cx+20}" y="${Y(y0)+5}" font-size="14" fill="#d0021b">prima ${F2(y0)}</text><text x="${cx+20}" y="${Y(y1)+5}" font-size="14" font-weight="700">oggi ${F2(y1)}</text>`;
+   g+=`<text x="${cx+20}" y="${(Y(y0)+Y(y1))/2+5}" font-size="16" font-weight="700">${F2(y1-y0)}</text></svg>`;
+   document.getElementById('ggau').innerHTML='<div class="gh">baricentro verticale</div>'+g;}
   T('g0b',below(PRE));T('gDb',below(it));T('g0y',F(bar(PRE)[1]));T('gDy',F(bar(it)[1]));}
  document.getElementById('gm1').innerHTML=mapOf(FC,'#8a8a8a',2,true);
  document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);
