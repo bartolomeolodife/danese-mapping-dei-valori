@@ -249,7 +249,8 @@ function frame(lab){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="5" fill="#c8c8c8"/>`);
  f.push(`<line x1="70" y1="500" x2="930" y2="500" stroke="#000" stroke-width="2"/><line x1="500" y1="70" x2="500" y2="930" stroke="#000" stroke-width="2"/>`);
  if(lab){const T=(x,y,s,a)=>f.push(`<text x="${x}" y="${y}" ${FONT} font-size="30" font-weight="700" text-anchor="${a}">${s}</text>`);
-  T(500,50,'UTOPICA','middle');T(500,980,'PRATICA','middle');T(40,488,'CRITICA','start');T(960,488,'LUDICA','end')}
+  T(500,50,'UTOPICA','middle');T(500,980,'PRATICA','middle');T(40,488,'CRITICA','start');T(960,488,'LUDICA','end');
+  const Q=(x,y,t,a)=>f.push(`<text x="${x}" y="${y}" font-family="Archivo,sans-serif" font-size="26" font-weight="400" text-anchor="${a}" fill="#8a8a8a">${t}</text>`);Q(40,45,'missione','start');Q(960,45,'progetto','end');Q(40,985,'informazione','start');Q(960,985,'euforia','end');}
  return f.join('')}
 function blob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join(',');(cells[c]=cells[c]||{p,n:0}).n++});
  const cl=Object.values(cells),mx=Math.max(...cl.map(c=>c.n)),f=new Float64Array(GN*GN);
@@ -266,8 +267,9 @@ function mframe(lab){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="${lab?3:6}" fill="#c8c8c8"/>`);
  f.push(`<line x1="70" y1="500" x2="930" y2="500" stroke="#000" stroke-width="${lab?1.5:3}"/><line x1="500" y1="70" x2="500" y2="930" stroke="#000" stroke-width="${lab?1.5:3}"/>`);
  if(lab){const T=(x,y,s,a,c,w)=>f.push(`<text x="${x}" y="${y}" font-family="Archivo,sans-serif" font-size="${lab===2?26:17}" font-weight="${w||700}" text-anchor="${a}" fill="${c||'#000'}">${s}</text>`);
-  T(500,52,'UTOPICA · senso','middle');T(500,968,'PRATICA · uso','middle');T(72,488,'CRITICA · critica','start');T(928,488,'LUDICA · gioco','end');
-  if(lab!==2){T(70,40,'missione','start','#9a9a9a');T(930,40,'progetto','end','#9a9a9a');T(70,990,'informazione','start','#9a9a9a');T(930,990,'euforia','end','#9a9a9a')}}
+  // solo i nomi dei valori sugli assi; le unioni di due valori (i quadranti) negli angoli
+  T(500,52,'UTOPICA','middle');T(500,968,'PRATICA','middle');T(72,488,'CRITICA','start');T(928,488,'LUDICA','end');
+  const Q=(x,y,t,a)=>f.push(`<text x="${x}" y="${y}" font-family="Archivo,sans-serif" font-size="26" font-weight="400" text-anchor="${a}" fill="#8a8a8a">${t}</text>`);Q(40,45,'missione','start');Q(960,45,'progetto','end');Q(40,985,'informazione','start');Q(960,985,'euforia','end');}
  return f.join('')}
 function mblob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join(',');(cells[c]=cells[c]||{p,n:0}).n++});
  const cl=Object.values(cells),mx=Math.max(...cl.map(c=>c.n)),f=new Float64Array(GN*GN);
