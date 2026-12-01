@@ -176,6 +176,8 @@
 .qg figcaption b{font-size:16px}
 @media(max-width:700px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}.qg figure:nth-child(4n){border-right:1px solid var(--ink)}.qg figure:nth-child(2n){border-right:0}}
 .why{list-style:none;margin:0 0 14px;padding:0;max-width:66ch}.why li{position:relative;padding-left:22px;margin:0 0 8px;font-size:16px;line-height:23px}.why li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;background:#000}.why a{text-decoration:underline;text-underline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine p,.fine li{max-width:80ch}.fine h3{font:700 16px/22px Archivo,sans-serif;margin:18px 0 6px}
 </style>
 </head>
 <body>
@@ -184,41 +186,47 @@
  <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
  <nav class="menu"><a href="storia.html">storia</a><a href="tipologiche.html">tipologiche</a><a href="lavoro.html">metodo e vision</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html" aria-current="page">competitor</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
-<div class="lead">
- <h1>Competitor</h1>
- <div><p>Quanto costano i marchi con cui confrontiamo Danese: Alessi, Seletti, Fornasetti, Design House Stockholm, Artek, Vitra e il gruppo Italian Radical Design (Gufram, Memphis Milano, Meritalia). Per ogni famiglia della mappa contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese.</p>
- <p><b>Perché queste aziende.</b></p>
- <ul class="why">
-  <li><b>Alessi, Seletti, Fornasetti</b>: concorrenti per catalogo. Fanno oggetti dello stesso tipo di Danese.</li>
-  <li><b>Design House Stockholm, Artek, Vitra</b>: concorrenti per valori. Missione, vision e posizionamento sono vicini a quelli di Danese.</li>
-  <li><b>Italian Radical Design</b>: non è un concorrente diretto. Serve a controllare che il metodo funzioni: ci aspettavamo che stesse tutto sul lato ludico, ed è così.</li>
-  <li><b>Artemide</b> non è qui: è il gruppo di cui Danese fa parte dal 2014 (<a href="https://artemide.com/company/identity" target="_blank" rel="noopener">artemide.com</a>). In <a href="mappe.html">mappe</a> c’è la sua Design Collection (133 famiglie), con anche Falkland e Itka, nate da Danese: hanno gli stessi voti nelle due aziende.</li>
- </ul>
- <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. I prezzi di Danese sono quelli della pagina <a href="economia.html#tutto">economia danese</a>. File completo in <a href="archivio.html#a-dati">archivio</a>.</p></div>
-</div>
+<h1 class="vh">Competitor</h1>
 <section class="sec" id="ruota">
  <h2><span>01</span>La ruota dei prezzi</h2>
- <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Si parte dalla ruota generale, un anello per azienda; cliccando un’azienda si apre la sua ruota, per categorie o per valori; con «torna alla ruota generale» si sceglie un’altra azienda.</p>
  <div class="rsel" id="wsel" role="group" aria-label="ordina per categorie o per valori" hidden></div>
  <div class="rhead"><div><h3 id="wtit"></h3><p id="wsub" class="g"></p></div><p class="rnav"><button id="wback" class="rb2" hidden>← torna alla ruota generale</button></p></div>
- <div class="rwrap"><div class="chart radial" id="w0" aria-live="polite"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Il colore dell’anello è più scuro dove ci sono più famiglie a quel prezzo, più chiaro dove ce ne sono poche. Passando sopra un trattino compare la famiglia. I prodotti dei competitor sono rimessi da noi nelle 8 categorie di Danese.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
- <details class="more"><summary>i grafici per il libro (PNG, un anello per azienda)</summary><p class="g" style="font-size:14px;line-height:22px">Per categoria: <a href="competitor/radiali/categoria_1_edizioni-arte.png" download>Edizioni d’arte</a> · <a href="competitor/radiali/categoria_2_tavola.png" download>Accessori per la tavola</a> · <a href="competitor/radiali/categoria_3_ingresso.png" download>Ingresso e spazi comuni</a> · <a href="competitor/radiali/categoria_4_accessori-vari.png" download>Accessori vari</a> · <a href="competitor/radiali/categoria_5_scrivania.png" download>Scrivania e oggetti personali</a> · <a href="competitor/radiali/categoria_6_lampade.png" download>Lampade</a> · <a href="competitor/radiali/categoria_7_sedute-tavoli.png" download>Sedute e tavoli</a> · <a href="competitor/radiali/categoria_8_librerie-carrelli.png" download>Librerie e carrelli</a>.<br>Per valori: <a href="competitor/radiali/valori_1_utopica.png" download>utopica</a> · <a href="competitor/radiali/valori_2_progetto.png" download>progetto</a> · <a href="competitor/radiali/valori_3_ludica.png" download>ludica</a> · <a href="competitor/radiali/valori_4_euforia.png" download>euforia</a> · <a href="competitor/radiali/valori_5_pratica.png" download>pratica</a> · <a href="competitor/radiali/valori_6_informazione.png" download>informazione</a> · <a href="competitor/radiali/valori_7_critica.png" download>critica</a> · <a href="competitor/radiali/valori_8_missione.png" download>missione</a> · <a href="competitor/radiali/valori_9_centro.png" download>centro</a>.</p></details>
+ <div class="rwrap"><div class="chart radial" id="w0" aria-live="polite"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Passando sopra un trattino compare la famiglia.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
 </section>
 <section class="sec" id="aree">
  <h2><span>02</span>Le aree a confronto</h2>
- <p>La mediana del prezzo d’ingresso in ognuna delle nove aree del quadrato (come in <a class="u" href="economia.html#valori">economia danese, 03</a>). Ogni colonna è un’area: leggendola dall’alto in basso si confrontano le aziende. <b>In nero la mediana più alta</b> di ogni area, contando solo le celle con almeno 5 famiglie con prezzo e solo dove almeno due aziende arrivano a 5; con meno di 5 la mediana dice poco ed è scritta in grigio.</p>
+ <p class="g" style="margin:0 0 10px">In nero la mediana più alta di ogni area (solo celle con almeno 5 famiglie con prezzo).</p>
  <div class="mtw"><table class="mt" id="mt"></table></div>
  <p id="lettura1" style="margin-top:16px;max-width:80ch"></p>
 </section>
 
 <section class="sec" id="quadrati">
  <h2><span>03</span>I quadrati dei valori</h2>
- <p style="max-width:80ch">Ogni azienda sul quadrato dei valori, con lo stesso metodo di voti (vedi <a class="u" href="lavoro.html#voti">metodo e vision</a>). Ogni pallino è una casella; più è grande, più famiglie ci sono. Il mirino è il baricentro. Le aziende sono in ordine di caselle occupate.</p>
  <p class="big" id="qbig" style="font:700 22px/29px Archivo,sans-serif;max-width:60ch;margin:16px 0 0"></p>
  <div class="qg" id="qg"></div>
- <p class="g" style="font-size:13px;line-height:19px;margin-top:12px"><span class="rl">L</span>Voti dal sito (data.json), letti il 1/12/2026. Verificati con il metodo: Danese, Seletti, Design House Stockholm, Gufram, Memphis, Meritalia. Prima versione, da verificare: Alessi, Fornasetti, Artek, Vitra. Il sito di Vitra non permette di raccogliere i prodotti: le famiglie Vitra vengono dall’elenco di un rivenditore (nordicnew.nl), senza la parte ufficio e contract. Italian Radical Design = Gufram, Memphis e Meritalia insieme. Le mappe una per una, con i prodotti, sono in <a class="u" href="mappe.html">mappe</a>.</p>
 </section>
 
+
+<section class="sec fine" id="note">
+ <h2><span>04</span>Come leggere questa pagina</h2>
+ <h3>La ruota</h3>
+ <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana; il colore è più scuro dove ci sono più famiglie a quel prezzo. Cliccando un’azienda si apre la sua ruota, per categorie o per valori. Per ogni famiglia contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese. I prodotti dei competitor sono rimessi da noi nelle 8 categorie di Danese.</p>
+ <h3>Perché queste aziende</h3>
+ <ul class="why">
+  <li><b>Alessi, Seletti, Fornasetti</b>: concorrenti per catalogo. Fanno oggetti dello stesso tipo di Danese.</li>
+  <li><b>Design House Stockholm, Artek, Vitra</b>: concorrenti per valori. Missione, vision e posizionamento sono vicini a quelli di Danese.</li>
+  <li><b>Italian Radical Design</b>: non è un concorrente diretto. Serve a controllare che il metodo funzioni: ci aspettavamo che stesse tutto sul lato ludico, ed è così.</li>
+  <li><b>Artemide</b> non è qui: è il gruppo di cui Danese fa parte dal 2014 (<a href="https://artemide.com/company/identity" target="_blank" rel="noopener">artemide.com</a>). In <a href="mappe.html">mappe</a> c’è la sua Design Collection (133 famiglie), con anche Falkland e Itka, nate da Danese: hanno gli stessi voti nelle due aziende.</li>
+ </ul>
+ <h3>Le aree a confronto</h3>
+ <p>La mediana del prezzo d’ingresso in ognuna delle nove aree del quadrato. Ogni colonna è un’area: leggendola dall’alto in basso si confrontano le aziende. <b>In nero la mediana più alta</b> di ogni area, contando solo le celle con almeno 5 famiglie con prezzo e solo dove almeno due aziende arrivano a 5; con meno di 5 la mediana dice poco ed è scritta in grigio.</p>
+ <h3>I quadrati dei valori</h3>
+ <p>Ogni azienda sul quadrato dei valori, con lo stesso metodo di voti (vedi <a class="u" href="lavoro.html#voti">metodo e vision</a>). Ogni pallino è una casella; più è grande, più famiglie ci sono. Il mirino è il baricentro. Le aziende sono in ordine di caselle occupate.</p>
+ <p class="g"><span class="rl">L</span>Voti dal sito (data.json), letti il 1/12/2026. Verificati con il metodo: Danese, Seletti, Design House Stockholm, Gufram, Memphis, Meritalia. Prima versione, da verificare: Alessi, Fornasetti, Artek, Vitra. Il sito di Vitra non permette di raccogliere i prodotti: le famiglie Vitra vengono dall’elenco di un rivenditore (nordicnew.nl), senza la parte ufficio e contract. Italian Radical Design = Gufram, Memphis e Meritalia insieme. Le mappe una per una, con i prodotti, sono in <a class="u" href="mappe.html">mappe</a>.</p>
+ <h3>Dati</h3>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026. I prezzi di Danese sono quelli della pagina <a class="u" href="economia.html">economia danese</a>. File completo in <a class="u" href="archivio.html#a-dati">archivio</a>.</p>
+ <details class="more"><summary>i grafici per il libro (PNG, un anello per azienda)</summary><p class="g" style="font-size:14px;line-height:22px">Per categoria: <a href="competitor/radiali/categoria_1_edizioni-arte.png" download>Edizioni d’arte</a> · <a href="competitor/radiali/categoria_2_tavola.png" download>Accessori per la tavola</a> · <a href="competitor/radiali/categoria_3_ingresso.png" download>Ingresso e spazi comuni</a> · <a href="competitor/radiali/categoria_4_accessori-vari.png" download>Accessori vari</a> · <a href="competitor/radiali/categoria_5_scrivania.png" download>Scrivania e oggetti personali</a> · <a href="competitor/radiali/categoria_6_lampade.png" download>Lampade</a> · <a href="competitor/radiali/categoria_7_sedute-tavoli.png" download>Sedute e tavoli</a> · <a href="competitor/radiali/categoria_8_librerie-carrelli.png" download>Librerie e carrelli</a>.<br>Per valori: <a href="competitor/radiali/valori_1_utopica.png" download>utopica</a> · <a href="competitor/radiali/valori_2_progetto.png" download>progetto</a> · <a href="competitor/radiali/valori_3_ludica.png" download>ludica</a> · <a href="competitor/radiali/valori_4_euforia.png" download>euforia</a> · <a href="competitor/radiali/valori_5_pratica.png" download>pratica</a> · <a href="competitor/radiali/valori_6_informazione.png" download>informazione</a> · <a href="competitor/radiali/valori_7_critica.png" download>critica</a> · <a href="competitor/radiali/valori_8_missione.png" download>missione</a> · <a href="competitor/radiali/valori_9_centro.png" download>centro</a>.</p></details>
+</section>
 
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>

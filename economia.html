@@ -254,6 +254,8 @@
 .plist details[open] summary{margin-bottom:6px}
 .plist details.vuoto summary{cursor:default;color:var(--light)}.plist details.vuoto summary:hover{text-decoration:none}
 .plist .pl{margin:4px 0 14px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine p,.fine li{max-width:80ch}.fine h3{font:700 16px/22px Archivo,sans-serif;margin:18px 0 6px}
 </style>
 </head>
 <body>
@@ -262,22 +264,16 @@
  <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
  <nav class="menu"><a href="storia.html">storia</a><a href="tipologiche.html">tipologiche</a><a href="lavoro.html">metodo e vision</a><a href="mappe.html">mappe</a><a href="economia.html" aria-current="page">economia danese</a><a href="competitor.html">competitor</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
-<div class="lead">
- <h1>Economia Danese</h1>
- <div><p>Quanto costa Danese, che cosa si vende di più e dove si compra. Per ogni famiglia del catalogo 2026 contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro.</p>
- <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026, classifiche e rivenditori il 28/11/2026. Tutti i dati sono scaricabili in <a href="archivio.html#a-dati">archivio</a>. Gli stessi prezzi a confronto con i competitor: <a href="competitor.html">competitor</a>.</p></div>
-</div>
+<h1 class="vh">Economia danese</h1>
 
 <section class="sec" id="ruota"><span id="tutto"></span><span id="fasce"></span><span id="valori"></span>
  <h2><span>01</span>La ruota dei prezzi</h2>
- <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Il colore è più scuro dove ci sono più famiglie a quel prezzo.</p>
  <div class="rsel" id="wsel" role="group" aria-label="ordina per categorie o per valori"></div>
  <div class="rhead"><div><h3 id="wtit"></h3><p id="wsub" class="g"></p></div></div>
  <div class="rwrap"><div class="chart radial" id="w0" aria-live="polite"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Passando sopra un trattino compare la famiglia con la fonte del prezzo.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
 </section>
 <section class="sec" id="rete">
  <h2><span>02</span>La rete di vendita</h2>
- <p><span class="rl">R</span>Danese vende in modo diretto in due posti: lo showroom di Piazza San Nazaro in Brolo 15 a Milano e il negozio online <a class="u" href="https://onlinestore.danesemilano.com" target="_blank" rel="noopener">onlinestore.danesemilano.com</a>. Tutto il resto passa per rivenditori, agenti e la rete del gruppo Artemide, elencati nella pagina <a class="u" href="https://www.danesemilano.com/it/contacts" target="_blank" rel="noopener">contatti</a> del sito Danese, paese per paese e, per l’Italia, regione per regione.</p>
  <div class="nums" id="nums"></div>
  <div class="mtool">
   <div class="seg" id="vseg"><button data-v="eu" aria-pressed="true">europa</button><button data-v="world" aria-pressed="false">mondo</button></div>
@@ -295,7 +291,6 @@
 </section>
 <section class="sec" id="piu"><span id="domanda"></span>
  <h2><span>03</span>I più venduti</h2>
- <p><span class="rl">R</span>Danese non pubblica le vendite per prodotto. Abbiamo messo insieme tre classifiche «più venduti» di negozi online: il negozio ufficiale Danese, Connox (Germania) e Design Republic (Italia). Questi sono i primi 20 per indice di vendita: conta di più chi sta in alto in più classifiche. Sotto ogni nome la posizione in ogni negozio.</p>
  <ol class="rank" id="top"></ol>
  <p style="margin-top:18px;max-width:80ch" id="readtop"></p>
  <details class="more"><summary>classifica completa delle tre fonti (<span id="nall"></span> famiglie)</summary><table class="tab" id="rtab"></table></details>
@@ -303,7 +298,7 @@
 
 <section class="sec" id="elenco">
  <h2><span>04</span>Elenco dei prezzi</h2>
- <p>Clic su una voce per vedere tutte le famiglie, dalla più economica alla più cara, con la fonte del prezzo. In grigio le famiglie di cui non abbiamo trovato un prezzo pubblico.</p>
+ <p class="g" style="margin:0 0 10px">In grigio le famiglie senza un prezzo pubblico.</p>
  <h3 class="th3">per categoria</h3>
  <ul class="plist" id="tab1"></ul>
  <h3 class="th3">per valori</h3>
@@ -311,7 +306,14 @@
  <a class="pdl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
 </section>
 <section class="sec" id="fonti"><span id="limiti"></span>
- <h2><span>05</span>Fonti e limiti</h2>
+ <h2><span>05</span>Come leggere, fonti e limiti</h2>
+ <h3 class="th3">come leggere</h3>
+ <div class="fine">
+ <p><b>La ruota.</b> Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Il colore è più scuro dove ci sono più famiglie a quel prezzo. Per ogni famiglia del catalogo 2026 contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro.</p>
+ <p><b>La rete di vendita.</b> <span class="rl">R</span>Danese vende in modo diretto in due posti: lo showroom di Piazza San Nazaro in Brolo 15 a Milano e il negozio online <a class="u" href="https://onlinestore.danesemilano.com" target="_blank" rel="noopener">onlinestore.danesemilano.com</a>. Tutto il resto passa per rivenditori, agenti e la rete del gruppo Artemide, elencati nella pagina <a class="u" href="https://www.danesemilano.com/it/contacts" target="_blank" rel="noopener">contatti</a> del sito Danese, paese per paese e, per l’Italia, regione per regione.</p>
+ <p><b>I più venduti.</b> <span class="rl">R</span>Danese non pubblica le vendite per prodotto. Abbiamo messo insieme tre classifiche «più venduti» di negozi online: il negozio ufficiale Danese, Connox (Germania) e Design Republic (Italia). Questi sono i primi 20 per indice di vendita: conta di più chi sta in alto in più classifiche. Sotto ogni nome la posizione in ogni negozio.</p>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Prezzi rilevati il 30/11/2026, classifiche e rivenditori il 28/11/2026. Tutti i dati sono scaricabili in <a class="u" href="archivio.html#a-dati">archivio</a>. Gli stessi prezzi a confronto con gli altri marchi: <a class="u" href="competitor.html">competitor</a>.</p>
+ </div>
  <h3 class="th3">prezzi</h3>
  <div class="notes">
   <div><h3>Da dove vengono i prezzi</h3>
