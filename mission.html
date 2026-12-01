@@ -26,7 +26,7 @@
 .rw>.n.gcell{display:block;font:400 14px/18px Archivo,sans-serif;padding:18px 15px}.gauge .gh{font-weight:700;text-align:center;margin:0 0 6px}.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;font-family:Archivo,sans-serif}
 .pt{list-style:none;margin:0 0 15px;padding:0}
 .pt li{position:relative;padding:0 0 0 30px;margin:0 0 12px;font:400 16px/22.86px Archivo,sans-serif}
-.pt li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;background:url(simboli/punto.svg) center/contain no-repeat}
+.pt li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;background:#000}
 .fc{display:block;font:400 14px/18px Archivo,sans-serif;padding:0 15px 15px;text-align:center}
 .rw>.x.full{grid-column:3/11;padding-right:31.25%}
 .x.full p{max-width:none}
@@ -88,9 +88,9 @@
  <h2>Il catalogo prima e dopo Gilad</h2>
  <ul class="pt">
   <li><b>Meno famiglie.</b> Prima del 2017 il catalogo aveva <span id="g0n2"></span> famiglie, oggi <span id="gDn2"></span>: <span id="gmn"></span> in meno.</li>
-  <li><b>Nessuna casella svuotata.</b> Le <span id="g0c"></span> caselle occupate prima lo sono ancora; oggi sono <span id="gDc"></span>, con le caselle nuove in alto (riquadro nero).</li>
+  <li><b>Danese allarga la sua posizione nel quadrato.</b> Nessuna casella si svuota: le <span id="g0c"></span> occupate prima lo sono ancora, e oggi sono <span id="gDc"></span> su 49, con le caselle nuove in alto (riquadro nero). Con meno famiglie copre più spazio.</li>
   <li><b>Meno pratica.</b> Sotto l’asse le famiglie passano da <span id="g0b"></span> a <span id="gDb"></span>: i cerchi rossi mostrano quante erano prima.</li>
-  <li><b>Il baricentro sale</b> da <span id="g0y"></span> a <span id="gDy"></span>, verso l’utopica: dal mirino rosso a quello nero.</li>
+  <li><b>Il baricentro si sposta verso l’utopica e la ludica:</b> in verticale da <span id="g0y"></span> a <span id="gDy"></span>, in orizzontale da <span id="g0x"></span> a <span id="gDx"></span> (dal mirino rosso a quello nero).</li>
   <li><b>Le lampade vanno ad Artemide.</b> Danese è nel gruppo Artemide dal 2014; nel 2017 le lampade tecnologiche passano al catalogo Artemide e restano solo Itka e Falkland. <span id="gLn"></span> delle <span id="gLt"></span> famiglie tolte sono lampade, <span id="gLb"></span> sotto l’asse.</li>
  </ul>
  <p class="s"><span class="rl">L</span> Nostra lettura. Fonti: <a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a>, <a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>, <a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, 3 bis</a>. Prima del 2017 = <span id="g0f"></span> famiglie tolte (sito 2015–2016 su web.archive.org, voti da verificare) + <span id="g0k"></span> di oggi senza il segno «Dal 2017». Oggi comprende anche le novità di Iacchetti (dal 2019). Stessa scala nelle due mappe.</p>
@@ -213,7 +213,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
    g+=`<text x="${cx+20}" y="${Y(y0)+5}" font-size="14" fill="#d0021b">prima ${F2(y0)}</text><text x="${cx+20}" y="${Y(y1)+5}" font-size="14" font-weight="700">oggi ${F2(y1)}</text>`;
    g+=`<text x="${cx+20}" y="${(Y(y0)+Y(y1))/2+5}" font-size="16" font-weight="700">${F2(y1-y0)}</text></svg>`;
    document.getElementById('ggau').innerHTML='<div class="gh">baricentro verticale</div>'+g;}
-  T('g0b',below(PRE));T('gDb',below(it));T('g0y',F(bar(PRE)[1]));T('gDy',F(bar(it)[1]));}
+  T('g0b',below(PRE));T('gDb',below(it));T('g0y',F(bar(PRE)[1]));T('g0x',F(bar(PRE)[0]));T('gDx',F(bar(it)[0]));T('gDy',F(bar(it)[1]));}
  document.getElementById('gm1').innerHTML=mapOf(FC,'#8a8a8a',2,true);
  document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);document.getElementById('g2n').textContent=dal.length;
  const pct=(L,f)=>Math.round(100*L.filter(f).length/L.length)+'%';
