@@ -23,7 +23,7 @@
 .rw>.x{grid-column:5/11;padding:18px 32px 32px}
 .rw>.f.w+.x{grid-column:7/11}
 .rw>.f.f2{grid-column:5/7}.rw>.f.f2+.x{grid-column:7/11}
-.rw>.n.gcell{display:block;font:400 14px/18px Archivo,sans-serif;padding:18px 15px}.gauge .gh{font-weight:700;text-align:center;margin:0 0 6px}.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;font-family:Archivo,sans-serif}
+
 .pt{list-style:none;margin:0 0 15px;padding:0}
 .pt li{position:relative;padding:0 0 0 30px;margin:0 0 12px;font:400 16px/22.86px Archivo,sans-serif}
 .pt li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;background:#000}
@@ -51,7 +51,7 @@
 .sm figcaption b{font-weight:700}
 .gr+.rw{border-top:0}
 @media(max-width:866px){.rw,.gr{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:18px 0 0;font-size:28px}.rw>.n.e{display:none}.rw>.f,.rw>.f.w{grid-column:1;border-right:0}.rw>.x,.rw>.f.w+.x,.rw>.x.full{grid-column:1;padding:15px 0 25px}.gr>.n{display:none}.gr>.sm{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}.sm figure:nth-child(4n){border-right:1px solid #000}.sm figure:nth-child(2n){border-right:0}.plab{grid-template-columns:1fr}.plab b{grid-column:1}}
-@media(max-width:866px){.rw>.f.f2,.rw>.f.f2+.x{grid-column:1}.rw>.n.e.gcell{display:block;order:9;padding:15px 0 25px;border-top:1px solid #000}.gauge svg{max-width:180px}}
+@media(max-width:866px){.rw>.f.f2,.rw>.f.f2+.x{grid-column:1}}
 </style>
 </head>
 <body>
@@ -84,7 +84,7 @@
  <p>Siamo partiti dalla <a href="storia.html">storia del marchio</a> e dalle diverse direzioni artistiche, e abbiamo analizzato come Danese ha presentato i suoi prodotti nei cataloghi e sul sito. Due cose tornano sempre: gli oggetti sono d’uso quotidiano, piccoli e semplici, e ognuno racconta qualcosa del modo in cui viviamo.</p>
  <p>Poi ci siamo accorti che la Danese di oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori il catalogo prima del 2017, le famiglie tolte e quelle entrate dal 2017.</p>
 </div></div>
-<div class="rw"><div class="n e gcell"><div class="gauge" id="ggau"></div></div><div class="f"><svg id="gm0" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese prima del 2017"></svg><figcaption class="fc">prima del 2017 · <span id="g0n"></span> famiglie</figcaption></div><div class="f f2"><svg id="gmD" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese oggi"></svg><figcaption class="fc">oggi · <span id="gDn"></span> famiglie · <span style="color:#d0021b">○</span> prima · □ nuova</figcaption></div><div class="x">
+<div class="rw"><div class="n e"></div><div class="f"><svg id="gm0" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese prima del 2017"></svg><figcaption class="fc">prima del 2017 · <span id="g0n"></span> famiglie</figcaption></div><div class="f f2"><svg id="gmD" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese oggi"></svg><figcaption class="fc">oggi · <span id="gDn"></span> famiglie · <span style="color:#d0021b">○</span> prima · □ nuova</figcaption></div><div class="x">
  <h2>Il catalogo prima e dopo Gilad</h2>
  <ul class="pt">
   <li><b>Meno famiglie.</b> Prima del 2017 il catalogo aveva <span id="g0n2"></span> famiglie, oggi <span id="gDn2"></span>: <span id="gmn"></span> in meno.</li>
@@ -204,15 +204,6 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
   const c0=cells(PRE),cD=cells(it),lost=[...c0].filter(c=>!cD.has(c)).length;
   T('g0f',FC.length);T('gmn',PRE.length-it.length);T('g0k',KEEP.length);T('g0n',PRE.length);T('g0n2',PRE.length);T('gDn2',it.length);T('gDn',it.length);T('g0c',c0.size);T('gDc',cD.size+(lost?', '+lost+' perse':''));
   {const LF=FC.filter(i=>(i.g.categoria||[]).some(c=>/lamp/i.test(c)));T('gLn',LF.length);T('gLt',FC.length);T('gLb',below(LF));}
-  {const y0=bar(PRE)[1],y1=bar(it)[1],W=220,H=520,Y=v=>H/2-v*70,F2=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2).replace('.',','),cx=70;
-   let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Baricentro verticale: sale da ${F2(y0)} a ${F2(y1)}"><text x="${cx}" y="${Y(3)-26}" text-anchor="middle" font-size="13" font-weight="700">UTOPICA</text><text x="${cx}" y="${Y(-3)+38}" text-anchor="middle" font-size="13" font-weight="700">PRATICA</text><line x1="${cx}" x2="${cx}" y1="${Y(3)}" y2="${Y(-3)}" stroke="#000"/>`;
-   for(let v=-3;v<=3;v++)g+=`<line x1="${cx-8}" x2="${cx+8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#000" stroke-width="${v?1:2}"/><text x="${cx-16}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#464646">${v>0?'+'+v:v<0?'−'+(-v):'0'}</text>`;
-   g+=`<rect x="${cx-14}" y="${Y(y1)}" width="28" height="${Y(y0)-Y(y1)}" fill="#000" fill-opacity=".08"/>`;
-   g+=`<line x1="${cx}" x2="${cx}" y1="${Y(y0)-12}" y2="${Y(y1)+30}" stroke="#000" stroke-width="6"/><path d="M${cx},${Y(y1)+12}L${cx-11},${Y(y1)+32}L${cx+11},${Y(y1)+32}Z"/>`;
-   g+=`<circle cx="${cx}" cy="${Y(y0)}" r="9" fill="#fff" stroke="#d0021b" stroke-width="3"/><circle cx="${cx}" cy="${Y(y1)}" r="9" fill="#000"/>`;
-   g+=`<text x="${cx+20}" y="${Y(y0)+5}" font-size="14" fill="#d0021b">prima ${F2(y0)}</text><text x="${cx+20}" y="${Y(y1)+5}" font-size="14" font-weight="700">oggi ${F2(y1)}</text>`;
-   g+=`<text x="${cx+20}" y="${(Y(y0)+Y(y1))/2+5}" font-size="16" font-weight="700">${F2(y1-y0)}</text></svg>`;
-   document.getElementById('ggau').innerHTML='<div class="gh">baricentro verticale</div>'+g;}
   T('g0b',below(PRE));T('gDb',below(it));T('g0y',F(bar(PRE)[1]));T('g0x',F(bar(PRE)[0]));T('gDx',F(bar(it)[0]));T('gDy',F(bar(it)[1]));}
  document.getElementById('gm1').innerHTML=mapOf(FC,'#8a8a8a',2,true);
  document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);document.getElementById('g2n').textContent=dal.length;
