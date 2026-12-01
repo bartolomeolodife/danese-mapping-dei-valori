@@ -11,10 +11,10 @@ a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thic
 :focus-visible{outline:1px solid #000;outline-offset:3px}
 .wrap{width:80%;margin:0 auto}
 @media(max-width:866px){.wrap{width:auto;margin:0 16px}}
-header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:28px 0 24px;border-bottom:1px solid var(--ink)}
-.brand{font-weight:700;font-size:16px;line-height:20px}
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px 24px;padding:28px 0 24px;border-bottom:1px solid var(--ink)}
+.brand{font-weight:700;font-size:16px;line-height:20px;flex-shrink:0}
 .brand span{display:block;font-weight:400;color:var(--grey)}
-nav.menu{display:flex;flex-wrap:wrap;gap:4px 24px;font:700 14px/20px Archivo,sans-serif}
+nav.menu{display:flex;flex-wrap:wrap;gap:4px 24px;width:100%;font:700 14px/20px Archivo,sans-serif}
 nav.menu a{color:var(--grey)}
 nav.menu a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .lab{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;margin:0 0 6px}

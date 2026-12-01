@@ -21,7 +21,7 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | `competitor.html` | prezzi di Alessi, Seletti, Fornasetti, DHS, Artek, Vitra, Italian Radical Design (Gufram+Memphis+Meritalia insieme). 01 la ruota dei prezzi: UNA ruota sola (scelta di Ale del 30/11). Parte generale (un anello per azienda, Danese esterno); clic su anello/nome/riga → la stessa ruota diventa quella dell'azienda (link `#b-<id>`), «ordina per categorie / valori», filo nero di Danese fuori da ogni anello; «← torna alla ruota generale». Il colore di ogni anello è più scuro dove ci sono più famiglie a quel prezzo (densità, funzione `mix`). PNG del libro in fondo. 02 tabella mediane per area (aziende in righe, in nero la più cara tra le celle con ≥5 prezzi). Tolti il 30/11 su richiesta di Ale: fasce di tutti i cataloghi, fonti e limiti, parte 2 con le fasce per marchio; le fonti restano nel footer e in `dati/LEGGIMI.md` | `competitor_prezzi.json`, `prezzi.json` |
 | `progetto.html` | progetto, fonti, cosa manca | testo |
 
-Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte.
+Il menu `<nav class="menu">` è copiato in ogni pagina: una pagina nuova va aggiunta a mano in tutte. Ordine scelto da Barto il 1/12: storia, mission e vision, tipologiche, mappe, economia danese, competitor, metodo analisi dei valori, archivio, progetto e fonti (anche in `strumenti/storia/storia_tpl.html`).
 
 ### data.json
 Array di aziende: `id, name, site, col` (colore), `note` (fonte e data, stato dei voti), `groups` (gruppi per «colora per»), `items`.
