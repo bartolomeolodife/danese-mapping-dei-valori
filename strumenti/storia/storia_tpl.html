@@ -29,13 +29,13 @@
 .st .ln{position:absolute;box-sizing:border-box;pointer-events:none}
 .mi b{display:block;font:700 16px/22.86px Archivo,sans-serif;margin:0 0 16px}.mi p{margin:0 0 22px;font:400 16px/20px Archivo,sans-serif}
 .tlw{display:flex;justify-content:center;margin:38px 0 60px}
-.tl{display:flex;width:420px;position:relative}
+.tl{width:420px;height:64px;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .tl::before{content:'';position:absolute;left:0;right:0;top:28px;height:1px;background:#464646}
-.tl button{flex:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:400 13px/18px Archivo,sans-serif;color:#8a8a8a;padding:0;letter-spacing:.02em}
+.tlt{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.tl button{position:absolute;top:0;width:140px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:400 13px/18px Archivo,sans-serif;color:#8a8a8a;padding:0;letter-spacing:.02em}
 .tl button i{width:30px;height:5px;background:#000;margin:5px 0 4px;display:block}
 .tl button[aria-current=true]{color:#000;font-weight:700}
 .tl button[aria-current=true] i{width:30px;height:6px}
-.tl button.hid{visibility:hidden}
 .src{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 30px}
 .src a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:866px){.hs .ar{display:none}}
@@ -71,27 +71,38 @@
 </footer>
 </div>
 <script>
-{const P=%%DATA%%;let k=0;const $=id=>document.getElementById(id);
-function show(i){k=i;const p=P[i];
- const M=innerWidth<600,O=M?448:0;
- $('mi').innerHTML=M?`<b>${p.title}</b><p>${p.intro}</p>`:'';
- $('st').style.width=(p.W-O)+'px';
- const al=c=>c.al==='end'?' bot':c.al==='center'?' mid':'';
- $('st').innerHTML=(M?'':`<div class="ln" style="left:0;top:0;width:448px;height:450px;border-right:1px solid #000"></div><div class="c t in" style="left:0;top:0;width:448px;height:450px"><b>${p.title}</b><p>${p.intro}</p></div>`)+p.lines.filter(l=>l.x>0||l.w<440).map(l=>`<div class="ln" style="left:${l.x-O}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #000;':''}${l.b?'border-bottom:1px solid #000;':''}"></div>`).join('')+
-  p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${c.x-O}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t${al(c)}" style="left:${c.x-O}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><p>${c.tx}</p></div>`).join('');
- $('sc').scrollLeft=0;
- const tl=[i-1,i,i+1].map(j=>{if(j<0||j>=P.length)return `<button class="hid"><span>&nbsp;</span><i></i><span>&nbsp;</span></button>`;const [a,b]=P[j].tick.split('|');return `<button data-i="${j}" aria-current="${j===i}"><span>${a}</span><i></i><span>${b||'&nbsp;'}</span></button>`});
- $('tl').innerHTML=tl.join('');$('srcu').href=p.u;$('srcu').textContent=p.u.replace('https://www.','');
- history.replaceState(null,'','#'+p.tick.split('|')[0].toLowerCase());}
-$('tl').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
-const sc=$('sc');
-$('ar').onclick=()=>{if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4){if(k<P.length-1)show(k+1)}else sc.scrollBy({left:sc.clientWidth*.8,behavior:'smooth'})};
-$('al').onclick=()=>{if(sc.scrollLeft<=4){if(k>0)show(k-1)}else sc.scrollBy({left:-sc.clientWidth*.8,behavior:'smooth'})};
+{const P=%%DATA%%;const $=id=>document.getElementById(id);
+// 1/12 (Ale): una striscia sola con tutti i periodi in fila; la linea del tempo scorre insieme alla striscia
+const M=innerWidth<600,O=M?448:0,GAP=0;
+const off=[];let x=0;P.forEach(p=>{off.push(x);x+=p.W-O+GAP});const TOT=x;
+const al=c=>c.al==='end'?' bot':c.al==='center'?' mid':'';
+$('st').style.width=TOT+'px';
+$('st').innerHTML=P.map((p,i)=>{const X=off[i]-O;
+ return (M?'':`<div class="ln" style="left:${off[i]}px;top:0;width:448px;height:450px;border-right:1px solid #000"></div><div class="c t in" style="left:${off[i]}px;top:0;width:448px;height:450px"><b>${p.title}</b><p>${p.intro}</p></div>`)+
+ p.lines.filter(l=>l.x>0||l.w<440).map(l=>`<div class="ln" style="left:${X+l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #000;':''}${l.b?'border-bottom:1px solid #000;':''}"></div>`).join('')+
+ p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${X+c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t${al(c)}" style="left:${X+c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><p>${c.tx}</p></div>`).join('')}).join('');
+// linea del tempo: tutte le tacche in fila, la fila si sposta mentre scorre la storia
+const SP=140;
+$('tl').innerHTML='<div class="tlt" id="tlt">'+P.map((p,j)=>{const [a,b]=p.tick.split('|');return `<button data-i="${j}" style="left:${j*SP}px"><span>${a}</span><i></i><span>${b||'&nbsp;'}</span></button>`}).join('')+'</div>';
+const sc=$('sc'),tlt=$('tlt'),btn=[...tlt.children];let k=-1;
+function pos(){const s=sc.scrollLeft+Math.min(sc.clientWidth*.35,448);let i=0;while(i<P.length-1&&s>=off[i+1])i++;
+ const len=(i<P.length-1?off[i+1]:TOT)-off[i];let f=i+Math.min(1,Math.max(0,(s-off[i])/len));
+ if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-2)f=P.length-1;  // in fondo: ultimo periodo al centro
+ return [i,f]}
+function upd(){const [i,f]=pos();tlt.style.transform=`translateX(${(210-SP/2)-f*SP}px)`;
+ const c=Math.round(f);btn.forEach((b,j)=>b.setAttribute('aria-current',j===c));
+ if(c!==k){k=c;const p=P[c];if(M)$('mi').innerHTML=`<b>${p.title}</b><p>${p.intro}</p>`;$('srcu').href=p.u;$('srcu').textContent=p.u.replace('https://www.','');
+  try{history.replaceState(null,'','#'+p.tick.split('|')[0].toLowerCase())}catch(e){}}}
+let raf=0;sc.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})},{passive:true});
+const go=(j,sm)=>sc.scrollTo({left:off[j],behavior:sm?'smooth':'auto'});
+$('tl').onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i,true)};
+$('ar').onclick=()=>sc.scrollBy({left:sc.clientWidth*.8,behavior:'smooth'});
+$('al').onclick=()=>sc.scrollBy({left:-sc.clientWidth*.8,behavior:'smooth'});
 sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&sc.scrollWidth>sc.clientWidth){const before=sc.scrollLeft;sc.scrollLeft+=e.deltaY;if(sc.scrollLeft!==before)e.preventDefault()}},{passive:false});
 let dx=null;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=[e.clientX,sc.scrollLeft];sc.classList.add('drag')});
 window.addEventListener('pointermove',e=>{if(dx)sc.scrollLeft=dx[1]-(e.clientX-dx[0])});
 window.addEventListener('pointerup',()=>{dx=null;sc.classList.remove('drag')});
-const h=location.hash.slice(1);const j=P.findIndex(p=>p.tick.split('|')[0].toLowerCase()===h);show(j>=0?j:0);}
+const h=location.hash.slice(1);const j=P.findIndex(p=>p.tick.split('|')[0].toLowerCase()===h);go(j>=0?j:0,false);upd();}
 </script>
 </body>
 </html>
