@@ -30,3 +30,5 @@ Floch (valori pratici, utopici, critici, ludici), valore critico allargato da Pe
 - Altre aziende: siti ufficiali (Shopify/WordPress/schede), 27/11/2026; Vitra dal rivenditore nordicnew.nl.
 
 - 30/11/2026: corretti i voti di 256 famiglie Seletti e 14 Design House Stockholm (verifica di Ale del 27/11 con il metodo; per Seletti taratura sulla pratica di Danese: lampade-figura e vasi P1, oggetti tavola/arredo P2, veri attrezzi P3). Ricalcolati piu_venduti_*.csv e mercato.json.
+
+- `book/` — testi originali del Fare book usati nelle pagine storia e mission e vision: 1. Storia, 2. Chi è Danese, 3. Proprietà e partnership, 3 bis. La svolta del 2017, 10. Vision e mission (versione del 24/11; la vision finale è quella del 26/11, nella pagina mission.html). Foto della linea del tempo in `../storia/img/` (da danesemilano.com/it/history; icone dal Danese Catalogue 2026).

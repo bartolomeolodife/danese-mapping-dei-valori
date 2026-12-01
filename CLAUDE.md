@@ -12,6 +12,8 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 | pagina | cosa fa | legge |
 |---|---|---|
 | `index.html` (mappe) | quadrato dei valori interattivo: aziende selezionabili, viste pallini / macchie / baricentri, ricerca, scheda prodotto | `data.json`, `search.js`, `d3-contour.js` |
+| `storia.html` | storia di Danese come nel Fare book (sezioni 1, 1.4 icone, 2, 3, 3 bis), impostata come danesemilano.com/it/history: linea del tempo per periodi, testo del periodo, didascalia a sinistra / foto a destra. Generata da `strumenti/storia/build_storia.py` (testi in `dati/book/`, foto in `storia/img/`): per cambiare i testi modificare i .txt e rilanciare | `dati/book/*.txt`, `strumenti/storia/*` |
+| `mission.html` | mission e vision: manifesto di oggi, perché non funziona, News 2026, revisione del 19/11, il quadrato (macchia Danese 31/49 caselle e piccole mappe delle altre aziende), vision del 26/11 + mission del 19/11 | `data.json`, `d3-contour.js` |
 | `metodo.html` | Floch → Petitimbert → Semprini, calcolo dei voti, scale 0–3, regole fisse, perché queste aziende | numeri scritti a mano nel testo |
 | `tipologiche.html` | le 8 tavole tipologiche Danese (SVG) per categoria | `tipologiche/*.svg`, `fonti-quadrato.csv`, `legenda.pdf` |
 | `archivio.html` | per azienda: storia, valori, fonti, analisi calcolata, elenco prodotti; sezione `#a-dati` con tutti i file scaricabili | `aziende.json`, `data.json` |

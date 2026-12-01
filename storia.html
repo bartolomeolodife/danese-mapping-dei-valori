@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>storia · mapping dei valori</title>
+<meta name="description" content="La storia di Danese Milano dal 1948 a oggi, come nel Fare book: linea del tempo, icone, persone, proprietà e la svolta del 2017.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lead{padding:26px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.lead h1{font:700 32px/36px Archivo,sans-serif;margin:0}
+.lead p{margin:0 0 10px;font-size:16px;line-height:23px;max-width:66ch}
+@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
+a.u,.sec a,.per a,.lead a{text-decoration:underline;text-underline-offset:3px}
+.idx{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px 0;border-bottom:1px solid var(--ink);font:700 14px/20px Archivo,sans-serif}
+.idx a{color:var(--grey);text-decoration:none!important}.idx a:hover{color:#000}
+.rl{font:700 11px/16px Archivo,sans-serif;border:1px solid #000;padding:0 4px;margin-right:6px;vertical-align:1px}
+.sec{border-bottom:1px solid var(--ink);padding:28px 0 34px;scroll-margin-top:10px}
+.sec>h2{font:700 24px/30px Archivo,sans-serif;margin:0 0 14px}
+.sec>h2 span{color:var(--grey);font-weight:400;margin-right:10px}
+/* linea del tempo, come danesemilano.com/it/history */
+.tlbar{position:sticky;top:0;background:#fff;z-index:5;padding:18px 0 10px;border-bottom:1px solid var(--hair)}
+.ticks{display:flex;position:relative;overflow-x:auto;scrollbar-width:none}
+.ticks::before{content:'';position:absolute;left:0;right:0;top:26px;height:1px;background:#000}
+.tk{flex:1 0 74px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:400 13px/18px Archivo,sans-serif;color:#8a8a8a;position:relative}
+.tk .a{height:20px}.tk .b{height:20px;margin-top:6px}
+.tk i{display:block;width:30px;height:5px;background:#000;margin-top:3px;opacity:.85}
+.tk:hover{color:#000}
+.tk[aria-pressed=true]{color:#000;font-weight:700}
+.tk[aria-pressed=true] i{height:7px;width:38px;opacity:1}
+.per{display:none;padding:26px 0 6px}
+.per.on{display:block}
+.per .ph{font:700 15px/20px Archivo,sans-serif;margin:0 0 14px}
+.per .big{font-size:20px;line-height:28px;max-width:52ch;margin:0 0 16px}
+.per .lett{font-size:16px;line-height:24px;max-width:70ch;margin:0 0 14px}
+.per .dis{font-size:13px;line-height:19px;color:#555;max-width:80ch}
+.tl{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 26px}
+.tl th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 14px 6px 0}
+.tl td{border-bottom:1px solid var(--hair);padding:10px 14px 10px 0;vertical-align:top}
+.tl td.y{font-weight:700;white-space:nowrap;width:120px}
+.tl td.g{color:#555;width:34%;font-size:14px;line-height:20px}
+.tl td a{font-size:12px;color:#555}
+@media(max-width:700px){.tl,.tl tbody{display:block}.tl tr{display:block;border-bottom:1px solid var(--hair);padding:8px 0}.tl tr:first-child{display:none}.tl td{display:block;border:0;padding:2px 0;width:auto!important}blockquote{text-align:left}.ticks .tk{flex:0 0 64px}}
+.dal{margin:8px 0 26px}
+.dlab{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 8px}
+blockquote{margin:0 0 18px;font-size:16px;line-height:25px;max-width:76ch;text-align:justify}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-top:1px solid #000}
+.row .cap{padding:12px 18px 12px 0;border-right:1px solid #000;font-size:14px;line-height:21px;margin:0}
+.row .cap p{margin:0 0 10px}
+.row figure{margin:0;padding:10px 0 10px 10px}
+.row figure img{display:block;max-width:100%;max-height:440px}
+.row.grp .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:10px 0 10px 10px}
+.row.grp .gal figure{padding:0}.row.grp .gal img{width:100%;height:220px;object-fit:cover}
+@media(max-width:700px){.row{grid-template-columns:1fr}.row .cap{border-right:0}.row figure,.row.grp .gal{padding-left:0}}
+.icg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #000;margin-top:18px}
+.ic{padding:14px 14px 16px;border-right:1px solid var(--hair)}.ic:first-child{padding-left:0}.ic:last-child{border-right:0}
+.ic figure{margin:0 0 10px;aspect-ratio:1/1;background:#f4f4f4;overflow:hidden}.ic img{width:100%;height:100%;object-fit:cover}
+.ic h3{font:700 18px/22px Archivo,sans-serif;margin:0}
+.ic .m{font-size:12px;line-height:17px;margin:2px 0}.ic .mat{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 10px}
+.ic dl{margin:0;font-size:13px;line-height:19px}.ic dt{font:700 11px/16px Archivo,sans-serif;text-transform:uppercase;margin-top:8px}.ic dd{margin:0}
+.ic .src{font-size:11px;line-height:15px;color:var(--grey);margin-top:10px}
+@media(max-width:1100px){.icg{grid-template-columns:repeat(2,minmax(0,1fr))}.ic{padding-left:14px!important;border-bottom:1px solid var(--hair)}}
+@media(max-width:560px){.icg{grid-template-columns:1fr}.ic{padding-left:0!important;border-right:0}}
+.md{max-width:900px;font-size:15px;line-height:23px}
+.md p{margin:0 0 12px}.md ul{padding-left:18px;margin:0 0 14px}.md li{margin:0 0 6px}
+.md h3{font:700 17px/22px Archivo,sans-serif;margin:24px 0 10px}
+.md table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin:6px 0 16px}
+.md th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 12px 6px 0}
+.md td{border-bottom:1px solid var(--hair);padding:8px 12px 8px 0;vertical-align:top}
+.md a{font-size:.92em}
+.sl{font-size:12px;line-height:17px;color:var(--grey);max-width:90ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
+ <nav class="menu"><a href="index.html">mappe</a><a href="storia.html" aria-current="page">storia</a><a href="mission.html">mission e vision</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="progetto.html">progetto e fonti</a></nav>
+</header>
+<div class="lead">
+ <h1>Storia</h1>
+ <div><p>La storia di Danese Milano come la raccontiamo nel Fare book, sezioni 1, 2, 3 e 3 bis, con gli stessi testi e le stesse fonti. La linea del tempo è impostata come la pagina <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">history</a> di danesemilano.com: un periodo alla volta, il racconto di Danese, poi didascalia a sinistra e foto a destra.</p>
+ <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Foto e testi tra virgolette del racconto di Danese: danesemilano.com, sezione history.</p></div>
+</div>
+<nav class="idx"><a href="#linea">1 · la linea del tempo</a><a href="#icone">1.4 · le icone</a><a href="#persone">2 · persone e modello</a><a href="#proprieta">3 · proprietà e partnership</a><a href="#svolta">3 bis · la svolta del 2017</a></nav>
+
+<section class="sec" id="linea" style="padding-bottom:10px">
+ <h2><span>1</span>La linea del tempo</h2>
+ <div class="tlbar"><div class="ticks" id="ticks"><button class="tk" data-k="intro"><span class="a">intro</span><i></i><span class="b"></span></button><button class="tk" data-k="1948"><span class="a">1948</span><i></i><span class="b">1956</span></button><button class="tk" data-k="1957"><span class="a">1957</span><i></i><span class="b">1969</span></button><button class="tk" data-k="1970"><span class="a">1970</span><i></i><span class="b">1979</span></button><button class="tk" data-k="1980"><span class="a">1980</span><i></i><span class="b">1989</span></button><button class="tk" data-k="1990"><span class="a">1990</span><i></i><span class="b">1999</span></button><button class="tk" data-k="2000"><span class="a">2000</span><i></i><span class="b">2016</span></button><button class="tk" data-k="2017"><span class="a">2017</span><i></i><span class="b">oggi</span></button></div></div>
+ <section class="per" id="pintro" data-k="intro"><h2 class="ph">Introduzione</h2><p class="big">Danese nasce nel 1955 come laboratorio di ceramiche, diventa editore di design nel 1957 in pieno boom, viene ceduta dai fondatori nel 1991, rilevata nel 1999 ed entra nella collezione Artemide nel 2014.</p><p class="lett"><span class="rl">L</span>Danese nasce controcorrente: piccole serie mentre il Paese passa alla grande serie. Le sue fasi seguono quelle del design italiano: avanguardia negli anni Sessanta, musei negli anni Settanta, eclissi negli anni di Memphis, rilancio dentro un gruppo.</p><p class="dis"><strong>Fonti in disaccordo.</strong> 16 Animali: 1956 (<a href="https://museoomero.it/en/opere/16-animali/" target="_blank" rel="noopener">Museo Omero</a>), 1957 (<a href="https://domusweb.it/en/design/gallery/2019/12/13/16-animali-16-autori.html" target="_blank" rel="noopener">Domus</a>), 1959 (<a href="https://openers.jp/en/design/design_features/4101" target="_blank" rel="noopener">Openers</a>). Timor: 1967 per <a href="https://fontsinuse.com/uses/36807/perpetual-wall-calendar-by-enzo-mari" target="_blank" rel="noopener">Fonts In Use</a>, 1966 per il <a href="https://store.moma.org/products/enzo-mari-timor-perpetual-calendar-black" target="_blank" rel="noopener">MoMA Design Store</a>, 1976 sul sito Danese, probabile refuso.</p><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/it/history</a></p><blockquote>La storia di Danese Milano coincide con quella del design italiano. Le fasi salienti, la maturità e le sfide di questa azienda testimoniano come la centralità del genio, la forza semantica degli oggetti, la qualità dei materiali con cui sono realizzati e la loro diffusione siano elementi costanti di un percorso che dal 1957 ha coinvolto i più importanti autori del design, dell’architettura e dell’arte del nostro tempo. I bisogni e i sogni dell’uomo così come il rispetto profondo per la sua intelligenza sono i valori che hanno spinto la creatività e sostenuto la sperimentazione di prodotti, metodi e processi nel complesso equilibrio tra cultura, autorialità e business.</blockquote><div class="row"><p class="cap">Sin dagli esordi il packaging dell’azienda è pensato per valorizzare l’essenzialità e la cura dei progetti.</p><figure><img src="storia/img/h1.jpg" alt="Sin dagli esordi il packaging dell’azienda è pensato per valorizzare l’essenzialità e la cura dei progetti." loading="lazy"></figure></div><div class="row"><p class="cap">Cubo, Bruno Munari, 1957. Posacenere.</p><figure><img src="storia/img/h2.jpg" alt="Cubo, Bruno Munari, 1957. Posacenere." loading="lazy"></figure></div><div class="row"><p class="cap">Cubo, Bruno Munari, 1957. Posacenere.</p><figure><img src="storia/img/h4.jpg" alt="Cubo, Bruno Munari, 1957. Posacenere." loading="lazy"></figure></div><div class="row"><p class="cap">Bilancia, Enzo Mari, 1959. Calendario perpetuo da muro.</p><figure><img src="storia/img/h3.jpg" alt="Bilancia, Enzo Mari, 1959. Calendario perpetuo da muro." loading="lazy"></figure></div><div class="row"><p class="cap">Camicia, Enzo Mari, 1961. Vaso.</p><figure><img src="storia/img/h5.jpg" alt="Camicia, Enzo Mari, 1961. Vaso." loading="lazy"></figure></div><div class="row"><p class="cap">16 animali, Enzo Mari, 1957. Puzzle.</p><figure><img src="storia/img/h6.jpg" alt="16 animali, Enzo Mari, 1957. Puzzle." loading="lazy"></figure></div></div></section>
+<section class="per" id="p1948" data-k="1948"><h2 class="ph">1948—1956</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">1948</td><td>Munari fonda a Milano il Movimento Arte Concreta, da cui verranno i primi oggetti Danese (<a href="https://en.wikipedia.org/wiki/Bruno_Munari" target="_blank" rel="noopener">Wikipedia, Munari</a>; <a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">Max Huber disegna il marchio della Rinascente, che riapre nel 1950 (<a href="https://it.wikipedia.org/wiki/La_Rinascente" target="_blank" rel="noopener">Wikipedia, Rinascente</a>)</td></tr><tr><td class="y">1954</td><td>Munari progetta il posacenere Cubo; nessun produttore lo vuole per tre anni (<a href="https://www.core77.com/posts/131933/Industrial-Designer-Bruno-Munaris-Cubo-A-Modernist-Ashtray" target="_blank" rel="noopener">Core77</a>)</td><td class="g">La Rinascente istituisce il Compasso d'Oro (<a href="https://it.wikipedia.org/wiki/La_Rinascente" target="_blank" rel="noopener">Wikipedia, Rinascente</a>)</td></tr><tr><td class="y">1955</td><td>Bruno Danese, nato a Valdagno nel 1930, apre DeM con l'artista Franco Meneguzzo: ceramiche in pezzi unici e piccole serie (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">Dal 1955 al 1971 circa 9,15 milioni di italiani cambiano regione (<a href="https://it.wikipedia.org/wiki/Miracolo_economico_italiano" target="_blank" rel="noopener">Wikipedia, Miracolo economico</a>)</td></tr><tr><td class="y">1956</td><td></td><td class="g">Nasce l'ADI (<a href="https://it.wikipedia.org/wiki/La_Rinascente" target="_blank" rel="noopener">Wikipedia, Rinascente</a>)</td></tr></table></section>
+<section class="per" id="p1957" data-k="1957"><h2 class="ph">1957—1969</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">1957</td><td>Nasce Danese Milano con Jacqueline Vodoz, fotografa. Negozio-galleria in piazza San Fedele 2, marchio di Meneguzzo, Cubo in produzione (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>; <a href="https://www.danesemilano.com/contents/media/2017_Danese_News.pdf" target="_blank" rel="noopener">Danese News 2017</a>)</td><td class="g">1957–1960: produzione industriale +31,4% in media (<a href="https://it.wikipedia.org/wiki/Miracolo_economico_italiano" target="_blank" rel="noopener">Wikipedia, Miracolo economico</a>)</td></tr><tr><td class="y">1958</td><td>Arrivano Munari e poi Mari; le Putrelle di Mari (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g"></td></tr><tr><td class="y">1959</td><td>Scultura da viaggio di Munari, mille esemplari; mostra Quaranta vasi di ferro (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">Reddito nazionale +6,4% (<a href="https://it.wikipedia.org/wiki/Miracolo_economico_italiano" target="_blank" rel="noopener">Wikipedia, Miracolo economico</a>)</td></tr><tr><td class="y">1961</td><td>Primo catalogo 1957–1961, testo di Gillo Dorfles, quattro sezioni: Design, Fatti a mano, Edizioni per bambini, Edizioni d'arte (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">Primo Salone del Mobile (<a href="https://en.wikipedia.org/wiki/Milan_Furniture_Fair" target="_blank" rel="noopener">Wikipedia, Salone</a>)</td></tr><tr><td class="y">1962</td><td>Munari e Mari espongono ad Arte programmata, al negozio Olivetti di Milano (<a href="https://it.wikipedia.org/wiki/Arte_programmata" target="_blank" rel="noopener">Wikipedia, Arte programmata</a>)</td><td class="g">1962–1963: la «congiuntura», scioperi e recessione (<a href="https://it.wikipedia.org/wiki/Miracolo_economico_italiano" target="_blank" rel="noopener">Wikipedia, Miracolo economico</a>)</td></tr><tr><td class="y">1963–1969</td><td>Formosa (1963), Falkland (1964), Timor, Bambù (1968–1969) (<a href="https://fontsinuse.com/uses/36807/perpetual-wall-calendar-by-enzo-mari" target="_blank" rel="noopener">Fonts In Use</a>; <a href="https://www.danesemilano.com/it/history_1957_1969" target="_blank" rel="noopener">storia 1957–1969</a>)</td><td class="g">1969: l'autunno caldo (<a href="https://it.wikipedia.org/wiki/Miracolo_economico_italiano" target="_blank" rel="noopener">Wikipedia, Miracolo economico</a>)</td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history_1957_1969" target="_blank" rel="noopener">danesemilano.com/it/history_1957_1969</a></p><blockquote>L’azienda fondata da Bruno Danese e Jacqueline Vodoz, con l’iniziale partecipazione di Franco Meneguzzo, nacque con l’intento di coniugare arte e design in un progetto che voleva essere allo stesso tempo culturale e industriale. Interpreti di questa urgenza che venne immediatamente tradotta in prodotti e operazioni multimediali con mostre, campagne di comunicazione e editoria furono i designer Bruno Munari e Enzo Mari. Vodoz e Danese capirono che c’era spazio per portare l’arte nella quotidianità delle persone e che questa rivoluzione ideale doveva fare leva sul potere funzionale del disegno industriale.</blockquote><div class="row"><p class="cap">Falkland, Bruno Munari, 1964. Lampada a sospensione e da terra.</p><figure><img src="storia/img/h7.jpg" alt="Falkland, Bruno Munari, 1964. Lampada a sospensione e da terra." loading="lazy"></figure></div><div class="row"><p class="cap">Lampada esagonale, Bruno Munari, 1959. Lampada a sospensione.</p><figure><img src="storia/img/h8.jpg" alt="Lampada esagonale, Bruno Munari, 1959. Lampada a sospensione." loading="lazy"></figure></div><div class="row"><p class="cap">Lampada esagonale, Bruno Munari, 1959.</p><figure><img src="storia/img/h9.jpg" alt="Lampada esagonale, Bruno Munari, 1959." loading="lazy"></figure></div><div class="row"><p class="cap">Bambù, Enzo Mari, 1968–1969. Vasi. Rieditati nel 2015.</p><figure><img src="storia/img/h11.jpg" alt="Bambù, Enzo Mari, 1968–1969. Vasi. Rieditati nel 2015." loading="lazy"></figure></div><div class="row"><p class="cap">Lampedusa, Enzo Mari, 1967. Portamatite. Rieditato nel 2015.</p><figure><img src="storia/img/h12.jpg" alt="Lampedusa, Enzo Mari, 1967. Portamatite. Rieditato nel 2015." loading="lazy"></figure></div><div class="row"><p class="cap">Timor, Enzo Mari. Calendario perpetuo (il sito Danese scrive 1976).</p><figure><img src="storia/img/h13.jpg" alt="Timor, Enzo Mari. Calendario perpetuo (il sito Danese scrive 1976)." loading="lazy"></figure></div><div class="row"><p class="cap">Ireland, Bruno Munari, 1970. Cornice.</p><figure><img src="storia/img/h14.jpg" alt="Ireland, Bruno Munari, 1970. Cornice." loading="lazy"></figure></div><div class="row"><p class="cap">Formosa, Enzo Mari, 1963. Calendario perpetuo da muro.</p><figure><img src="storia/img/h15.jpg" alt="Formosa, Enzo Mari, 1963. Calendario perpetuo da muro." loading="lazy"></figure></div><div class="row"><p class="cap">Barbados, Angelo Mangiarotti, 1964. Posacenere.</p><figure><img src="storia/img/h16.jpg" alt="Barbados, Angelo Mangiarotti, 1964. Posacenere." loading="lazy"></figure></div><div class="row"><p class="cap">Barbados, Angelo Mangiarotti, 1964.</p><figure><img src="storia/img/h17.jpg" alt="Barbados, Angelo Mangiarotti, 1964." loading="lazy"></figure></div></div></section>
+<section class="per" id="p1970" data-k="1970"><h2 class="ph">1970—1979</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">1970</td><td>Contenir Regarder Jouer al Musée des Arts Décoratifs di Parigi (<a href="https://www.danesemilano.com/it/history_1970_1979" target="_blank" rel="noopener">storia 1970–1979</a>)</td><td class="g"></td></tr><tr><td class="y">1973–1977</td><td>Losanna (1973), monomarca a Nagoya (1973–1974), Gerusalemme (1976), vetrina da Jack Lenor Larsen a New York (1977) (<a href="https://www.danesemilano.com/it/history_1970_1979" target="_blank" rel="noopener">storia 1970–1979</a>)</td><td class="g">Ottobre 1973: crisi petrolifera e austerity (<a href="https://it.wikipedia.org/wiki/Crisi_energetica_(1973)" target="_blank" rel="noopener">Wikipedia, Crisi energetica</a>)</td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history_1970_1979" target="_blank" rel="noopener">danesemilano.com/it/history_1970_1979</a></p><blockquote>La luce, l’arredo, l’oggettistica, la grafica artistica, il mondo del gioco, quello dell’ufficio e quello della casa non più relegati a schemi precostituiti ma diventano i territori della sperimentazione di Danese Milano. Alla squadra si aggiunse un altro campione del design italiano, Angelo Mangiarotti. L’azienda scelse di puntare su un’espansiva politica commerciale che a fiere e negozi monomarca nel mondo affiancò un’intesa attività espositiva che dichiarava la connessione con il mondo dell’arte e proponeva l’invasione di campo della creatività nella sfera domestica e in quella lavorativa.</blockquote><div class="row"><p class="cap">Tra il 1973 e il 1974 la rete dei monomarca arriva in Giappone: a Nagoya un edificio con il logo di Meneguzzo in facciata.</p><figure><img src="storia/img/h31.jpg" alt="Tra il 1973 e il 1974 la rete dei monomarca arriva in Giappone: a Nagoya un edificio con il logo di Meneguzzo in facciata." loading="lazy"></figure></div><div class="row grp"><div class="cap"><p>Nel 1970 presso il Museo di Arti Decorative del Louvre di Parigi viene inaugurata la mostra “Contenir, regarder, jouer” con una selezione di prodotti e edizioni di Danese Milano. Il progetto di allestimento è di Enzo Mari.</p><p>Danese Milano intensifica una politica commerciale basata su eventi espositivi all’interno di importanti negozi in Europa. Qui da Leptien a Francoforte.</p><p>La Rinascente dedica a giochi ideati da Danese Milano una mostra all’interno del suo storico grande magazzino di corso Vittorio Emanuele nel cuore della città meneghina (1970)</p><p>L’appuntamento fieristico di Wohnzubehoer è strategico e per l’occasione Danese Milano progetta uno stand ricco di proposte.</p><p>Nel 1973 la politica commerciale di Danese investe in una mostra itinerante che tocca alcune importanti istituzioni europee tra cui Il Museo di Arti Decorative di Losanna.</p><p>Prima a Kreymborg e poi a Francoforte gli appuntamenti fieristici internazionali scandiscono il calendario dell’azienda.</p><p>Nel 1973 la mostra dedicata ai giochi e alle edizioni d’arte fa tappa al museo di Nizza.</p><p>Nel 1974 Bruno Munari allestisce negli spazi del museo di Cassis l’esposizione “Ene example de design italien” dedicata a una selezione del catalogo Danese Milano.</p><p>Nel 1976 Danese Milano è invitata a esporre i suoi prodotti all’Israeli Museum di Gerusalemme. A curare l’intervento sarà Enzo Mari.</p><p>Nel 1977 Danese Milano ha nel negozio di Jack Lenor Larsen la sua più importante vetrina newyorkese.</p></div><div class="gal"><figure><img src="storia/img/h19.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h20.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h21.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h22.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h23.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h24.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h25.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h26.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure><figure><img src="storia/img/h30.jpg" alt="foto dal sito Danese, 1970–1979" loading="lazy"></figure></div></div></div></section>
+<section class="per" id="p1980" data-k="1980"><h2 class="ph">1980—1989</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">1980–1989</td><td>Meno novità: «aumento improvviso» di aziende nelle stesse tipologie (<a href="https://www.danesemilano.com/it/history_1980_1989" target="_blank" rel="noopener">storia 1980–1989</a>). Nel 1988 Mari dice che alcuni oggetti «se vendent très peu» (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">1980–1987: Memphis, design postmoderno e colorato (<a href="https://en.wikipedia.org/wiki/Memphis_Group" target="_blank" rel="noopener">Wikipedia, Memphis</a>)</td></tr><tr><td class="y">1989</td><td>Bruno Danese ad Aspen: «Non facciamo, bensì curiamo la produzione di progetti» (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g">Strafor acquista l'80% di Cassina (<a href="https://it.wikipedia.org/wiki/Cassina_(azienda)" target="_blank" rel="noopener">Wikipedia, Cassina</a>)</td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history_1980_1989" target="_blank" rel="noopener">danesemilano.com/it/history_1980_1989</a></p><blockquote>Questi anni videro il coinvolgimento di Achille Castiglioni. L’introduzione di nuovi prodotti a catalogo fu rallentata dalla contingenza su come affrontare la fine di un’epoca che era stata rivoluzionaria sia in termini culturali che sociali. Inoltre l’inizio di un’altra fase, contraddistinta invece da spinte economiche e nuovi modelli di vita, coincise con un’improvvisa proliferazione di aziende nelle stesse categorie merceologiche, nuovi scenari produttivi e nuovi contesti da esplorare.</blockquote><div class="row"><p class="cap">Brochure per l’MSA Trade Show, 1984: il mercato nordamericano diventa strategico.</p><figure><img src="storia/img/h34.jpg" alt="Brochure per l’MSA Trade Show, 1984: il mercato nordamericano diventa strategico." loading="lazy"></figure></div><div class="row"><p class="cap">1981, personale di Enzo Mari all’Istituto Italiano di Cultura di Kyoto.</p><figure><img src="storia/img/h37.jpg" alt="1981, personale di Enzo Mari all’Istituto Italiano di Cultura di Kyoto." loading="lazy"></figure></div><div class="row"><p class="cap">1981, Kyoto: la produzione ceramica di Danese firmata da Mari.</p><figure><img src="storia/img/h38.jpg" alt="1981, Kyoto: la produzione ceramica di Danese firmata da Mari." loading="lazy"></figure></div><div class="row grp"><div class="cap"><p>Il mercato nordamericano diventa strategico, come lo dimostra la brochure commerciale per l’MSA Trade Show del 1984</p><p>Negli anni Ottanta si consolida l’attività espositiva alternando sedi museali, gallerie a punti vendita di prestigio. È del 1981 la celebre mostra al Beaubourg di Parigi intitolata “A’vos jeux”.</p><p>Nel 1982 Danese Milano sceglie Castelli per presentare le sue novità.</p><p>Nel 1981 la personale di Enzo Mari all’Istituto Italiano di Cultura di Kyoto è l’occasione per mostrare la vasta produzione ceramica di Danese Milano firmata dal maestro novarese.</p><p>Tra il 1983 e il 1989 Enzo Mari mette a punto un impianto allestitivo di espositori, pannelli e fotografie che dalla casa madre porta la storia dell’azienda in diversi contesti. In fotografia gli appuntamenti di Milano e Bordeaux.</p></div><div class="gal"><figure><img src="storia/img/h35.jpg" alt="foto dal sito Danese, 1980–1989" loading="lazy"></figure><figure><img src="storia/img/h36.jpg" alt="foto dal sito Danese, 1980–1989" loading="lazy"></figure><figure><img src="storia/img/h39.jpg" alt="foto dal sito Danese, 1980–1989" loading="lazy"></figure><figure><img src="storia/img/h40.jpg" alt="foto dal sito Danese, 1980–1989" loading="lazy"></figure></div></div></div></section>
+<section class="per" id="p1990" data-k="1990"><h2 class="ph">1990—1999</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">5 maggio 1991</td><td>I fondatori cedono a Strafor-Facom (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>)</td><td class="g"></td></tr><tr><td class="y">1991–1999</td><td>Per Danese è il decennio più difficile; l'archivio passa alla Fondazione dei fondatori (<a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">storia 1990–1999</a>)</td><td class="g">1998: muore Munari (<a href="https://en.wikipedia.org/wiki/Bruno_Munari" target="_blank" rel="noopener">Wikipedia, Munari</a>)</td></tr><tr><td class="y">1999</td><td>Carlotta de Bevilacqua rileva l'azienda (<a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">storia 1990–1999</a>)</td><td class="g"></td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">danesemilano.com/it/history_1990_1999</a></p><blockquote>La decade degli anni Novanta è stata la più travagliata nella storia imprenditoriale dell’azienda. I passaggi di proprietà e la difficoltà a rispondere al mercato con nuovi prodotti. Le alterne vicende portano alla ricollocazione di gran parte dell’archivio storico nella sede della fondazione Vodoz-Danese che si è impegnata in un’attività di conservazione del patrimonio storico-artistico dell’azienda e in una politica di mostre mirata alla sua valorizzazione culturale. Nel 1999 Carlotta de Bevilacqua ha acquisito l’azienda diventandone amministratore delegato.</blockquote><div class="row grp"><div class="cap"><p>Nel 1999 la mostra “Design, Kunst, Spiele” è allestita nei grandi spazi del museo di Ludwigshafen. Per il Salone del Complemento d’Arredo di Milano del 1991 Enzo Mari progetta un nuovo sistema di vetrine.</p><p>Nel 1990 Danese Milano è protagonista della mostra “Italiensk Design” al Design Museum di Copenaghen.</p></div><div class="gal"><figure><img src="storia/img/h42.jpg" alt="foto dal sito Danese, 1990–1999" loading="lazy"></figure><figure><img src="storia/img/h43.jpg" alt="foto dal sito Danese, 1990–1999" loading="lazy"></figure><figure><img src="storia/img/h44.jpg" alt="foto dal sito Danese, 1990–1999" loading="lazy"></figure></div></div></div></section>
+<section class="per" id="p2000" data-k="2000"><h2 class="ph">2000—2016</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">2000–2013</td><td>Nuovi autori internazionali, lampade tecnologiche, laboratorio interno (<a href="https://www.danesemilano.com/it/history_2000_2009" target="_blank" rel="noopener">storia 2000–2009</a>); 16 Animali in tiratura di 200 l'anno dal 2003 (<a href="https://designmuseumshop.com/products/danese-milano-16-animali-puzzle" target="_blank" rel="noopener">Design Museum Shop</a>)</td><td class="g"></td></tr><tr><td class="y">2014</td><td>Danese Milano entra nella collezione Artemide (<a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a>)</td><td class="g"></td></tr><tr><td class="y">2016</td><td>Muore Bruno Danese (<a href="https://www.artribune.com/?p=330373" target="_blank" rel="noopener">Artribune</a>)</td><td class="g"></td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese (2000—2009): <a href="https://www.danesemilano.com/it/history_2000_2009" target="_blank" rel="noopener">danesemilano.com/it/history_2000_2009</a></p><blockquote>La guida artistica e manageriale dell’architetto de Bevilacqua ha impresso un’accelerazione a tutta l’azienda. Il suo contributo si è espresso in una spinta d’innovazione che ha principalmente incluso uno sguardo consapevole nei confronti delle nuove sfide tecnologiche con riferimento soprattutto all’illuminotecnica. È lei che con volontà ha individuato nella sostenibilità ambientale una necessità e nel coinvolgimento di firme internazionali quello scambio tra saperi e estetiche che caratterizzerà il futuro di Danese Milano. Intanto sono entrati in scuderia innovatori come James Irvine, Paolo Rizzatto, Yves Behar, progettisti intellettuali come Marco Ferreri, nuove voci come Francisco Gomez Paz.</blockquote><div class="row"><p class="cap">Carlotta de Bevilacqua con la lampada Ina; dietro, i «Simboli Sinsemantici» di Enzo Mari.</p><figure><img src="storia/img/h45.jpg" alt="Carlotta de Bevilacqua con la lampada Ina; dietro, i «Simboli Sinsemantici» di Enzo Mari." loading="lazy"></figure></div><div class="row"><p class="cap">Dagli anni 2000 il piano −1 della sede è un laboratorio di prototipazione.</p><figure><img src="storia/img/h46.jpg" alt="Dagli anni 2000 il piano −1 della sede è un laboratorio di prototipazione." loading="lazy"></figure></div><div class="row"><p class="cap">Enzo Mari e Carlotta de Bevilacqua.</p><figure><img src="storia/img/h47.jpg" alt="Enzo Mari e Carlotta de Bevilacqua." loading="lazy"></figure></div><div class="row"><p class="cap">Sami Rintala con Carlotta de Bevilacqua a Villa Danese.</p><figure><img src="storia/img/h48.jpg" alt="Sami Rintala con Carlotta de Bevilacqua a Villa Danese." loading="lazy"></figure></div><div class="row"><p class="cap">Francisco Gomez Paz.</p><figure><img src="storia/img/h49.jpg" alt="Francisco Gomez Paz." loading="lazy"></figure></div></div><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese (2010—2016): <a href="https://www.danesemilano.com/it/history_2010_2016" target="_blank" rel="noopener">danesemilano.com/it/history_2010_2016</a></p><blockquote>Danese Milano si trasforma in una palestra di linguaggi. Attorno all’eredità dei maestri e alla piattaforma produttiva che incrocia competenze e esplora orizzonti, il catalogo prodotti di questi anni viene esteso nelle tipologie, nelle applicazioni e nel sorprendete numero di creativi coinvolti: Crasset, Fukasawa, Guixè, e Olivares sul versante internazionale, molti noti progettisti su quello italiano. L’esperienza con questi progettisti chiuderà una fase poliedrica e sperimentale la cui eredità culturale ha arricchito le maestranze e rilanciato le prospettive globali dell’azienda.</blockquote><div class="row"><p class="cap">Le produzioni di Matali Crasset caratterizzano il catalogo di questi anni.</p><figure><img src="storia/img/h50.jpg" alt="Le produzioni di Matali Crasset caratterizzano il catalogo di questi anni." loading="lazy"></figure></div><div class="row"><p class="cap">Naoto Fukasawa a Villa Danese.</p><figure><img src="storia/img/h51.jpg" alt="Naoto Fukasawa a Villa Danese." loading="lazy"></figure></div><div class="row"><p class="cap">Elliott Erwitt e «Cane», bastone con luce e segnalatore acustico.</p><figure><img src="storia/img/h52.jpg" alt="Elliott Erwitt e «Cane», bastone con luce e segnalatore acustico." loading="lazy"></figure></div><div class="row"><p class="cap">Elliott Erwitt; per Danese realizza una campagna di comunicazione.</p><figure><img src="storia/img/h53.jpg" alt="Elliott Erwitt; per Danese realizza una campagna di comunicazione." loading="lazy"></figure></div><div class="row"><p class="cap">Ross Lovegrove con Carlotta de Bevilacqua.</p><figure><img src="storia/img/h54.jpg" alt="Ross Lovegrove con Carlotta de Bevilacqua." loading="lazy"></figure></div><div class="row"><p class="cap">Il giardino di Villa Danese, via Canova, durante il Salone del Mobile.</p><figure><img src="storia/img/h55.jpg" alt="Il giardino di Villa Danese, via Canova, durante il Salone del Mobile." loading="lazy"></figure></div><div class="row"><p class="cap">Carlotta de Bevilacqua con Matali Crasset e Ross Lovegrove.</p><figure><img src="storia/img/h56.jpg" alt="Carlotta de Bevilacqua con Matali Crasset e Ross Lovegrove." loading="lazy"></figure></div></div></section>
+<section class="per" id="p2017" data-k="2017"><h2 class="ph">2017—oggi</h2><table class="tl"><tr><th>anno</th><th>Danese</th><th>nel frattempo</th></tr><tr><td class="y">2017</td><td>Ron Gilad dichiara di aver tolto circa l'80% del catalogo (nel nostro confronto 2014–2018: il 50%, sezione 3 bis) e ritocca il marchio (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>)</td><td class="g"></td></tr><tr><td class="y">2019</td><td>Giulio Iacchetti direttore artistico: rischio di «aziende-museo» (<a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus</a>)</td><td class="g"></td></tr><tr><td class="y">2020</td><td></td><td class="g">Muore Enzo Mari (<a href="https://en.wikipedia.org/wiki/Enzo_Mari" target="_blank" rel="noopener">Wikipedia, Mari</a>)</td></tr><tr><td class="y">2022–2023</td><td>Collezioni alla Design Week nello showroom, approccio circolare; menzione al Compasso d'Oro per Sula di Iacchetti (<a href="https://danesemilano.com/en/news" target="_blank" rel="noopener">news</a>)</td><td class="g"></td></tr></table><div class="dal"><p class="dlab"><span class="rl">R</span>Così lo racconta Danese: <a href="https://www.danesemilano.com/it/history_2017" target="_blank" rel="noopener">danesemilano.com/it/history_2017</a></p><blockquote>Carlotta de Bevilacqua ha incaricato Ron Gilad per la direzione artistica. Dopo una prima radicale razionalizzazione del catalogo che ha riportato Danese Milano a concentrarsi su una galleria di prodotti per la casa e l’ufficio - tutti contraddistinti da intuizioni progettuali e forte personalità - il designer israeliano ha iniziato a realizzare una collezione di oggetti contemporanei fedeli alla poesia e all’ironia della cultura materiale. Questi elementi tipici delle origini aziendali si ritrovano anche nei contributi di Michele De Lucchi e Richard Hutten che Gilad ha coinvolto.</blockquote><div class="row grp"><div class="cap"><p>L’eredità, l’atmosfera e gli ambienti di Villa Danese sono stati utilizzati da Ron Gilad come teatro espositivo delle collezioni che ha curato e disegnato per l’azienda.</p><p>A partire dal titolo della prima mostra realizzata nel 2017, “Fragments of life”, il direttore artistico ha rimesso in circolo i codici identitari dell’azienda fondata nel 1957: funzione, innovazione e cultura.</p><p>L’intuizione del salto di scala ha il doppio fine espositivo di ironizzare sulla monumentalizzazione di oggetti icona presenti nel catalogo aziendale e di porsi come nuovi landmark memorabili. In entrambe i casi giocano con l’architettura della villa. In facciata come negli interni, nelle foto d’archivio scelte per le cornici come nelle animazioni di illustrazioni nate per essere statiche, Gilad è un croupier di storie.</p><p>Sugli scaffali, sui tavoli, alle pareti gli oggetti sono esposti in un racconto che ne esalta le relazioni con la storia, il processo creativo, l’analisi tipologica, la scomposizione, il rimando ideale, la familiarità con un’identità che è stata declinata dai diversi autori nel corso della storia aziendale.</p></div><div class="gal"><figure><img src="storia/img/h57.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h58.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h59.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h60.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h61.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h62.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h63.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h64.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure><figure><img src="storia/img/h65.jpg" alt="foto dal sito Danese, 2017–oggi" loading="lazy"></figure></div></div></div></section>
+</section>
+
+<section class="sec" id="icone">
+ <h2><span>1.4</span>Le icone di Danese</h2>
+ <p class="md" style="max-width:76ch"><span class="rl">R</span>Cinque oggetti disegnati da Bruno Munari ed Enzo Mari tra il 1957 e il 1967 sono ancora nel catalogo 2026 e sono entrati nelle collezioni di musei come il MoMA: il posacenere Cubo, il puzzle 16 Animali, i calendari perpetui Formosa e Timor, la lampada Falkland. Ognuno risolve un gesto di ogni giorno con un’idea sola: nascondere la cenere, giocare, segnare la data, fare luce. Costano tra 65 e 430 euro. Nel catalogo 2026 nessun oggetto progettato dopo il 1992 è segnalato in un museo, e nessuna delle 69 voci nuove o riedite dal 2017. Le icone di Danese hanno più di cinquant’anni: la domanda è quali saranno le prossime.</p>
+ <div class="icg"><article class="ic"><figure><img src="storia/img/cubo.jpg" alt="Cubo" loading="lazy"></figure><h3>Cubo</h3><p class="m">Bruno Munari · 1957 · posacenere</p><p class="mat">melamina, alluminio anodizzato</p><dl><dt>contesto</dt><dd>Il posacenere era un piatto aperto, con mozziconi e cenere in vista accanto al cibo. Munari disegna Cubo intorno al 1954; per tre anni nessun produttore lo vuole, poi Danese, appena nata, lo produce nel 1957 (Core77).</dd><dt>innovazione</dt><dd>Chiude il posacenere: una lamiera di alluminio piegata quattro volte fa scendere la cenere in un cubo di melamina non infiammabile e la nasconde; il vento non la disperde. Munari ammise che la gente non capiva subito come usarlo (Core77).</dd><dt>musei</dt><dd>MoMA, Israel Museum, Art Institute of Chicago (catalogo 2026).</dd><dt>oggi</dt><dd>65–85 € sullo shop ufficiale. In produzione dal 1957.</dd></dl><p class="src">Catalogo 2026, p. 125; Core77, R. Noe, 23/4/2024; shop Danese, 18/11/2026.</p></article><article class="ic"><figure><img src="storia/img/16animali.jpg" alt="16 Animali" loading="lazy"></figure><h3>16 Animali</h3><p class="m">Enzo Mari · 1957 · puzzle</p><p class="mat">rovere massello</p><dl><dt>contesto</dt><dd>Mari parte dall’osservazione dei suoi figli: il gioco è lo strumento con cui i bambini scoprono e mettono alla prova le proprie capacità (Museo Omero, che lo data 1956). Il catalogo 2026 lo data 1957, il primo anno di Danese.</dd><dt>innovazione</dt><dd>Sedici animali da una sola tavola di rovere, con un unico taglio continuo. I pezzi stanno in piedi su ogni lato: non c’è una soluzione sola, il bambino reinventa il gioco impilando, disponendo, girando (Museo Omero).</dd><dt>musei</dt><dd>Stedelijk Museum, Art Institute of Chicago (catalogo 2026).</dd><dt>oggi</dt><dd>410–430 € sullo shop ufficiale; edizione limitata di 200 pezzi l’anno (catalogo 2026).</dd></dl><p class="src">Catalogo 2026, p. 425; Museo Tattile Statale Omero, scheda «16 Animali»; shop Danese, 18/11/2026.</p></article><article class="ic"><figure><img src="storia/img/formosa.jpg" alt="Formosa" loading="lazy"></figure><h3>Formosa</h3><p class="m">Enzo Mari · 1963 · calendario perpetuo da parete</p><p class="mat">alluminio anodizzato, PVC litografato</p><dl><dt>contesto</dt><dd>Mari aveva già disegnato un calendario da parete, Bilancia (1959). Formosa viene dopo: 1962 per Finestre sull’Arte, 1963 per catalogo e Core77. Bruno Danese dà agli oggetti di Mari nomi di isole (Finestre sull’Arte).</dd><dt>innovazione</dt><dd>Un calendario senza anno: si cambiano i fogli di PVC litografato, con giorno, numero e mese in Helvetica rossa o nera, e vale per sempre (Core77).</dd><dt>musei</dt><dd>Philadelphia Museum of Art (dalla collezione online del museo; il catalogo 2026 non lo segnala).</dd><dt>oggi</dt><dd>150–180 € sullo shop ufficiale.</dd></dl><p class="src">Catalogo 2026, p. 199; Core77, R. Noe, 25/1/2024; Finestre sull’Arte, 5/8/2024; Philadelphia Museum of Art, collezione online; shop Danese, 18/11/2026.</p></article><article class="ic"><figure><img src="storia/img/timor.jpg" alt="Timor" loading="lazy"></figure><h3>Timor</h3><p class="m">Enzo Mari · 1967 · calendario perpetuo da tavolo</p><p class="mat">ABS, PVC</p><dl><dt>contesto</dt><dd>Mari si ispira ai vecchi segnali delle stazioni ferroviarie, un ricordo d’infanzia, che danno un’informazione a colpo d’occhio (Finestre sull’Arte; Museo Omero).</dd><dt>innovazione</dt><dd>Il primo calendario di Mari da tavolo, che si sposta: un ventaglio di palette in PVC gira su un perno e mostra solo la data del giorno (Finestre sull’Arte). La base in ABS si lava nel lavandino (Core77). Mari criticò poi i calendari perpetui perché vanno aggiornati ogni giorno (Finestre sull’Arte).</dd><dt>musei</dt><dd>MoMA, Cooper Hewitt, Israel Museum (catalogo 2026).</dd><dt>oggi</dt><dd>150–175 € sullo shop ufficiale. Date: 1967 per catalogo e Core77, 1966 per il MoMA Design Store.</dd></dl><p class="src">Catalogo 2026, p. 193; Core77, 25/1/2024; Finestre sull’Arte, 5/8/2024; Museo Tattile Statale Omero, scheda «Timor»; shop Danese, 18/11/2026.</p></article><article class="ic"><figure><img src="storia/img/falkland.jpg" alt="Falkland" loading="lazy"></figure><h3>Falkland</h3><p class="m">Bruno Munari · 1964 · lampada a sospensione e da terra</p><p class="mat">alluminio, tessuto elastico</p><dl><dt>contesto</dt><dd>Nel 1964 Bruno Danese chiede a Munari una lampada pratica, durevole, economica e facile da spedire. Munari pensa alle lanterne giapponesi, ma la carta di riso è fragile, ingiallisce e in Europa costa (Triennale Milano).</dd><dt>innovazione</dt><dd>Un «furto disciplinare», come lo chiama Munari: prende il nylon elastico delle calze da donna e convince un calzificio a produrlo. La forma la danno gli anelli metallici e la gravità; si vende piegata in una scatola alta pochi centimetri (Triennale Milano).</dd><dt>musei</dt><dd>MoMA, Cooper Hewitt, Art Institute of Chicago (catalogo 2026).</dd><dt>oggi</dt><dd>270–355 € la versione a sospensione sullo shop ufficiale.</dd></dl><p class="src">Catalogo 2026, p. 331; Triennale Milano, magazine, 9/11/2022; shop Danese, 18/11/2026.</p></article></div>
+ <p class="md" style="margin-top:20px;max-width:80ch"><span class="rl">L</span>Le icone di Danese sono oggetti piccoli, di uso quotidiano, sotto i 450 euro: nessuna è un arredo. Ognuna risolve un gesto con un’idea e pochi materiali. Le cinque innovazioni hanno un tratto comune: prendono un materiale o un processo da un altro settore (il calzificio, la lamiera piegata, il PVC litografato, la tavola tagliata in un colpo solo) e lo mettono al servizio di un gesto di ogni giorno. Sono tutte di Mari e Munari e tutte del decennio 1957–1967. Su 180 voci, il catalogo 2026 segnala in un museo 15 oggetti, progettati tra il 1957 e il 1992; nessuno dei 69 progetti o riedizioni dal 2017. Il book Cassina titola «Icone del passato?». Per Danese i dati rispondono di sì: le icone sono tutte del passato. Iacchetti nel 2019 parlava del rischio delle «aziende-museo» (Domus).</p>
+ <p class="sl">Fonti: Danese Catalogue 2026, pp. 125, 193, 199, 331, 425 e note «collezioni pubbliche» di tutte le voci; R. Noe, Core77, 23/4/2024 e 25/1/2024; Museo Tattile Statale Omero, schede «16 Animali» e «Timor»; Triennale Milano, magazine, 9/11/2022; Philadelphia Museum of Art, collezione online; Finestre sull’Arte, 5/8/2024; Domus 2019; prezzi: onlinestore.danesemilano.com, 18/11/2026. Foto: Danese Catalogue 2026.</p>
+</section>
+
+<section class="sec" id="persone">
+ <h2><span>2</span>Chi è Danese: persone e modello</h2>
+ <div class="md"><p>Danese non fabbrica: sceglie progetti d'autore e ne cura la produzione presso laboratori e industrie esterne. Il fondatore la chiamava casa editrice.</p>
+<p><strong>Il modello, con le parole delle fonti.</strong></p>
+<ul>
+<li>«Non facciamo, bensì curiamo la produzione di progetti cresciuti all'interno della casa editrice»: Bruno Danese, Aspen 1989 (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>).</li>
+<li>Piccola serie, lavorazione artigianale e industriale, rete di fornitori esterni; il piccolo oggetto d'uso preferito al mobile, più redditizio (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>).</li>
+<li>L'intento d'origine: portare l'arte nella vita quotidiana attraverso il disegno industriale, con prodotti, mostre, comunicazione ed editoria (<a href="https://www.danesemilano.com/it/history_1957_1969" target="_blank" rel="noopener">storia 1957–1969</a>).</li>
+<li>«La componente della comunicazione è stata fin dall'inizio una scelta indispensabile» (<a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>).</li>
+</ul>
+<p><strong>Le persone.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Chi</th>
+<th>Ruolo</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bruno Danese (1930–2016)</td>
+<td>Fondatore</td>
+<td><a href="https://www.artribune.com/?p=330373" target="_blank" rel="noopener">Artribune</a></td>
+</tr>
+<tr>
+<td>Jacqueline Vodoz</td>
+<td>Cofondatrice dal 1957, fotografa degli oggetti</td>
+<td><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a></td>
+</tr>
+<tr>
+<td>Franco Meneguzzo</td>
+<td>Socio di DeM (1955), autore del marchio, tramite verso Munari</td>
+<td><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>; <a href="https://www.danesemilano.com/contents/media/2017_Danese_News.pdf" target="_blank" rel="noopener">Danese News 2017</a></td>
+</tr>
+<tr>
+<td>Bruno Munari (1907–1998)</td>
+<td>Artista e progettista dal 1958: Cubo, Falkland, giochi, Prelibri. Tre Compassi d'Oro</td>
+<td><a href="https://en.wikipedia.org/wiki/Bruno_Munari" target="_blank" rel="noopener">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Enzo Mari (1932–2020)</td>
+<td>Progettista dal 1958 fino alla fine: Putrella, 16 Animali, calendari, allestimenti. Cinque Compassi d'Oro</td>
+<td><a href="https://en.wikipedia.org/wiki/Enzo_Mari" target="_blank" rel="noopener">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Mangiarotti, Castiglioni, Ferreri, Prey, Fadat</td>
+<td>Altri autori fino al 1991</td>
+<td><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a></td>
+</tr>
+<tr>
+<td>Carlotta de Bevilacqua</td>
+<td>Proprietaria dal 1999; presidente di Danese e presidente e CEO di Artemide</td>
+<td><a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">storia 1990–1999</a>; <a href="https://en.wikipedia.org/wiki/Carlotta_de_Bevilacqua" target="_blank" rel="noopener">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Irvine, Rizzatto, Béhar, Fukasawa, Crasset, Guixé e altri</td>
+<td>Autori dopo il 1999</td>
+<td><a href="https://www.danesemilano.com/it/history_2000_2009" target="_blank" rel="noopener">storia 2000–2009</a>; <a href="https://danesemilano.com/en/manifesto" target="_blank" rel="noopener">manifesto</a></td>
+</tr>
+<tr>
+<td>Ron Gilad</td>
+<td>Direttore artistico 2017–2018</td>
+<td><a href="https://danesemilano.com/it/history_2017" target="_blank" rel="noopener">storia 2017</a></td>
+</tr>
+<tr>
+<td>Giulio Iacchetti</td>
+<td>Direttore artistico dal 2019</td>
+<td><a href="https://danesemilano.com/en/manifesto" target="_blank" rel="noopener">manifesto</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tre frasi degli autori che servono alla mission.</strong></p>
+<ul>
+<li>Munari: le cose belle da guardare e scomode da usare non dovrebbero esistere (<a href="https://en.wikipedia.org/wiki/Bruno_Munari" target="_blank" rel="noopener">Wikipedia, Munari</a>).</li>
+<li>Mari: «I want to create models for a different society» (<a href="https://en.wikipedia.org/wiki/Enzo_Mari" target="_blank" rel="noopener">Wikipedia, Mari</a>).</li>
+<li>Mari: «Design is always education» (<a href="https://www.dezeen.com/2010/04/16/sedia-1-chair-by-enzo-mari-for-artek/amp/" target="_blank" rel="noopener">Dezeen 2010</a>).</li>
+</ul>
+<p><span class="rl">L</span> «Editore» non è un'etichetta nostra: è la parola del fondatore. Anche la difficoltà commerciale è antica: già nel 1988 alcuni oggetti si vendevano poco perché diversi.</p></div>
+</section>
+
+<section class="sec" id="proprieta">
+ <h2><span>3</span>Proprietà e partnership</h2>
+ <div class="md"><p>Tre passaggi di mano in ventitré anni: dal 2014 Danese è un marchio dentro Artemide, che ne gestisce anche la distribuzione in Nord America.</p>
+<table>
+<thead>
+<tr>
+<th>Periodo</th>
+<th>Chi possiede Danese</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1957–1991</td>
+<td>Bruno Danese e Jacqueline Vodoz</td>
+<td><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a></td>
+</tr>
+<tr>
+<td>1991–1999</td>
+<td>Il gruppo francese Strafor-Facom, che dal 1989 controlla anche l'80% di Cassina</td>
+<td><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>; <a href="https://it.wikipedia.org/wiki/Cassina_(azienda)" target="_blank" rel="noopener">Wikipedia, Cassina</a></td>
+</tr>
+<tr>
+<td>1999–2014</td>
+<td>Carlotta de Bevilacqua</td>
+<td><a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">storia 1990–1999</a></td>
+</tr>
+<tr>
+<td>Dal 2014</td>
+<td>Collezione Artemide</td>
+<td><a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Artemide in cifre.</strong> Fondata nel 1960 da Ernesto Gismondi e Sergio Mazza; sede a Pregnana Milanese; 18 filiali, 14 showroom monomarca, distribuzione in 107 paesi (<a href="https://www.artemide.com/company" target="_blank" rel="noopener">Artemide</a>). Al 31 dicembre 2024: 593 dipendenti, 50 in ricerca e sviluppo, 4,5% del fatturato in ricerca e sviluppo, 126 brevetti (<a href="https://www.artemide.com/it/publications/downloadFile?id=106" target="_blank" rel="noopener">Sustainability Report 2024</a>).</p>
+<p><strong>Che cosa fa Artemide per Danese.</strong></p>
+<ul>
+<li>Distributore esclusivo in Nord America: Danese è venduta nei negozi Artemide e da rivenditori selezionati in Stati Uniti e Canada (<a href="https://artemide.net/en/pressroom/introducing-danese-milano" target="_blank" rel="noopener">Artemide, pressroom</a>).</li>
+<li>Nel 2017 le lampade ad alta tecnologia di Danese passano al catalogo Artemide (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>).</li>
+<li>La pubblicazione Danese del 2017 è edita da Artemide; l'e-mail dello showroom è sul dominio artemide.com (<a href="https://www.danesemilano.com/contents/media/2017_Danese_News.pdf" target="_blank" rel="noopener">Danese News 2017</a>; <a href="https://www.internimagazine.it/designindex/danese-showroom/" target="_blank" rel="noopener">Interni</a>).</li>
+</ul>
+<p><strong>Altri rapporti.</strong> La Fondazione Jacqueline Vodoz e Bruno Danese conserva l'archivio storico dal 1991 (<a href="https://www.danesemilano.com/it/history_1990_1999" target="_blank" rel="noopener">storia 1990–1999</a>). Corraini, a Mantova, pubblica Munari da oltre vent'anni (<a href="https://www.artribune.com/?p=1018341" target="_blank" rel="noopener">Artribune 2023</a>): nessuna fonte documenta un accordo con Danese.</p>
+<p><strong>Non trovato.</strong> Fatturato e dipendenti di Danese; il ruolo di Alias, citato da <a href="https://www.stylepark.com/de/hersteller/danese" target="_blank" rel="noopener">Stylepark</a>.</p>
+<p><span class="rl">L</span> Danese ha alle spalle una struttura di ricerca e una rete commerciale che da sola non avrebbe. Il prezzo è l'autonomia: nella comunicazione di oggi Artemide non compare, ma decide distribuzione e catalogo.</p></div>
+</section>
+
+<section class="sec" id="svolta">
+ <h2><span>3 bis</span>La svolta del 2017: come Ron Gilad ha cambiato il catalogo</h2>
+ <div class="md"><p>Nel 2017 Ron Gilad dichiara di aver tolto circa l'80% del catalogo. Il confronto tra il catalogo 2014 e quello 2018 mostra che il taglio ha risparmiato quasi del tutto Mari e Munari e ha colpito soprattutto gli autori arrivati dopo il 1999.</p>
+<h3>Come ha deciso</h3>
+<ul>
+<li><strong>Le condizioni.</strong> Prima di accettare chiede libertà totale e un distacco dal passato. Vuole usare la storia come base per una storia nuova, «senza celebrazioni né riletture vintage» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune, 6 aprile 2017</a>).</li>
+<li><strong>I criteri dichiarati.</strong> Non tocca le icone e non si fa guidare dal successo commerciale: un catalogo non deve essere fatto solo di bestseller, ma anche di pezzi con valore culturale. Tiene oggetti che non si usano più ma sono nei musei, come i tagliacarte di Mari; recupera pezzi dimenticati, come la Lampada Esagonale di Munari (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>).</li>
+<li><strong>La tecnologia va ad Artemide.</strong> I prodotti ad alto contenuto tecnologico passano al catalogo Artemide; in Danese restano poche lampade storiche, e quelle future dovranno essere tecnicamente molto semplici (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>).</li>
+<li><strong>Il risultato, secondo Danese.</strong> Una riduzione radicale che riporta il catalogo a una galleria di prodotti per casa e ufficio, scelti per intuizioni progettuali e forte personalità (<a href="https://danesemilano.com/it/history_2017" target="_blank" rel="noopener">storia 2017</a>).</li>
+<li><strong>Il metodo di progetto.</strong> Astrazione, sottrazione e «disfunzione»; il lavoro sul catalogo descritto come collage o campionamento: togliere, aggiungere, staccare, riattaccare. Dieci piccoli oggetti nuovi (<a href="https://www.danesemilano.com/contents/media/2017_Danese_News.pdf" target="_blank" rel="noopener">Danese News 2017</a>).</li>
+<li><strong>Gli strumenti.</strong> Un catalogo senza fotografie, con l'aspetto di un'enciclopedia; il marchio con due punti; la mostra Fragments of life in via Canova 34, dal 4 al 9 aprile 2017 (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>).</li>
+<li><strong>Il secondo anno.</strong> Nel 2018 chiama Richard Hutten e Michele De Lucchi per rafforzare il contract; definisce la scelta prudente, perché con progettisti di quel livello è difficile sbagliare (<a href="https://www.domusweb.it/en/events/salone-del-mobile/domus-events/2018/richard-hutten-and-michele-de-lucchi-two-elegant-rebels-for-danese.html" target="_blank" rel="noopener">Domus, 4 maggio 2018</a>; <a href="https://www.designboom.com/design/ron-gilad-designboom-tour-danese-milano-exhibition-04-27-2018/" target="_blank" rel="noopener">designboom, 27 aprile 2018</a>).</li>
+</ul>
+<h3>Che cosa è uscito: il confronto 2014–2018</h3>
+<p>Ho confrontato l'indice del <a href="https://issuu.com/danese-media/docs/catalogo_space_aprile_2014_web" target="_blank" rel="noopener">catalogo Space 2014</a>, che comprende tutto tranne le lampade, con il <a href="https://www.danesemilano.com/contents/media/2018_Danese_Book.pdf" target="_blank" rel="noopener">Danese Book 2018</a>, il primo catalogo completo dopo la revisione. Un prodotto assente nel 2018 può essere uscito anche tra il 2014 e il 2016: il confronto mostra l'effetto complessivo, il taglio dichiarato è del 2017.</p>
+<table>
+<thead>
+<tr>
+<th>Prodotti del catalogo 2014</th>
+<th>Nel 2014</th>
+<th>Ancora nel 2018</th>
+<th>Usciti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enzo Mari e Bruno Munari</td>
+<td>49</td>
+<td>43 (88%)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Tutti gli altri autori</td>
+<td>97</td>
+<td>30 (31%)</td>
+<td>67</td>
+</tr>
+<tr>
+<td>Totale</td>
+<td>146</td>
+<td>73 (50%)</td>
+<td>73</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Usciti, per tipologia.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipologia</th>
+<th>Prodotti usciti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sedute e divani</td>
+<td>Xarxa, Xarxa Sofa, Xarxa Day-Night Bed, Xarxa Llit-190 e 255, Pianist (Guixé); Amila, Amila Armchair, Amila Stool (Fukasawa); Cocoa (Sadler); Daisy (Irvine); Double Side, One Side (Crasset); Kyudo (Gomez Paz); Stratos (Faccin); Territorio (Olivares); Wired (Pezzini)</td>
+</tr>
+<tr>
+<td>Tavoli</td>
+<td>100% Al, 100% Table (Lovegrove); Chaos Manager (Guixé); Double Size (Crasset); Farallon Table (Béhar); Just My Size; Reti fragili (Pastorio); Stratos Cafè (Faccin); Triplane (Marì); X&amp;Y Eco Pro (Rizzatto)</td>
+</tr>
+<tr>
+<td>Elementi per lo spazio e librerie</td>
+<td>Honolulu (Dell'Elce); Luoto, Luoto Ultra (Rintala); Quadricromia (Nouvel); Smith Pro (Olivares); H&amp;H (Rizzatto); Horti &amp; Horti (Waste Not); Librespiral, Librespiral 170, Multiplane (Marì)</td>
+</tr>
+<tr>
+<td>Appendiabiti</td>
+<td>100% Coatstand (Lovegrove); Superhook, Big Superhook (Irvine)</td>
+</tr>
+<tr>
+<td>Cestini e accessori</td>
+<td>Chio (Mari); Bincan Leggio (Fukasawa); Bumblebee (Dell'Elce); Jepri, Maedate, Triskelion (Marì); Pin Up (Rizzatto); Shelves</td>
+</tr>
+<tr>
+<td>Posacenere e scrivania</td>
+<td>Benbecula, Suva, Tarawa (Mari); Ambiente Umido, Pencil Landscape (Nicolin); Mendip (Williams); Setubal (Marì); Slice (Poulton); Oslo; Scatola Modellista</td>
+</tr>
+<tr>
+<td>Tavola</td>
+<td>Bincan Tray (Fukasawa); Doily (Ulian); Malvinas, Vasovasi (Häberli e Marchand); Materia (Vasques)</td>
+</tr>
+<tr>
+<td>Specchi</td>
+<td>Belvedere, Make Up Light (Irvine); Duo (Bretillot); In Ginocchio da Te (Palmeri)</td>
+</tr>
+<tr>
+<td>Edizioni d'arte</td>
+<td>Graphic Pies, quattro serie (Guixé)</td>
+</tr>
+<tr>
+<td>Giochi</td>
+<td>Aleppo, Ziggurat (Mari)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diciotto autori del 2014 non hanno più nessun prodotto nel 2018:</strong> Faccin, Pezzini, Marì, Häberli e Marchand, Palmeri, Sadler, Guixé, Bretillot, Pastorio, Poulton, Dell'Elce, Ulian, Nicolin, Lovegrove, Rintala, Vasques, Williams, Waste Not. Nouvel e Crasset perdono i prodotti del 2014 ma restano con pezzi entrati dopo: Moritz di Nouvel, Double Life e Mobile Life di Crasset.</p>
+<p><strong>Le novità 2015–2016 assenti nel 2018.</strong> Stab Vases, Stab Wood, Lightblock, Echo, June Bird, Gravity Pod (Levy); Sme-Tur-Rub (Iacchetti); Physis, Space Displayer (de Bevilacqua); Huemid (Carlo Ratti Associati); Glass Ring (Crasset); Penta, Don't Stop the Light (Guixé); Vase Décomposé (Atelier Oï); Alvaro, Unda (Siza) (<a href="https://pdf.archiexpo.com/pdf/danese/space-news-2015/57209-256547.html" target="_blank" rel="noopener">Space news 2015</a>). Sinua, Gifoi (Atelier Oï); Gravity System, Horizontal Program (Levy); Funnel Vase (Arquer) (<a href="https://pdf.archiexpo.com/pdf/danese/space-news-info-catalogue-2016/57209-278518.html" target="_blank" rel="noopener">Space news 2016</a>). Restano Double Life, Mobile Life e Window Garden.</p>
+<p><strong>Le lampade.</strong> Dei cataloghi luce 2015 e 2016 restano solo Itka e Falkland. Non compaiono nel 2018: Les Danseuses, Need, Sail of Light, Stab Light, Hydra, Trix, Bellatrix, Olmo, Una Pro, Due, 100% Suspension, Miyako, Tet, Décomposé Light (<a href="https://pdf.archiexpo.com/pdf/danese/light-news-info-catalogue-2015/57209-256544.html" target="_blank" rel="noopener">Light 2015</a>; <a href="https://pdf.archiexpo.com/pdf/danese/light-news-2016/57209-278514.html" target="_blank" rel="noopener">Light 2016</a>). Gilad dice che i prodotti tecnologici passano ad Artemide; non ho verificato prodotto per prodotto dove siano finiti.</p>
+<h3>Che cosa è entrato</h3>
+<ul>
+<li><strong>Di Gilad:</strong> Oh Signore!, Surface + Border No. 1 e 2, Fruit Bowl No. 5.5, 9, 10, 11 e 12, Gondola, Vase 96, Pedestal Vase No. 2 e 3, Border No. 2, Venezia/Pisa/Torcello, Candlestick Maker No. 2, cornici A4 e A3, Drawing No. 12, 13 e 14. Alcuni erano progetti precedenti, ripresi: Fruit Bowl No. 5.5 è datato 2002–2017, Pedestal Vase 1999–2017 (<a href="https://www.danesemilano.com/contents/media/2018_Danese_Book.pdf" target="_blank" rel="noopener">Danese Book 2018</a>).</li>
+<li><strong>Di De Lucchi e Hutten (2018):</strong> Trespolone, Trespoletto, Trespolino; Familia (<a href="https://www.danesemilano.com/contents/media/2018_Danese_Book.pdf" target="_blank" rel="noopener">Danese Book 2018</a>).</li>
+<li><strong>Recuperi dall'archivio:</strong> Lampada Esagonale di Munari, 1959 (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Le riedizioni di Bambù, Murano D ed E, Panarea, Stromboli, Lampedusa, Kerguelen e Carta della Luna sono del 2014–2015, prima di Gilad.</li>
+</ul>
+<h3>Che cosa significa <span class="rl">L</span></h3>
+<ul>
+<li><strong>Il catalogo si è stretto attorno all'archivio.</strong> Sui prodotti confrontabili, Mari e Munari passano dal 34% (49 su 146) al 59% (43 su 73). Il resto è in buona parte Gilad stesso.</li>
+<li><strong>Il criterio era il valore culturale, non l'uso.</strong> Gilad decide che cosa tenere chiedendosi se un oggetto ha valore culturale o è un'icona. Non si chiede a chi serve oggi: per questo il taglio rafforza la «teca» invece di scioglierla, anche se il tono, ironico e senza nostalgia, va nella direzione opposta.</li>
+<li><strong>È lo spazio della nostra proposta.</strong> La nostra mission non rifà il taglio del 2017: gli dà una direzione. Gilad ha deciso che cosa tenere; la mission della sezione 10 dice che cosa far entrare da ora in poi, partendo dal gesto e da chi usa l'oggetto. Iacchetti, dal 2019, parlerà del rischio delle «aziende-museo» (<a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus 2019</a>).</li>
+</ul>
+<p><strong>Limiti.</strong> L'«80%» è la stima di Gilad sull'intero catalogo, lampade comprese; il mio conteggio riguarda solo il catalogo Space 2014 e dà il 50%. Le pagine dei cataloghi 2015 e 2016 che ho letto sono estratti: gli elenchi delle novità e delle lampade potrebbero essere incompleti.</p></div>
+ <p class="sl" style="margin-top:14px">Il confronto 2015–2016 / oggi, prodotto per prodotto e sulla mappa dei valori, è nella <a href="metodo.html">pagina metodo</a> e in <a href="archivio.html">archivio</a> (voce «Danese, articoli fuori catalogo»). Testi originali del book in <a href="dati/book/">dati/book</a>.</p>
+</section>
+
+<footer>
+ <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
+ <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
+ <div><p><b>Fonti</b></p><p>Tutte linkate nel testo. Foto della linea del tempo: danesemilano.com/it/history; foto delle icone: Danese Catalogue 2026.</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano.</p></div>
+</footer>
+</div>
+<script>
+{const T=document.getElementById('ticks'),S=[...document.querySelectorAll('.per')];
+function go(k,push){S.forEach(s=>s.classList.toggle('on',s.dataset.k===k));T.querySelectorAll('.tk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(push)history.replaceState(null,'','#p'+k)}
+T.onclick=e=>{const b=e.target.closest('.tk');if(!b)return;go(b.dataset.k,true);const l=document.getElementById('linea');if(l.getBoundingClientRect().top<0)l.scrollIntoView()};
+const h=location.hash.match(/^#p(\w+)/);go(h&&document.getElementById('p'+h[1])?h[1]:'intro',false);}
+</script>
+</body>
+</html>
