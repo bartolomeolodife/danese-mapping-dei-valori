@@ -10,21 +10,24 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .hlab{font:700 14px/20px Archivo,sans-serif;margin:46px 0 30px}
-.hs{display:flex;align-items:flex-start;position:relative}
-.hs .lt{flex:0 0 360px;padding-right:22px;border-right:1px solid #464646;height:448px;box-sizing:border-box;overflow:auto}
-.hs .lt b{display:block;font:700 13px/18px Archivo,sans-serif;margin:10px 0 18px}
-.hs .lt p{margin:0;font-size:13px;line-height:17px;text-align:justify}
-.hs .sc{flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab}
+.hs{position:relative}
+.hs .sc{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab}
 .hs .sc::-webkit-scrollbar{display:none}
 .hs .sc.drag{cursor:grabbing}
-.hs .ar{position:absolute;top:186px;width:44px;height:44px;border:0;background:none;font:400 34px/44px Archivo,sans-serif;cursor:pointer;padding:0;color:#000}
+.hs .ar{position:absolute;top:202px;width:44px;height:44px;border:0;background:none;font:400 34px/44px Archivo,sans-serif;cursor:pointer;padding:0;color:#000}
 .hs .ar.l{left:-64px}.hs .ar.r{right:-64px}
-.st{position:relative;height:448px}
+.st{position:relative;height:450px}
 .st .c{position:absolute;box-sizing:border-box;overflow:hidden}
-.st .c img{width:100%;height:100%;object-fit:cover;display:block}
-.st .c.t{display:flex;flex-direction:column;padding:2px 10px;font-size:12px;line-height:16px;text-align:justify}
-.st .c.t sup{font-size:7px}
+.st .c img{display:block;width:100%;height:100%;padding:3px;box-sizing:border-box;object-fit:fill}
+.st .c.t p{margin:0 0 15px;font:400 14px/18px Archivo,sans-serif;color:#000;text-align:left;padding:0 15px 15px}
+.st .c.t.mid{display:flex;flex-direction:column;justify-content:center}.st .c.t.mid p,.st .c.t.bot p{padding:15px;margin:0}
+.st .c.t.bot{display:flex;flex-direction:column;justify-content:flex-end}
+.st .c.t sup{font-size:.6em;line-height:0}
+.st .c.in{padding:0 15px 15px 0}
+.st .c.in b{display:block;font:700 16px/22.86px Archivo,sans-serif;margin:0 0 30px}
+.st .c.in p{margin:0;padding:0;font:400 16px/18px Archivo,sans-serif;text-align:left}
 .st .ln{position:absolute;box-sizing:border-box;pointer-events:none}
+.mi b{display:block;font:700 16px/22.86px Archivo,sans-serif;margin:0 0 16px}.mi p{margin:0 0 22px;font:400 16px/20px Archivo,sans-serif}
 .tlw{display:flex;justify-content:center;margin:38px 0 60px}
 .tl{display:flex;width:420px;position:relative}
 .tl::before{content:'';position:absolute;left:0;right:0;top:28px;height:1px;background:#464646}
@@ -35,7 +38,7 @@
 .tl button.hid{visibility:hidden}
 .src{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 30px}
 .src a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:866px){.hs{flex-direction:column}.hs .lt{flex:none;width:100%;height:auto;border-right:0;padding:0 0 16px}.hs .sc{width:100%}.hs .ar{display:none}}
+@media(max-width:866px){.hs .ar{display:none}}
 </style>
 </head>
 <body>
@@ -45,9 +48,9 @@
  <nav class="menu"><a href="index.html">mappe</a><a href="storia.html" aria-current="page">storia</a><a href="mission.html">mission e vision</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
 <p class="hlab">history</p>
+<div class="mi" id="mi"></div>
 <div class="hs" id="hs">
  <button class="ar l" id="al" aria-label="indietro">«</button>
- <div class="lt" id="lt"></div>
  <div class="sc" id="sc"><div class="st" id="st"></div></div>
  <button class="ar r" id="ar" aria-label="avanti">»</button>
 </div>
@@ -63,11 +66,12 @@
 <script>
 {const P=%%DATA%%;let k=0;const $=id=>document.getElementById(id);
 function show(i){k=i;const p=P[i];
- $('lt').innerHTML=`<b>${p.title}</b><p>${p.intro}</p>`;
- $('st').style.width=(p.W-448)+'px';
- const X=x=>x-448;
- $('st').innerHTML=p.lines.map(l=>`<div class="ln" style="left:${X(l.x)}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #464646;':''}${l.b?'border-bottom:1px solid #464646;':''}"></div>`).join('')+
-  p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${X(c.x)}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t" style="left:${X(c.x)}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;justify-content:${c.al==="end"?"flex-end":c.al==="center"?"center":"flex-start"}">${c.tx}</div>`).join('');
+ const M=innerWidth<600,O=M?448:0;
+ $('mi').innerHTML=M?`<b>${p.title}</b><p>${p.intro}</p>`:'';
+ $('st').style.width=(p.W-O)+'px';
+ const al=c=>c.al==='end'?' bot':c.al==='center'?' mid':'';
+ $('st').innerHTML=(M?'':`<div class="ln" style="left:0;top:0;width:448px;height:450px;border-right:1px solid #000"></div><div class="c t in" style="left:0;top:0;width:448px;height:450px"><b>${p.title}</b><p>${p.intro}</p></div>`)+p.lines.filter(l=>l.x>0||l.w<440).map(l=>`<div class="ln" style="left:${l.x-O}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #000;':''}${l.b?'border-bottom:1px solid #000;':''}"></div>`).join('')+
+  p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${c.x-O}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t${al(c)}" style="left:${c.x-O}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><p>${c.tx}</p></div>`).join('');
  $('sc').scrollLeft=0;
  const tl=[i-1,i,i+1].map(j=>{if(j<0||j>=P.length)return `<button class="hid"><span>&nbsp;</span><i></i><span>&nbsp;</span></button>`;const [a,b]=P[j].tick.split('|');return `<button data-i="${j}" aria-current="${j===i}"><span>${a}</span><i></i><span>${b||'&nbsp;'}</span></button>`});
  $('tl').innerHTML=tl.join('');$('srcu').href=p.u;$('srcu').textContent=p.u.replace('https://www.','');
