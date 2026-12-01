@@ -75,7 +75,12 @@
 <div class="rw" id="percorso"><div class="n">03</div><div class="x full">
  <h2>Il percorso: la storia, le direzioni artistiche, il rebranding di Gilad</h2>
  <p>Siamo partiti dalla <a href="storia.html">storia del marchio</a> e dalle diverse direzioni artistiche, e abbiamo analizzato come Danese ha presentato i suoi prodotti nei cataloghi e sul sito. Due cose tornano sempre: gli oggetti sono d’uso quotidiano, piccoli e semplici, e ognuno racconta qualcosa del modo in cui viviamo.</p>
- <p>Poi ci siamo accorti che la Danese di oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori le famiglie tolte e quelle entrate dal 2017.</p>
+ <p>Poi ci siamo accorti che la Danese di oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori il catalogo prima del 2017, le famiglie tolte e quelle entrate dal 2017.</p>
+</div></div>
+<div class="rw"><div class="n e"></div><div class="f"><svg id="gm0" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: catalogo Danese prima del 2017"></svg></div><div class="x">
+ <h2>Il catalogo prima del 2017</h2>
+ <p>Tutto il catalogo prima del rebranding: le <span id="g0f"></span> famiglie poi tolte più le <span id="g0k"></span> rimaste, cioè quelle di oggi che non sono entrate dal 2017. In tutto <span id="g0n"></span> famiglie. Il peso sta in basso, verso la pratica: <span id="g0p"></span> sotto l’asse, baricentro verticale <span id="g0y"></span>.</p>
+ <p class="s">Ricostruzione nostra (L): le famiglie tolte vengono dal sito 2015–2016 archiviato su web.archive.org; le rimaste sono quelle del catalogo di oggi che non portano il segno «Dal 2017» nella pagina <a href="mappe.html">mappe</a>. Voti delle tolte in prima versione, da verificare. Il mirino è il baricentro.</p>
 </div></div>
 <div class="rw"><div class="n e"></div><div class="f"><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg></div><div class="x">
  <h2>Tolte dal catalogo</h2>
@@ -178,6 +183,9 @@ function mapOf(items,col,lab,extra){const b=blob(items),[bx,by]=bar(items);
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  const D=B.find(b=>b.id==='danese'),it=D.items,FC=B.find(b=>b.id==='danese_fc').items;
  const art=i=>(i.g.categoria||[]).some(c=>/arte/i.test(c)),dal=it.filter(i=>(i.g.epoca||[]).includes('Dal 2017'));
+ const KEEP=it.filter(i=>!(i.g.epoca||[]).includes('Dal 2017')),PRE=FC.concat(KEEP);
+ document.getElementById('gm0').innerHTML=mapOf(PRE,'#464646',2,true);
+ {const T=(k,v)=>document.getElementById(k).textContent=v,[,py]=bar(PRE);T('g0f',FC.length);T('g0k',KEEP.length);T('g0n',PRE.length);T('g0p',Math.round(100*PRE.filter(i=>xy(i.v)[1]<0).length/PRE.length)+'%');T('g0y',(py<0?'−':'+')+Math.abs(py).toFixed(2).replace('.',','));}
  document.getElementById('gm1').innerHTML=mapOf(FC,'#8a8a8a',2,true);
  document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);
  const pct=(L,f)=>Math.round(100*L.filter(f).length/L.length)+'%';
