@@ -59,13 +59,23 @@ section.az{scroll-margin-top:90px;border-bottom:1px solid var(--ink);padding:28p
 @media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding-left:12px!important;border-right:1px solid var(--hair)!important}}
 @media(max-width:592px){.cards{grid-template-columns:1fr 1fr}}
 .none{padding:12px 0;color:var(--grey);font-size:14px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.fg>div{padding:16px 18px 20px 0;border-right:1px solid var(--ink);border-bottom:1px solid var(--hair)}
+.fg>div:nth-child(3n){border-right:0}.fg>div:not(:nth-child(3n+1)){padding-left:18px}
+.fg h3{font:700 16px/22px Archivo,sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.fg .big{font:700 32px/36px Archivo,sans-serif;margin:8px 0 2px}
+.fg p{margin:0;font-size:14px;line-height:20px;color:var(--grey)}.fg a,.fn a{text-decoration:underline;text-underline-offset:3px}
+.fg .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.fn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;padding:22px 0}
+.fn h3{font:700 16px/22px Archivo,sans-serif;margin:0 0 6px}.fn p{margin:0 0 10px;font-size:14px;line-height:20px}
+@media(max-width:866px){.fg,.fn{grid-template-columns:1fr}.fg>div{border-right:0!important;padding-left:0!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
  <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
- <nav class="menu"><a href="storia.html">storia</a><a href="tipologiche.html">tipologiche</a><a href="lavoro.html">metodo e vision</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="archivio.html" aria-current="page">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
+ <nav class="menu"><a href="storia.html">storia</a><a href="tipologiche.html">tipologiche</a><a href="lavoro.html">metodo e vision</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="archivio.html" aria-current="page">archivio</a></nav>
 </header>
 <div class="lead">
  <h1>Archivio</h1>
@@ -84,6 +94,19 @@ section.az{scroll-margin-top:90px;border-bottom:1px solid var(--ink);padding:28p
 <div><h3>Mercato: più venduti Danese</h3><ol><li><a href="dati/danese_classifiche_vendita.csv" download>classifiche di vendita Danese (CSV)</a> · 3 negozi, indice di vendita, famiglie fuori classifica</li></ol></div>
 <div><h3>Mercato: offerta o domanda</h3><ol><li><a href="dati/piu_venduti_top50.csv" download>primi 50 più venduti (CSV)</a> · Seletti, DHS, Alessi, Danese</li><li><a href="dati/piu_venduti_confronto.csv" download>confronto catalogo / più venduti (CSV)</a> · quadranti e baricentri</li></ol></div><div><h3>Prezzi Danese</h3><ol><li><a href="dati/danese_prezzi.csv" download>prezzi d’ingresso Danese (CSV)</a> · 180 famiglie, 135 con prezzo, fonte per ognuna</li><li><a href="prezzi.json" download>prezzi.json</a> · tutti i dati della pagina <a href="economia.html#tutto">prezzi danese</a></li></ol></div><div><h3>Prezzi dei competitor</h3><ol><li><a href="dati/competitor_prezzi.csv" download>prezzi d’ingresso dei competitor (CSV)</a> · Alessi, Seletti, Fornasetti, DHS, Artek, Vitra, Gufram, Memphis Milano, Meritalia: 1.540 famiglie, fonte e nota per ognuna</li><li><a href="competitor_prezzi.json" download>competitor_prezzi.json</a> · tutti i dati della pagina <a href="competitor.html">competitor</a></li></ol></div></div>
 </section>
+<section class="az" id="fonti"><h2>Fonti</h2>
+<p class="sub">Da dove vengono i prodotti di ogni azienda, e lo stato dei voti.</p>
+<div class="fg" id="fgrid"></div>
+<div class="fn">
+ <div><h3>Da dove vengono i dati</h3><p>Prodotti, categorie, designer e link sono letti dalle schede dei siti dei marchi il 27 novembre 2026; per Danese dal Danese Catalogue 2026. Varianti di colore, misure ed edizioni speciali dello stesso modello contano una volta.</p></div>
+ <div><h3>I voti</h3><p>I voti U P C L sono la nostra lettura (L), proposta da verificare. Si basano sulle foto del prodotto, sul prodotto in sé, sul prezzo, su come è costruito e su come viene descritto, con il metodo descritto nella pagina <a href="lavoro.html#voti"><u>metodo e vision</u></a>. Danese: voti delle otto tabelle del 26/11. Italian Radical Design: voti verificati con il metodo. Seletti e Design House Stockholm: voti verificati con il metodo (27/11; per Seletti taratura sulla pratica di Danese). Alessi: prima versione con voti dati per tipo di oggetto e autore, da verificare scheda per scheda.</p></div>
+ <div><h3>Cosa manca</h3><p>La versione di Seletti divisa per designer: non abbiamo ancora l’elenco con nome e voti di ogni famiglia. Bali e Bali Suspension di Danese non hanno una scheda sul sito; alcune famiglie Seletti non sono nel catalogo online e il clic apre la ricerca del sito.</p></div>
+</div>
+</section>
+<script>
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.getElementById('fgrid').innerHTML=B.map(b=>`<div><h3><span class="dot" style="background:${b.col}"></span>${e(b.name)}</h3><p class="big">${b.items.length}</p><p>${e(b.note)}<br>fonte: <a href="https://${e(b.site)}" target="_blank" rel="noopener">${e(b.site)}</a> · <a href="mappe.html#${b.id}">vedi la mappa</a></p></div>`).join('')});
+</script>
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
  <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
