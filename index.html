@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .hero{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:space-between;gap:40px;padding:40px 0 60px}
+.hero .lw{flex:1;display:flex;justify-content:center;align-items:center}
 .hero .logo{width:clamp(110px,17vw,260px);height:auto;flex-shrink:0}
-@media(max-width:700px){.hero{flex-direction:column-reverse;align-items:flex-start;justify-content:center}}
+@media(max-width:700px){.hero{flex-direction:column-reverse;align-items:flex-start;justify-content:center}.hero .lw{flex:none;justify-content:flex-start}}
 .hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(30px,4.4vw,64px);line-height:1.1;letter-spacing:-.01em;color:#000;margin:0;max-width:20ch}
 .hero p{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:22px;margin:36px 0 0}
 .hero p a{text-decoration:underline;text-underline-offset:3px}
@@ -29,7 +30,7 @@
  <h1>Un’analisi di Danese Milano che ha portato a ridare al marchio una vision chiara e diretta.</h1>
  <p><a href="storia.html">comincia dalla storia</a> &nbsp;·&nbsp; <a href="mission.html">vai alla nuova vision</a></p>
  </div>
- <img class="logo" src="danese-logo.svg" alt="Danese Milano">
+ <div class="lw"><img class="logo" src="danese-logo.svg" alt="Danese Milano"></div>
 </section>
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
