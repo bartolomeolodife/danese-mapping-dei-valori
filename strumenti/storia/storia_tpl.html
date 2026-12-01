@@ -4,73 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>storia · mapping dei valori</title>
-<meta name="description" content="La storia di Danese Milano dal 1948 a oggi, come nel Fare book: linea del tempo, icone, persone, proprietà e la svolta del 2017.">
+<meta name="description" content="La storia di Danese Milano come la racconta danesemilano.com/it/history.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.lead{padding:26px 0 28px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.lead h1{font:700 32px/36px Archivo,sans-serif;margin:0}
-.lead p{margin:0 0 10px;font-size:16px;line-height:23px;max-width:66ch}
-@media(max-width:866px){.lead{grid-template-columns:1fr;gap:12px}}
-a.u,.sec a,.per a,.lead a{text-decoration:underline;text-underline-offset:3px}
-.idx{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px 0;border-bottom:1px solid var(--ink);font:700 14px/20px Archivo,sans-serif}
-.idx a{color:var(--grey);text-decoration:none!important}.idx a:hover{color:#000}
-.rl{font:700 11px/16px Archivo,sans-serif;border:1px solid #000;padding:0 4px;margin-right:6px;vertical-align:1px}
-.sec{border-bottom:1px solid var(--ink);padding:28px 0 34px;scroll-margin-top:10px}
-.sec>h2{font:700 24px/30px Archivo,sans-serif;margin:0 0 14px}
-.sec>h2 span{color:var(--grey);font-weight:400;margin-right:10px}
-/* linea del tempo, come danesemilano.com/it/history */
-.tlbar{position:sticky;top:0;background:#fff;z-index:5;padding:18px 0 10px;border-bottom:1px solid var(--hair)}
-.ticks{display:flex;position:relative;overflow-x:auto;scrollbar-width:none}
-.ticks::before{content:'';position:absolute;left:0;right:0;top:26px;height:1px;background:#000}
-.tk{flex:1 0 74px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:400 13px/18px Archivo,sans-serif;color:#8a8a8a;position:relative}
-.tk .a{height:20px}.tk .b{height:20px;margin-top:6px}
-.tk i{display:block;width:30px;height:5px;background:#000;margin-top:3px;opacity:.85}
-.tk:hover{color:#000}
-.tk[aria-pressed=true]{color:#000;font-weight:700}
-.tk[aria-pressed=true] i{height:7px;width:38px;opacity:1}
-.per{display:none;padding:26px 0 6px}
-.per.on{display:block}
-.per .ph{font:700 15px/20px Archivo,sans-serif;margin:0 0 14px}
-.per .big{font-size:20px;line-height:28px;max-width:52ch;margin:0 0 16px}
-.per .lett{font-size:16px;line-height:24px;max-width:70ch;margin:0 0 14px}
-.per .dis{font-size:13px;line-height:19px;color:#555;max-width:80ch}
-.tl{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 26px}
-.tl th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 14px 6px 0}
-.tl td{border-bottom:1px solid var(--hair);padding:10px 14px 10px 0;vertical-align:top}
-.tl td.y{font-weight:700;white-space:nowrap;width:120px}
-.tl td.g{color:#555;width:34%;font-size:14px;line-height:20px}
-.tl td a{font-size:12px;color:#555}
-@media(max-width:700px){.tl,.tl tbody{display:block}.tl tr{display:block;border-bottom:1px solid var(--hair);padding:8px 0}.tl tr:first-child{display:none}.tl td{display:block;border:0;padding:2px 0;width:auto!important}blockquote{text-align:left}.ticks .tk{flex:0 0 64px}}
-.dal{margin:8px 0 26px}
-.dlab{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 8px}
-blockquote{margin:0 0 18px;font-size:16px;line-height:25px;max-width:76ch;text-align:justify}
-.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-top:1px solid #000}
-.row .cap{padding:12px 18px 12px 0;border-right:1px solid #000;font-size:14px;line-height:21px;margin:0}
-.row .cap p{margin:0 0 10px}
-.row figure{margin:0;padding:10px 0 10px 10px}
-.row figure img{display:block;max-width:100%;max-height:440px}
-.row.grp .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:10px 0 10px 10px}
-.row.grp .gal figure{padding:0}.row.grp .gal img{width:100%;height:220px;object-fit:cover}
-@media(max-width:700px){.row{grid-template-columns:1fr}.row .cap{border-right:0}.row figure,.row.grp .gal{padding-left:0}}
-.icg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #000;margin-top:18px}
-.ic{padding:14px 14px 16px;border-right:1px solid var(--hair)}.ic:first-child{padding-left:0}.ic:last-child{border-right:0}
-.ic figure{margin:0 0 10px;aspect-ratio:1/1;background:#f4f4f4;overflow:hidden}.ic img{width:100%;height:100%;object-fit:cover}
-.ic h3{font:700 18px/22px Archivo,sans-serif;margin:0}
-.ic .m{font-size:12px;line-height:17px;margin:2px 0}.ic .mat{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 10px}
-.ic dl{margin:0;font-size:13px;line-height:19px}.ic dt{font:700 11px/16px Archivo,sans-serif;text-transform:uppercase;margin-top:8px}.ic dd{margin:0}
-.ic .src{font-size:11px;line-height:15px;color:var(--grey);margin-top:10px}
-@media(max-width:1100px){.icg{grid-template-columns:repeat(2,minmax(0,1fr))}.ic{padding-left:14px!important;border-bottom:1px solid var(--hair)}}
-@media(max-width:560px){.icg{grid-template-columns:1fr}.ic{padding-left:0!important;border-right:0}}
-.md{max-width:900px;font-size:15px;line-height:23px}
-.md p{margin:0 0 12px}.md ul{padding-left:18px;margin:0 0 14px}.md li{margin:0 0 6px}
-.md h3{font:700 17px/22px Archivo,sans-serif;margin:24px 0 10px}
-.md table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin:6px 0 16px}
-.md th{font:700 12px/17px Archivo,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000;padding:6px 12px 6px 0}
-.md td{border-bottom:1px solid var(--hair);padding:8px 12px 8px 0;vertical-align:top}
-.md a{font-size:.92em}
-.sl{font-size:12px;line-height:17px;color:var(--grey);max-width:90ch}
+.hlab{font:700 14px/20px Archivo,sans-serif;margin:46px 0 30px}
+.hs{display:flex;align-items:flex-start;position:relative}
+.hs .lt{flex:0 0 360px;padding-right:22px;border-right:1px solid #464646;height:448px;box-sizing:border-box;overflow:auto}
+.hs .lt b{display:block;font:700 13px/18px Archivo,sans-serif;margin:10px 0 18px}
+.hs .lt p{margin:0;font-size:13px;line-height:17px;text-align:justify}
+.hs .sc{flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab}
+.hs .sc::-webkit-scrollbar{display:none}
+.hs .sc.drag{cursor:grabbing}
+.hs .ar{position:absolute;top:186px;width:44px;height:44px;border:0;background:none;font:400 34px/44px Archivo,sans-serif;cursor:pointer;padding:0;color:#000}
+.hs .ar.l{left:-64px}.hs .ar.r{right:-64px}
+.st{position:relative;height:448px}
+.st .c{position:absolute;box-sizing:border-box;overflow:hidden}
+.st .c img{width:100%;height:100%;object-fit:cover;display:block}
+.st .c.t{display:flex;flex-direction:column;padding:2px 10px;font-size:12px;line-height:16px;text-align:justify}
+.st .c.t sup{font-size:7px}
+.st .ln{position:absolute;box-sizing:border-box;pointer-events:none}
+.tlw{display:flex;justify-content:center;margin:38px 0 60px}
+.tl{display:flex;width:420px;position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:28px;height:1px;background:#464646}
+.tl button{flex:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:400 13px/18px Archivo,sans-serif;color:#8a8a8a;padding:0;letter-spacing:.02em}
+.tl button i{width:30px;height:5px;background:#000;margin:5px 0 4px;display:block}
+.tl button[aria-current=true]{color:#000;font-weight:700}
+.tl button[aria-current=true] i{width:30px;height:6px}
+.tl button.hid{visibility:hidden}
+.src{font-size:12px;line-height:17px;color:var(--grey);margin:0 0 30px}
+.src a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:866px){.hs{flex-direction:column}.hs .lt{flex:none;width:100%;height:auto;border-right:0;padding:0 0 16px}.hs .sc{width:100%}.hs .ar{display:none}}
 </style>
 </head>
 <body>
@@ -79,55 +44,43 @@ blockquote{margin:0 0 18px;font-size:16px;line-height:25px;max-width:76ch;text-a
  <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
  <nav class="menu"><a href="index.html">mappe</a><a href="storia.html" aria-current="page">storia</a><a href="mission.html">mission e vision</a><a href="metodo.html">metodo</a><a href="tipologiche.html">tipologiche</a><a href="archivio.html">archivio</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
-<div class="lead">
- <h1>Storia</h1>
- <div><p>La storia di Danese Milano come la raccontiamo nel Fare book, sezioni 1, 2, 3 e 3 bis, con gli stessi testi e le stesse fonti. La linea del tempo è impostata come la pagina <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">history</a> di danesemilano.com: un periodo alla volta, il racconto di Danese, poi didascalia a sinistra e foto a destra.</p>
- <p class="g"><span class="rl">R</span>dato rilevato da una fonte, con link. <span class="rl">L</span>nostra lettura. Foto e testi tra virgolette del racconto di Danese: danesemilano.com, sezione history.</p></div>
+<p class="hlab">history</p>
+<div class="hs" id="hs">
+ <button class="ar l" id="al" aria-label="indietro">«</button>
+ <div class="lt" id="lt"></div>
+ <div class="sc" id="sc"><div class="st" id="st"></div></div>
+ <button class="ar r" id="ar" aria-label="avanti">»</button>
 </div>
-<nav class="idx"><a href="#linea">1 · la linea del tempo</a><a href="#icone">1.4 · le icone</a><a href="#persone">2 · persone e modello</a><a href="#proprieta">3 · proprietà e partnership</a><a href="#svolta">3 bis · la svolta del 2017</a></nav>
-
-<section class="sec" id="linea" style="padding-bottom:10px">
- <h2><span>1</span>La linea del tempo</h2>
- <div class="tlbar"><div class="ticks" id="ticks">%%TICKS%%</div></div>
- %%PANELS%%
-</section>
-
-<section class="sec" id="icone">
- <h2><span>1.4</span>Le icone di Danese</h2>
- <p class="md" style="max-width:76ch"><span class="rl">R</span>%%ICLEAD%%</p>
- <div class="icg">%%ICONE%%</div>
- <p class="md" style="margin-top:20px;max-width:80ch"><span class="rl">L</span>%%ICL%%</p>
- <p class="sl">Fonti: %%ICSRC%%</p>
-</section>
-
-<section class="sec" id="persone">
- <h2><span>2</span>Chi è Danese: persone e modello</h2>
- <div class="md">%%S2%%</div>
-</section>
-
-<section class="sec" id="proprieta">
- <h2><span>3</span>Proprietà e partnership</h2>
- <div class="md">%%S3%%</div>
-</section>
-
-<section class="sec" id="svolta">
- <h2><span>3 bis</span>La svolta del 2017: come Ron Gilad ha cambiato il catalogo</h2>
- <div class="md">%%S3B%%</div>
- <p class="sl" style="margin-top:14px">Il confronto 2015–2016 / oggi, prodotto per prodotto e sulla mappa dei valori, è nella <a href="metodo.html">pagina metodo</a> e in <a href="archivio.html">archivio</a> (voce «Danese, articoli fuori catalogo»). Testi originali del book in <a href="dati/book/">dati/book</a>.</p>
-</section>
-
+<div class="tlw"><div class="tl" id="tl"></div></div>
+<p class="src">Testi e foto: <a id="srcu" href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/it/history</a>, copiati il 1/12/2026 così come sono sul sito Danese.</p>
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
  <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
- <div><p><b>Fonti</b></p><p>Tutte linkate nel testo. Foto della linea del tempo: danesemilano.com/it/history; foto delle icone: Danese Catalogue 2026.</p></div>
- <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano.</p></div>
+ <div><p><b>Fonti</b></p><p>Testi e foto di questa pagina: danesemilano.com, sezione history.</p></div>
+ <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano né dei marchi citati.</p></div>
 </footer>
 </div>
 <script>
-{const T=document.getElementById('ticks'),S=[...document.querySelectorAll('.per')];
-function go(k,push){S.forEach(s=>s.classList.toggle('on',s.dataset.k===k));T.querySelectorAll('.tk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(push)history.replaceState(null,'','#p'+k)}
-T.onclick=e=>{const b=e.target.closest('.tk');if(!b)return;go(b.dataset.k,true);const l=document.getElementById('linea');if(l.getBoundingClientRect().top<0)l.scrollIntoView()};
-const h=location.hash.match(/^#p(\w+)/);go(h&&document.getElementById('p'+h[1])?h[1]:'intro',false);}
+{const P=%%DATA%%;let k=0;const $=id=>document.getElementById(id);
+function show(i){k=i;const p=P[i];
+ $('lt').innerHTML=`<b>${p.title}</b><p>${p.intro}</p>`;
+ $('st').style.width=(p.W-448)+'px';
+ const X=x=>x-448;
+ $('st').innerHTML=p.lines.map(l=>`<div class="ln" style="left:${X(l.x)}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #464646;':''}${l.b?'border-bottom:1px solid #464646;':''}"></div>`).join('')+
+  p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${X(c.x)}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t" style="left:${X(c.x)}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;justify-content:${c.al==="end"?"flex-end":c.al==="center"?"center":"flex-start"}">${c.tx}</div>`).join('');
+ $('sc').scrollLeft=0;
+ const tl=[i-1,i,i+1].map(j=>{if(j<0||j>=P.length)return `<button class="hid"><span>&nbsp;</span><i></i><span>&nbsp;</span></button>`;const [a,b]=P[j].tick.split('|');return `<button data-i="${j}" aria-current="${j===i}"><span>${a}</span><i></i><span>${b||'&nbsp;'}</span></button>`});
+ $('tl').innerHTML=tl.join('');$('srcu').href=p.u;$('srcu').textContent=p.u.replace('https://www.','');
+ history.replaceState(null,'','#'+p.tick.split('|')[0].toLowerCase());}
+$('tl').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
+const sc=$('sc');
+$('ar').onclick=()=>{if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4){if(k<P.length-1)show(k+1)}else sc.scrollBy({left:sc.clientWidth*.8,behavior:'smooth'})};
+$('al').onclick=()=>{if(sc.scrollLeft<=4){if(k>0)show(k-1)}else sc.scrollBy({left:-sc.clientWidth*.8,behavior:'smooth'})};
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&sc.scrollWidth>sc.clientWidth){const before=sc.scrollLeft;sc.scrollLeft+=e.deltaY;if(sc.scrollLeft!==before)e.preventDefault()}},{passive:false});
+let dx=null;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=[e.clientX,sc.scrollLeft];sc.classList.add('drag')});
+window.addEventListener('pointermove',e=>{if(dx)sc.scrollLeft=dx[1]-(e.clientX-dx[0])});
+window.addEventListener('pointerup',()=>{dx=null;sc.classList.remove('drag')});
+const h=location.hash.slice(1);const j=P.findIndex(p=>p.tick.split('|')[0].toLowerCase()===h);show(j>=0?j:0);}
 </script>
 </body>
 </html>
