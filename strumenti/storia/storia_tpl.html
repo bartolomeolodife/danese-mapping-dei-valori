@@ -23,7 +23,7 @@
 .st .c.t.mid{display:flex;flex-direction:column;justify-content:center}.st .c.t.mid p,.st .c.t.bot p{padding:15px;margin:0}
 .st .c.t.bot{display:flex;flex-direction:column;justify-content:flex-end}
 .st .c.t sup{font-size:.6em;line-height:0}
-.st .c.in{padding:0 15px 15px 0}
+.st .c.in{padding:0 15px 15px 0}.st .c.in.pl{padding-left:15px}
 .st .c.in b{display:block;font:700 16px/22.86px Archivo,sans-serif;margin:0 0 30px}
 .st .c.in p{margin:0;padding:0;font:400 16px/18px Archivo,sans-serif;text-align:left}
 .st .ln{position:absolute;box-sizing:border-box;pointer-events:none}
@@ -78,7 +78,7 @@ const off=[];let x=0;P.forEach(p=>{off.push(x);x+=p.W-O+GAP});const TOT=x;
 const al=c=>c.al==='end'?' bot':c.al==='center'?' mid':'';
 $('st').style.width=TOT+'px';
 $('st').innerHTML=P.map((p,i)=>{const X=off[i]-O;
- return (M?'':`<div class="ln" style="left:${off[i]}px;top:0;width:448px;height:450px;border-right:1px solid #000"></div><div class="c t in" style="left:${off[i]}px;top:0;width:448px;height:450px"><b>${p.title}</b><p>${p.intro}</p></div>`)+
+ return (M?'':`<div class="ln" style="left:${off[i]}px;top:0;width:448px;height:450px;border-right:1px solid #000"></div><div class="c t in${i?' pl':''}" style="left:${off[i]}px;top:0;width:448px;height:450px"><b>${p.title}</b><p>${p.intro}</p></div>`)+
  p.lines.filter(l=>l.x>0||l.w<440).map(l=>`<div class="ln" style="left:${X+l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px;${l.r?'border-right:1px solid #000;':''}${l.b?'border-bottom:1px solid #000;':''}"></div>`).join('')+
  p.cells.map(c=>c.k==='img'?`<div class="c" style="left:${X+c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><img src="${c.f}" alt="" loading="lazy" draggable="false"></div>`:`<div class="c t${al(c)}" style="left:${X+c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><p>${c.tx}</p></div>`).join('')}).join('');
 // linea del tempo: tutte le tacche in fila, la fila si sposta mentre scorre la storia
