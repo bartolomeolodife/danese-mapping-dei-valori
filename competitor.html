@@ -168,6 +168,13 @@
 @media(max-width:1000px){.rwrap{grid-template-columns:1fr}}
 @media(max-width:600px){.rsel .rk{width:100%}.rhead{flex-direction:column;align-items:flex-start}.rb2:first-child{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.radial svg.hov .ring{transition:none}.radial .ar{animation:none;stroke-dashoffset:0}.radial .tk{animation:none}.radial .sg{animation:none}}
+.qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:18px}
+.qg figure{margin:0;padding:10px 10px 14px;border-bottom:1px solid var(--ink);border-right:1px solid var(--ink)}
+.qg figure:nth-child(4n){border-right:0}
+.qg svg{display:block;width:100%;height:auto}
+.qg figcaption{font-size:14px;line-height:19px;margin-top:6px}
+.qg figcaption b{font-size:16px}
+@media(max-width:700px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}.qg figure:nth-child(4n){border-right:1px solid var(--ink)}.qg figure:nth-child(2n){border-right:0}}
 </style>
 </head>
 <body>
@@ -194,6 +201,14 @@
  <p>La mediana del prezzo d’ingresso in ognuna delle nove aree del quadrato (come in <a class="u" href="economia.html#valori">economia danese, 03</a>). Ogni colonna è un’area: leggendola dall’alto in basso si confrontano le aziende. <b>In nero la mediana più alta</b> di ogni area, contando solo le celle con almeno 5 famiglie con prezzo e solo dove almeno due aziende arrivano a 5; con meno di 5 la mediana dice poco ed è scritta in grigio.</p>
  <div class="mtw"><table class="mt" id="mt"></table></div>
  <p id="lettura1" style="margin-top:16px;max-width:80ch"></p>
+</section>
+
+<section class="sec" id="quadrati">
+ <h2><span>03</span>I quadrati dei valori</h2>
+ <p style="max-width:80ch">Ogni azienda sul quadrato dei valori, con lo stesso metodo di voti (vedi <a class="u" href="lavoro.html#voti">metodo e vision</a>). Ogni pallino è una casella; più è grande, più famiglie ci sono. Il mirino è il baricentro. Le aziende sono in ordine di caselle occupate.</p>
+ <p class="big" id="qbig" style="font:700 22px/29px Archivo,sans-serif;max-width:60ch;margin:16px 0 0"></p>
+ <div class="qg" id="qg"></div>
+ <p class="g" style="font-size:13px;line-height:19px;margin-top:12px"><span class="rl">L</span>Voti dal sito (data.json), letti il 1/12/2026. Verificati con il metodo: Danese, Seletti, Design House Stockholm, Gufram, Memphis, Meritalia. Prima versione, da verificare: Alessi, Fornasetti, Artek, Vitra. Italian Radical Design = Gufram, Memphis e Meritalia insieme. Le mappe una per una, con i prodotti, sono in <a class="u" href="mappe.html">mappe</a>.</p>
 </section>
 
 
@@ -377,6 +392,46 @@ function init(cj,pj){
 }
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>charts.length&&drawAll(),150)});
 Promise.all([fetch('competitor_prezzi.json',{cache:'no-cache'}).then(r=>r.json()),fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json())]).then(([a,b])=>init(a,b)).catch(e=>{console.error(e);$('w0').textContent='Dati non caricati.'});
+}
+</script>
+<script src="d3-contour.js"></script>
+<script>
+// 03 i quadrati dei valori di tutte le aziende (stesso disegno di lavoro.html, scritte più grandi per i quadrati piccoli)
+{
+const P=v=>500+v*130,GN=200,GS=1000/GN,SIG=58,F='font-family="Archivo,sans-serif"';
+const xy=v=>{const [U,Pr,C,L]=v.split('').map(Number);return [L-C,U-Pr]};
+function frame(){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="6" fill="#c8c8c8"/>`);
+ f.push(`<line x1="85" y1="500" x2="915" y2="500" stroke="#000" stroke-width="3"/><line x1="500" y1="90" x2="500" y2="910" stroke="#000" stroke-width="3"/>`);
+ const T=(x,y,t,a)=>f.push(`<text x="${x}" y="${y}" ${F} font-size="50" font-weight="700" text-anchor="${a}">${t}</text>`);
+ T(500,62,'UTOPICA','middle');T(500,975,'PRATICA','middle');
+ f.push(`<text transform="translate(48,500) rotate(-90)" ${F} font-size="46" font-weight="700" text-anchor="middle">CRITICA</text><text transform="translate(952,500) rotate(90)" ${F} font-size="46" font-weight="700" text-anchor="middle">LUDICA</text>`);
+ const Q=(x,y,t,a)=>f.push(`<text x="${x}" y="${y}" ${F} font-size="40" text-anchor="${a}" fill="#8a8a8a">${t}</text>`);
+ Q(20,40,'missione','start');Q(980,40,'progetto','end');Q(20,990,'informazione','start');Q(980,990,'euforia','end');
+ return f.join('')}
+function blob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join(',');(cells[c]=cells[c]||{p,n:0}).n++});
+ const cl=Object.values(cells),mx=Math.max(...cl.map(c=>c.n)),f=new Float64Array(GN*GN);
+ cl.forEach(c=>{const cx=P(c.p[0]),cy=P(-c.p[1]),w=.75+.5*Math.sqrt(c.n/mx);
+  const i0=Math.max(0,Math.floor((cx-3*SIG)/GS)),i1=Math.min(GN-1,Math.ceil((cx+3*SIG)/GS)),j0=Math.max(0,Math.floor((cy-3*SIG)/GS)),j1=Math.min(GN-1,Math.ceil((cy+3*SIG)/GS));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=(i+.5)*GS-cx,dy=(j+.5)*GS-cy;f[j*GN+i]+=w*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG))}});
+ const mp=d3.contours().size([GN,GN]).thresholds([.5])(f)[0];
+ return {d:mp.coordinates.map(poly=>poly.map(r=>'M'+r.map(([x,y])=>(x*GS).toFixed(1)+','+(y*GS).toFixed(1)).join('L')+'Z').join('')).join(''),cl,mx}}
+function map(items,col){const b=blob(items),p=items.map(i=>xy(i.v)),bx=p.reduce((a,q)=>a+q[0],0)/p.length,by=p.reduce((a,q)=>a+q[1],0)/p.length;
+ let s=frame()+`<path d="${b.d}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="5"/>`;
+ b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(8+24*Math.sqrt(c.n/b.mx)).toFixed(1)}" fill="${col}"><title>${c.n} famiglie</title></circle>`});
+ s+=`<g transform="translate(${P(bx)},${P(-by)})"><circle r="18" fill="#fff" stroke="#000" stroke-width="6"/><line x1="-30" x2="30" stroke="#000" stroke-width="5"/><line y1="-30" y2="30" stroke="#000" stroke-width="5"/></g>`;
+ return s}
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
+ const g=id=>B.find(b=>b.id===id);
+ const A=['danese','alessi','seletti','fornasetti','dhs','artek','vitra'].map(id=>({n:g(id).name,col:g(id).col,it:g(id).items}));
+ A.push({n:'Italian Radical Design',col:'#2f9a5c',it:['gufram','memphis','meritalia'].flatMap(id=>g(id).items)});
+ A.forEach(a=>{const p=a.it.map(i=>xy(i.v));a.c=new Set(p.map(q=>q.join())).size;
+  a.q=[p.some(([x,y])=>x<0&&y>0),p.some(([x,y])=>x>0&&y>0),p.some(([x,y])=>x<0&&y<0),p.some(([x,y])=>x>0&&y<0)];a.q4=a.q.every(Boolean)});
+ A.sort((a,b)=>b.c-a.c);
+ const d=A.find(a=>a.n==='Danese Milano'),o=A.filter(a=>a!==d),all4=o.filter(a=>a.q4).map(a=>a.n);
+ document.getElementById('qbig').textContent=(()=>{const t=o.filter(x=>x.c===o[0].c).map(x=>x.n);return `Danese occupa ${d.c} caselle su 49, più di ogni concorrente (${t.length>1?'le seconde, '+t.join(' e ')+', ne occupano':'la seconda, '+t[0]+', ne occupa'} ${o[0].c}).`})()+(d.q4?(all4.length?` Con ${all4.join(' e ')} è l’unica ad avere oggetti in tutti e quattro i quadranti.`:` È l’unica ad avere oggetti in tutti e quattro i quadranti.`):'');
+ document.getElementById('qg').innerHTML=A.map(a=>`<figure><svg viewBox="0 0 1000 1000" role="img" aria-label="Quadrato dei valori: ${a.n}">${map(a.it,a.col)}</svg><figcaption><b>${a.n}</b><br>${a.it.length} famiglie · ${a.c} caselle su 49 · ${a.q.filter(Boolean).length} quadranti su 4</figcaption></figure>`).join('');
+}).catch(e=>console.error(e));
 }
 </script>
 </body>
