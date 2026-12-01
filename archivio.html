@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>archivio · mapping dei valori</title>
+<title>archivio · analisi danese 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -64,8 +64,8 @@ section.az{scroll-margin-top:90px;border-bottom:1px solid var(--ink);padding:28p
 <body>
 <div class="wrap">
 <header class="top">
- <a class="brand" href="index.html">mapping dei valori<span>Fare book Danese · ISIA Roma</span></a>
- <nav class="menu"><a href="storia.html">storia</a><a href="mission.html">mission e vision</a><a href="tipologiche.html">tipologiche</a><a href="index.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html" aria-current="page">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
+ <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
+ <nav class="menu"><a href="storia.html">storia</a><a href="mission.html">mission e vision</a><a href="tipologiche.html">tipologiche</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html" aria-current="page">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
 <div class="lead">
  <h1>Archivio</h1>
@@ -114,7 +114,7 @@ function analysis(b){const n=b.items.length,cnt=[0,0,0,0,0],cells=new Set();let 
  <div class="ql">${pc.map((p,i)=>`<span><i style="background:${QC[i]};border:1px solid #000"></i>${QN[i]} ${p}%</span>`).join('')}</div>
  <p style="margin-top:10px">Baricentro: x ${(sx/n).toFixed(2)} · y ${(sy/n).toFixed(2)}</p>
  <p class="g">${esc(b.note)}</p>
- <p><a href="index.html#${b.id}"><u>apri sulla mappa</u></a></p></div>${mini(b)}</div>`}
+ <p><a href="mappe.html#${b.id}"><u>apri sulla mappa</u></a></p></div>${mini(b)}</div>`}
 function card(it,b){const v=it.v.split('').map(Number),p=xy(it.v);
  return `<article class="card"><div class="ph">${it.p?`<img src="${esc(it.p)}" alt="${esc(it.n)}" loading="lazy" referrerpolicy="no-referrer">`:'<span>foto non disponibile</span>'}</div>
  <h4>${esc(it.n)}</h4><p class="m">${esc(it.i||'')}</p>${it.d?`<p class="d">${esc(it.d)}</p>`:''}

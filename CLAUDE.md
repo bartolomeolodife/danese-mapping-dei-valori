@@ -1,4 +1,6 @@
-# mapping dei valori · Fare book Danese — istruzioni per Claude
+# analisi danese 2026 (ISIA Roma Design) · Fare book Danese — istruzioni per Claude
+
+Titolo del sito dal 1/12: «analisi danese 2026», sottotitolo «ISIA Roma Design» (in `.brand` di ogni pagina).
 
 Sito di studio di Alessandro dell'Aquila (Ale) e Bartolomeo Lodi-Fè per il Fare book su Danese Milano
 (Design del Prodotto 3, prof. Datti, ISIA Roma, 2026). Pubblicato con GitHub Pages dal branch `main`:
@@ -11,7 +13,8 @@ Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<st
 
 | pagina | cosa fa | legge |
 |---|---|---|
-| `index.html` (mappe) | quadrato dei valori interattivo: aziende selezionabili, viste pallini / macchie / baricentri, ricerca, scheda prodotto | `data.json`, `search.js`, `d3-contour.js` |
+| `index.html` | pagina d'apertura (1/12, richiesta di Barto): una frase in Helvetica su bianco, «Un’analisi di Danese Milano che ha portato a ridare al marchio una vision chiara e diretta.»; se l'indirizzo ha un # rimanda a mappe.html con lo stesso # (vecchi link) | — |
+| `mappe.html` (mappe, era index.html fino al 1/12) | quadrato dei valori interattivo: aziende selezionabili, viste pallini / macchie / baricentri, ricerca, scheda prodotto | `data.json`, `search.js`, `d3-contour.js` |
 | `storia.html` | copia della pagina history di danesemilano.com (richiesta di Barto del 1/12: «identica, solo la loro pagina»): stessi testi, foto e disposizione delle caselle del sito desktop, striscia orizzontale con « », linea del tempo in basso (precedente / attuale / successivo). Generata da `strumenti/storia/build_storia.py` da `history_desktop.json` (posizioni rilevate il 1/12/2026) e `storia_tpl.html`; foto in `storia/img/` | `strumenti/storia/*` |
 | `mission.html` | mission e vision (riscritta il 1/12 su indicazione di Barto): 01 manifesto in italiano (primo paragrafo intero), 02 perché non funziona (scarno, serve una vision chiara), 03 percorso: storia, direzioni artistiche, rebranding di Gilad (mappe famiglie tolte vs entrate dal 2017) → «progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo», 04 quadrato (Danese 32/49, la più ampia) → aggiunta «dare a ogni gesto tutte le sue voci…», 05 vision e mission finali, 06 sbocchi della fase 2. Niente News 2026 | `data.json`, `d3-contour.js` |
 | `metodo.html` | Floch → Petitimbert → Semprini, calcolo dei voti, scale 0–3, regole fisse, perché queste aziende | numeri scritti a mano nel testo |
@@ -54,7 +57,7 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 - C = economia di mezzi, ingegno, durata, semilavorato, flat pack, sostenibilità come calcolo. NON è provocazione o critica sociale: ironia e provocazione vanno in L (o U se portano un tema).
 - L = forma, gioco, ironia, lusso.
 - Famiglia = stessa linea + stesso tipo di oggetto; varianti, colori, misure ed edizioni contano una volta. Stessa linea e stesso tipo → stessi voti, salvo differenza scritta nella scheda.
-- Quando cambiano dei voti vanno ricalcolati: baricentri (automatici in index/archivio), `mercato.json` → `bs` (dal 30/11 non è più mostrato in economia.html, resta nei CSV), `piu_venduti_confronto.csv`, e i numeri scritti a mano in `metodo.html` (sezione 8) e `progetto.html`.
+- Quando cambiano dei voti vanno ricalcolati: baricentri (automatici in mappe/archivio), `mercato.json` → `bs` (dal 30/11 non è più mostrato in economia.html, resta nei CSV), `piu_venduti_confronto.csv`, e i numeri scritti a mano in `metodo.html` (sezione 8) e `progetto.html`.
 
 ## Stato dei voti (30/11/2026)
 
