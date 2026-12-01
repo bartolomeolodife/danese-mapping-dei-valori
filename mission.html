@@ -88,15 +88,12 @@
  <p>C’entra anche la proprietà. Dal 2014 Danese fa parte del gruppo Artemide (<a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a>), e nel 2017 le lampade ad alto contenuto tecnologico passano al catalogo Artemide: in Danese restano poche lampade storiche, e quelle nuove dovranno essere tecnicamente molto semplici (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Dei cataloghi luce 2015 e 2016 restano solo Itka e Falkland (<a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, sezione 3 bis</a>). Tra le famiglie tolte le lampade sono <span id="gLn"></span> su <span id="gLt"></span>, e <span id="gLb"></span> stanno sotto l’asse: buona parte della pratica che manca oggi è luce passata ad Artemide. <span class="rl">L</span></p>
  <p class="s">Ricostruzione nostra: le famiglie tolte vengono dal sito 2015–2016 archiviato su web.archive.org (voti in prima versione, da verificare); le rimaste sono quelle del catalogo di oggi senza il segno «Dal 2017» nella pagina <a href="mappe.html">mappe</a>. Il catalogo di oggi comprende anche le novità della direzione di Iacchetti (dal 2019). Le due mappe hanno la stessa scala: a pallino uguale, numero di famiglie uguale; nella mappa di oggi il mirino rosso è il baricentro di prima e la freccia porta a quello di oggi (a sinistra lo stesso spostamento sulla sola scala verticale); il cerchio rosso vuoto segna quante famiglie c’erano prima del 2017 nelle caselle che si sono svuotate. Il mirino è il baricentro.</p>
 </div></div>
-<div class="rw"><div class="n e"></div><div class="f"><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg></div><div class="x">
- <h2>Tolte dal catalogo</h2>
- <p>139 famiglie del sito 2015–2016 che oggi non ci sono più. Il taglio ha tolto soprattutto oggetti pratici: quasi tutte stanno sotto l’asse, verso la pratica.</p>
- <p class="s">Voti prima versione, nostra lettura (L), da verificare; elenco in <a href="dati/danese_fuori_catalogo.csv">danese_fuori_catalogo.csv</a>. Il mirino è il baricentro.</p>
-</div></div>
-<div class="rw"><div class="n e"></div><div class="f"><svg id="gm2" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie entrate dal 2017"></svg></div><div class="x">
- <h2>Entrate dal 2017</h2>
- <p>Le famiglie nate o riedite dal 2017 stanno più in alto e più a destra, verso l’utopico e il ludico. Si vede la visione di Gilad: riproporre Danese come un editore di design e riempire il più possibile la parte alta del quadrato. Il manifesto lo conferma: Gilad ha «asciugato il catalogo generale» e ridisegnato collezioni «all’insegna della poesia». <span class="rl">L</span></p>
+<div class="rw"><div class="n e"></div><div class="f"><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg><figcaption class="fc">tolte · 139 famiglie</figcaption></div><div class="f f2"><svg id="gm2" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie entrate dal 2017"></svg><figcaption class="fc">entrate dal 2017 · <span id="g2n"></span> famiglie</figcaption></div><div class="x">
+ <h2>Tolte ed entrate dal 2017</h2>
+ <p>A sinistra le 139 famiglie del sito 2015–2016 che oggi non ci sono più. Il taglio ha tolto soprattutto oggetti pratici: quasi tutte stanno sotto l’asse, verso la pratica.</p>
+ <p>A destra le famiglie nate o riedite dal 2017: stanno più in alto e più a destra, verso l’utopico e il ludico. Si vede la visione di Gilad: riproporre Danese come un editore di design e riempire il più possibile la parte alta del quadrato. Il manifesto lo conferma: Gilad ha «asciugato il catalogo generale» e ridisegnato collezioni «all’insegna della poesia». <span class="rl">L</span></p>
  <div class="nums" id="gnums"></div>
+ <p class="s">Voti delle tolte in prima versione, nostra lettura (L), da verificare; elenco in <a href="dati/danese_fuori_catalogo.csv">danese_fuori_catalogo.csv</a>. Il mirino è il baricentro.</p>
 </div></div>
 <div class="rw"><div class="n e"></div><div class="x full">
  <h2>Ripartire dai fondatori</h2>
@@ -213,7 +210,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
    document.getElementById('ggau').innerHTML='<div class="gh">baricentro verticale</div>'+g;}
   T('g0b',below(PRE));T('gDb',below(it));T('g0y',F(bar(PRE)[1]));T('gDy',F(bar(it)[1]));}
  document.getElementById('gm1').innerHTML=mapOf(FC,'#8a8a8a',2,true);
- document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);
+ document.getElementById('gm2').innerHTML=mapOf(dal,'#000',2,true);document.getElementById('g2n').textContent=dal.length;
  const pct=(L,f)=>Math.round(100*L.filter(f).length/L.length)+'%';
  const [fx,fy]=bar(FC),[dx,dy]=bar(dal),[cx,cy]=bar(it);
  document.getElementById('gnums').innerHTML=[[pct(FC,i=>xy(i.v)[1]<0),'delle famiglie tolte stanno sotto l’asse, verso la pratica ('+pct(FC,i=>xy(i.v)[1]>0)+' sopra)'],['y '+fmt(fy)+' → '+fmt(dy),'baricentro verticale: famiglie tolte → famiglie entrate dal 2017 (catalogo intero oggi '+fmt(cy)+')'],[pct(FC,i=>+i.v[0]>=2)+' → '+pct(dal,i=>+i.v[0]>=2),'famiglie con utopica 2 o 3: tolte → entrate dal 2017'],['x '+fmt(fx)+' → '+fmt(dx),'baricentro orizzontale: le entrate dal 2017 sono le più ludiche del catalogo']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
