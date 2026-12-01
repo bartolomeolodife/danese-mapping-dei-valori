@@ -52,13 +52,19 @@
 .vm{margin:0 0 30px}
 .vm span{display:block;font:700 14px/20px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .vm q{display:block;font:700 30px/38px Archivo,sans-serif;max-width:32ch;quotes:"«" "»"}
+.part{display:grid;grid-template-columns:2fr 8fr;border-top:1px solid #000;padding:64px 0 40px}
+.part p{grid-column:2;margin:0;font:700 44px/50px Archivo,sans-serif}
+.part p+p{font:400 20px/28px Archivo,sans-serif;color:#464646;margin-top:12px;max-width:52ch}
+.qt{margin:0 0 22px;padding:0 0 0 22px;border-left:3px solid #000;font:400 22px/31px Archivo,sans-serif;max-width:44ch}
 .more{margin:0}
 .more summary{cursor:pointer;font:700 18px/26px Archivo,sans-serif;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary::before{content:'+ '}.more[open] summary::before{content:'− '}
 .more p,.more li{font-size:16px!important;line-height:23px!important}
 .rw:last-of-type{border-bottom:1px solid #000}
+.part+.rw{border-top:1px solid #000}
 @media(max-width:866px){
+ .part{grid-template-columns:1fr;padding:40px 0 24px}.part p{grid-column:1;font-size:32px;line-height:38px}.qt{font-size:19px;line-height:27px}
  .open{grid-template-columns:1fr}.open p{grid-column:1;font-size:28px;line-height:34px}
  .rw{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:22px 0 0;font-size:28px}
  .rw>.x,.rw>.x.h{grid-column:1;padding:12px 0 28px}.rw>.f{grid-column:1;border-left:0;border-top:1px solid #000;margin-bottom:24px}
@@ -151,15 +157,64 @@
  </div>
 </div>
 
-<div class="rw" id="vision"><div class="n">06</div>
+<div class="part" id="processo"><p>Vision e mission</p><p>Come siamo arrivati alle due frasi: da che cosa dice Danese oggi, alla storia, alla mappa.</p></div>
+
+<div class="rw" id="manifesto"><div class="n">06</div>
  <div class="x">
-  <div class="vm"><span>Vision</span><q>Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo, e proporre ogni oggetto secondo diverse valorizzazioni.</q></div>
-  <div class="vm"><span>Mission</span><q>Danese Milano edita oggetti d’uso quotidiano, disegnati da autori diversi, che rendono visibili nei gesti di ogni giorno i temi di oggi.</q></div>
-  <p>La prima parte della vision viene dalla storia, la seconda dalla mappa. «Edita» è la parola del fondatore, Bruno Danese.</p>
+  <h2>Danese non ha una vision. Ha un manifesto che guarda indietro.</h2>
+  <p>Sul suo sito Danese non ha una pagina «mission» né «vision». Si presenta con un manifesto, che comincia così:</p>
+  <blockquote class="qt">«Sin dalla sua fondazione negli anni Cinquanta Danese Milano è un’azienda che dà valore allo spazio. Lo fa con un catalogo di oggetti dirompenti.»</blockquote>
+  <p>Perché non basta:</p>
+  <ul class="pt">
+   <li><b>Guarda indietro.</b> È costruito sull’eredità dei fondatori. E il mercato compra quasi solo loro: 18 dei 20 oggetti più venduti sono di Enzo Mari e Bruno Munari.</li>
+   <li><b>Non dice dove va.</b> «Dare valore allo spazio» e «oggetti dirompenti» descrivono un risultato, non una direzione.</li>
+   <li><b>Ha perso la parola «editore».</b> Bruno Danese descriveva l’azienda come una casa editrice: non fabbrica, cura progetti d’autore.</li>
+  </ul>
+  <p class="big">Serviva una vision chiara: una frase che dica che cosa Danese progetta, e perché.</p>
  </div>
 </div>
 
-<div class="rw" id="fase2"><div class="n">07</div>
+<div class="rw" id="v1"><div class="n">07</div>
+ <div class="x">
+  <h2>La prima metà della vision viene dalla storia.</h2>
+  <p>Abbiamo riletto la storia del marchio, le direzioni artistiche e i cataloghi. Due cose tornano sempre:</p>
+  <ul class="pt">
+   <li>gli oggetti sono <b>d’uso quotidiano</b>, piccoli e semplici;</li>
+   <li>ognuno <b>racconta qualcosa del modo in cui viviamo</b>.</li>
+  </ul>
+  <p>Anche Gilad, quando taglia il catalogo, riparte dai fondatori: tiene 43 dei 49 oggetti di Mari e Munari, e solo 30 dei 97 degli altri autori. Sulla mappa Mari e Munari sono gli unici che si allargano su quasi tutto il quadrato.</p>
+  <div class="duo">
+   <figure><svg viewBox="0 0 1000 1000" id="fm1"></svg><figcaption><b>Enzo Mari</b> · <span id="fm1n"></span></figcaption></figure>
+   <figure><svg viewBox="0 0 1000 1000" id="fm2"></svg><figcaption><b>Bruno Munari</b> · <span id="fm2n"></span></figcaption></figure>
+  </div>
+  <p class="big">«Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo»</p>
+ </div>
+</div>
+
+<div class="rw" id="v2"><div class="n">08</div>
+ <div class="x">
+  <h2>La seconda metà viene dalla mappa.</h2>
+  <p>Sul quadrato Danese è l’azienda che occupa più spazio (sezione 04), e con Gilad si è spostata verso il centro (sezione 05). Non sceglie un solo valore: li propone tutti. È quello che fa un editore.</p>
+  <p>Per questo alla prima metà abbiamo aggiunto una seconda parte. Le «diverse valorizzazioni» sono i quattro valori del quadrato: uso, senso, gioco, critica.</p>
+  <p class="big">«… e proporre ogni oggetto secondo diverse valorizzazioni.»</p>
+ </div>
+</div>
+
+<div class="rw" id="vision"><div class="n">09</div>
+ <div class="x">
+  <div class="vm"><span>Vision · dove vuole andare</span><q>Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo, e proporre ogni oggetto secondo diverse valorizzazioni.</q></div>
+  <div class="vm"><span>Mission · che cosa fa oggi per arrivarci</span><q>Danese Milano edita oggetti d’uso quotidiano, disegnati da autori diversi, che rendono visibili nei gesti di ogni giorno i temi di oggi.</q></div>
+  <p>Ogni parte della mission ha un’origine:</p>
+  <ul class="pt">
+   <li><b>«edita»</b>: la parola del fondatore, Bruno Danese. Danese torna a dirsi editore.</li>
+   <li><b>«oggetti d’uso quotidiano»</b>: quello che la storia ripete sempre.</li>
+   <li><b>«disegnati da autori diversi»</b>: un editore lavora con molti autori, non con uno solo.</li>
+   <li><b>«rendono visibili nei gesti di ogni giorno i temi di oggi»</b>: l’oggetto quotidiano che racconta come viviamo.</li>
+  </ul>
+ </div>
+</div>
+
+<div class="rw" id="fase2"><div class="n">10</div>
  <div class="x">
   <h2>Fase 2: capire le opportunità che escono dai quadrati valoriali.</h2>
   <ul class="pt" id="opp"></ul>
@@ -275,7 +330,10 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  $('gbig').textContent=`Ha tolto soprattutto oggetti pratici: sotto l’asse, verso l’uso, le famiglie passano da ${below(PRE)} a ${below(it)}.`;
  $('gt').innerHTML=mmapOf(FC,'#8a8a8a',2,true);$('ge').innerHTML=mmapOf(dal,'#000',2,true);
  $('gtn').textContent=FC.length;$('gen').textContent=dal.length;
- // 07 opportunità, calcolate sui voti
+ // 07 Mari e Munari sul quadrato
+ const des=n=>it.filter(i=>(i.g.designer||[]).includes(n)),cl=L=>new Set(L.map(i=>xy(i.v).join())).size;
+ [['fm1','Enzo Mari'],['fm2','Bruno Munari']].forEach(([id,n])=>{const L=des(n);$(id).innerHTML=mmapOf(L,'#000',2,true);$(id+'n').textContent=`${L.length} prodotti · ${cl(L)} caselle su 49`});
+ // 10 opportunità, calcolate sui voti
  const art=i=>(i.g.categoria||[]).some(c=>/arte/i.test(c)),noArt=it.filter(i=>!art(i));
  const inQ=(L,f)=>L.filter(i=>{const [x,y]=xy(i.v);return f(x,y)}).length;
  const cat=n=>it.filter(i=>(i.g.categoria||[]).includes(n));
