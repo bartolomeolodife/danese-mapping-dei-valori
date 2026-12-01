@@ -178,7 +178,10 @@
 .why{list-style:none;margin:0 0 14px;padding:0;max-width:66ch}.why li{position:relative;padding-left:22px;margin:0 0 8px;font-size:16px;line-height:23px}.why li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;background:#000}.why a{text-decoration:underline;text-underline-offset:3px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine p,.fine li{max-width:80ch}.fine h3{font:700 16px/22px Archivo,sans-serif;margin:18px 0 6px}
-.rback{margin:0}.rback .rb2{font-size:17px;line-height:24px;margin:4px 0 6px}
+.wcell{position:relative;min-width:0}.rback{position:absolute;left:0;top:14px;margin:0;z-index:2}
+.rback .rb2{display:flex;align-items:center;gap:10px;font:700 20px/26px Archivo,sans-serif;color:#000;text-decoration:none;margin:0;padding:6px 0;background:#fff}
+.rback .rb2 .ar{font-size:34px;line-height:26px;font-weight:400}.rback .rb2:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:866px){.rback{position:static}.rback .rb2{font-size:17px;margin:6px 0 4px}.rback .rb2 .ar{font-size:26px}}
 </style>
 </head>
 <body>
@@ -190,10 +193,9 @@
 <h1 class="vh">Competitor</h1>
 <section class="sec" id="ruota">
  <h2><span>01</span>La ruota dei prezzi</h2>
- <p class="rback"><button id="wback" class="rb2" hidden>← torna alla ruota generale</button></p>
  <div class="rsel" id="wsel" role="group" aria-label="ordina per categorie o per valori" hidden></div>
  <div class="rhead"><div><h3 id="wtit"></h3><p id="wsub" class="g"></p></div></div>
- <div class="rwrap"><div class="chart radial" id="w0" aria-live="polite"></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Passando sopra un trattino compare la famiglia.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
+ <div class="rwrap"><div class="wcell"><p class="rback"><button id="wback" class="rb2" hidden><span class="ar">←</span>torna alla ruota generale</button></p><div class="chart radial" id="w0" aria-live="polite"></div></div><div class="rside"><table class="mt rt2" id="w0t"></table><p class="g" style="font-size:13px;line-height:19px;margin-top:12px">N° = famiglie con un prezzo. Passando sopra un trattino compare la famiglia.</p><p class="dens" aria-hidden="true"><span>poche famiglie</span><i></i><span>tante</span></p></div></div>
 </section>
 <section class="sec" id="aree">
  <h2><span>02</span>Le aree a confronto</h2>
