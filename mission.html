@@ -9,44 +9,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* stesso sistema della pagina storia (copiato da danesemilano.com/it/history): Archivo, testo 16/18, didascalie 14/18 con 15 px di margine, filetti neri 1 px, 3 px tra figura e filetto */
-.hlab{font:700 14px/20px Archivo,sans-serif;margin:46px 0 30px}
-.sec{display:grid;grid-template-columns:448px minmax(0,1fr);border-top:1px solid #000;scroll-margin-top:10px}
-.sec:last-of-type{border-bottom:1px solid #000}
-.sec>.l{padding:15px 15px 30px 0;border-right:1px solid #000}
-.sec>.l b.t{display:block;font:700 16px/22.86px Archivo,sans-serif;margin:0 0 30px}
-.sec>.l p,.sec .tx p{margin:0 0 18px;font:400 16px/18px Archivo,sans-serif;text-align:left}
-.sec>.r{min-width:0}
-.sec a{text-decoration:underline;text-underline-offset:3px}
-.cell{border-bottom:1px solid #000;padding:15px}
-.cell:last-child{border-bottom:0}
-.cell p,.cap{margin:0;font:400 14px/18px Archivo,sans-serif}
-.cell p+p{margin-top:14px}
-.cell b.h{display:block;font:700 14px/18px Archivo,sans-serif;margin:0 0 6px}
-.q16{font:400 16px/18px Archivo,sans-serif!important}
-.vis{font:700 16px/22.86px Archivo,sans-serif!important}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.row2>*,.row3>*{border-right:1px solid #000}.row2>*:last-child,.row3>*:last-child{border-right:0}
-.fig{border-bottom:1px solid #000}
-.fig svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
-.fig figcaption,.sm figcaption{font:400 14px/18px Archivo,sans-serif;padding:0 15px 15px}
-.fig figure{margin:0}
-.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #000}
-.nums div{padding:15px;border-bottom:1px solid #000;border-right:1px solid #000}
-.nums div:nth-child(2n){border-right:0}
-.nums div:nth-last-child(-n+2){border-bottom:0}
-.nums b{display:block;font:700 16px/22.86px Archivo,sans-serif}
-.nums span{display:block;font:400 14px/18px Archivo,sans-serif}
-.sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #000}
+/* sistema grafico di danesemilano.com (manifesto, news, designers, history): griglia di 10 colonne, filetti neri 1 px a tutta larghezza tra le righe, colonna sinistra di 2/10 con il segno della sezione, figure quadrate a 3 px dal filetto, testo Archivo 16/22,86, titoli bold 16, molto bianco */
+.page{margin-top:70px}
+.plab{display:grid;grid-template-columns:2fr 8fr;margin:0 0 40px}
+.plab b{grid-column:2;font:700 16px/22.86px Archivo,sans-serif}
+.rw{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid #000;min-height:228px}
+.rw:last-of-type{border-bottom:1px solid #000}
+.rw>.n{grid-column:1/3;border-right:1px solid #000;display:flex;align-items:center;justify-content:center;font:700 35px/35px Archivo,sans-serif}
+.rw>.n.e{font-size:0}
+.rw>.f{grid-column:3/5;border-right:1px solid #000}
+.rw>.f.w{grid-column:3/7}
+.rw>.f svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
+.rw>.x{grid-column:5/11;padding:18px 32px 32px}
+.rw>.f.w+.x{grid-column:7/11}
+.rw>.x.full{grid-column:3/11}
+.x h2{font:700 16px/22.86px Archivo,sans-serif;margin:0 0 15px}
+.x p{font:400 16px/22.86px Archivo,sans-serif;margin:0 0 15px;max-width:74ch}
+.x p.s,.x li{font-size:14px;line-height:20px;color:#000}
+.x a{text-decoration:underline;text-underline-offset:3px}
+.x .v{font-weight:700}
+.x ol{padding-left:18px;margin:0}.x li{margin:0 0 8px}
+.rl{font:700 10px/14px Archivo,sans-serif;border:1px solid #000;padding:0 3px;margin-right:5px;vertical-align:2px}
+.nums{margin:6px 0 15px}
+.nums div{font:400 16px/22.86px Archivo,sans-serif;margin:0}
+.nums b{font-weight:700;margin-right:8px}
+.nums span{font-size:16px}
+.gr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid #000}
+.gr>.n{grid-column:1/3;border-right:1px solid #000}
+.gr>.sm{grid-column:3/11;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sm figure{margin:0;border-right:1px solid #000;border-bottom:1px solid #000}
 .sm figure:nth-child(4n){border-right:0}
 .sm svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
+.sm figcaption{font:400 14px/20px Archivo,sans-serif;padding:4px 15px 18px}
 .sm figcaption b{font-weight:700}
-.rl{font:700 10px/14px Archivo,sans-serif;border:1px solid #000;padding:0 3px;margin-right:5px;vertical-align:1px}
-.src{font:400 14px/18px Archivo,sans-serif;padding-left:18px;margin:0}
-.src li{margin:0 0 6px}
-@media(max-width:866px){.sec{grid-template-columns:1fr}.sec>.l{border-right:0;border-bottom:1px solid #000;padding-right:0}.row3,.row2{grid-template-columns:1fr}.row2>*,.row3>*{border-right:0;border-bottom:1px solid #000}.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.sm figure:nth-child(4n){border-right:1px solid #000}.sm figure:nth-child(2n){border-right:0}.cell{padding:15px 0}}
+.gr+.rw{border-top:0}
+@media(max-width:866px){.rw,.gr{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:18px 0 0;font-size:28px}.rw>.n.e{display:none}.rw>.f,.rw>.f.w{grid-column:1;border-right:0}.rw>.x,.rw>.f.w+.x,.rw>.x.full{grid-column:1;padding:15px 0 25px}.gr>.n{display:none}.gr>.sm{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}.sm figure:nth-child(4n){border-right:1px solid #000}.sm figure:nth-child(2n){border-right:0}.plab{grid-template-columns:1fr}.plab b{grid-column:1}}
 </style>
 </head>
 <body>
@@ -55,82 +52,93 @@
  <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
  <nav class="menu"><a href="storia.html">storia</a><a href="mission.html" aria-current="page">mission e vision</a><a href="tipologiche.html">tipologiche</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
-<p class="hlab">mission e vision</p>
+<div class="page">
+<div class="plab"><b>mission e vision</b></div>
 
-<section class="sec" id="oggi">
- <div class="l"><b class="t">01—Che cosa dice Danese oggi</b><p>Danese non ha una pagina «mission» né «vision». Il testo con cui si presenta è il manifesto del sito, che si apre così.</p></div>
- <div class="r">
-  <div class="cell"><p class="q16">«Sin dalla sua fondazione negli anni Cinquanta Danese Milano è un’azienda che dà valore allo spazio. Lo fa con un catalogo di oggetti dirompenti. Lo spirito del tempo e la centralità dell’essere umano si riflettono nell’importanza che l’azienda assegna alla scelta degli autori che coinvolge. La qualità dei materiali che applica e la sintesi di forme raggiunte finora trascendono la stagionalità. La creazione di archetipi per la casa e per l’ufficio come la volontà di progettare oggetti contemporanei la cui innovazione non si diluisce nel corso della storia è il solco che Carlotta de Bevilacqua, amministratore unico di Danese Milano dal 1999, continua a tracciare, scegliendo di ridare prospettiva senza nostalgie a una storica azienda del design italiano.»</p></div>
-  <div class="cell"><p><span class="rl">R</span>Primo paragrafo del <a href="https://www.danesemilano.com/it/manifesto" target="_blank" rel="noopener">manifesto, danesemilano.com/it/manifesto</a>, letto il 1/12/2026. Il resto del testo racconta la storia: «un racconto di cultura materiale, di funzioni suggerite, di pedagogie discrete e di pratica bellezza», l’elenco degli autori dai fondatori a oggi, poi le direzioni artistiche di Ron Gilad (2017–2018) e di Giulio Iacchetti (dal 2019).</p></div>
- </div>
-</section>
+<div class="rw" id="oggi"><div class="n">01</div><div class="x full">
+ <h2>Che cosa dice Danese oggi</h2>
+ <p>Danese non ha una pagina «mission» né «vision». Il testo con cui si presenta è il manifesto del sito, che si apre così:</p>
+ <p>«Sin dalla sua fondazione negli anni Cinquanta Danese Milano è un’azienda che dà valore allo spazio. Lo fa con un catalogo di oggetti dirompenti. Lo spirito del tempo e la centralità dell’essere umano si riflettono nell’importanza che l’azienda assegna alla scelta degli autori che coinvolge. La qualità dei materiali che applica e la sintesi di forme raggiunte finora trascendono la stagionalità. La creazione di archetipi per la casa e per l’ufficio come la volontà di progettare oggetti contemporanei la cui innovazione non si diluisce nel corso della storia è il solco che Carlotta de Bevilacqua, amministratore unico di Danese Milano dal 1999, continua a tracciare, scegliendo di ridare prospettiva senza nostalgie a una storica azienda del design italiano.»</p>
+ <p class="s"><span class="rl">R</span>Primo paragrafo del <a href="https://www.danesemilano.com/it/manifesto" target="_blank" rel="noopener">manifesto</a>, letto il 1/12/2026. Il resto racconta la storia e gli autori, fino alle direzioni artistiche di Ron Gilad (2017–2018) e Giulio Iacchetti (dal 2019).</p>
+</div></div>
 
-<section class="sec" id="perche">
- <div class="l"><b class="t">02—Perché non funziona</b><p>Il manifesto è scarno: dice chi è stata Danese, non dove vuole andare. Elenca qualità (lo spazio, gli oggetti dirompenti, gli autori, i materiali, gli archetipi) ma non le lega a uno scopo. Non dice per chi progetta, né che cosa deve fare un oggetto per entrare nel catalogo. La parte più lunga è un elenco di nomi e di anni.</p><p>Per questo serve una vision più chiara e diretta: una frase sola, che dica che cosa Danese progetta e perché. <span class="rl">L</span></p></div>
- <div class="r row3">
-  <div class="cell"><b class="h">Guarda indietro</b><p>Il testo è costruito sulla storia e sull’eredità dei fondatori. Anche il mercato la legge così: nelle classifiche «più venduti» di tre negozi, 18 delle prime 20 famiglie sono di Mari e Munari (<a href="economia.html#piu">economia danese</a>). Iacchetti stesso ha parlato del rischio delle «aziende-museo» (<a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus 2019</a>).</p></div>
-  <div class="cell"><b class="h">Non dice dove va</b><p>«Dare valore allo spazio» e «oggetti dirompenti» descrivono un risultato, non una direzione. Una vision deve dire, in una frase, quale idea del quotidiano Danese vuole portare avanti.</p></div>
-  <div class="cell"><b class="h">Ha perso la parola «editore»</b><p>Il fondatore descriveva Danese come una casa editrice che non fabbrica, ma cura la produzione di progetti d’autore (Bruno Danese, Aspen 1989, in <a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>). Il manifesto non lo dice più, eppure è ancora il modo in cui Danese lavora: autori diversi, produzione affidata a laboratori esterni.</p></div>
- </div>
-</section>
+<div class="rw" id="perche"><div class="n">02</div><div class="x full">
+ <h2>Perché non funziona</h2>
+ <p>Il manifesto è scarno: dice chi è stata Danese, non dove vuole andare. Elenca qualità (lo spazio, gli oggetti dirompenti, gli autori, i materiali, gli archetipi) ma non le lega a uno scopo, non dice per chi progetta né che cosa deve fare un oggetto per entrare nel catalogo. <span class="rl">L</span></p>
+ <p><b>Guarda indietro.</b> È costruito sull’eredità dei fondatori, e il mercato la legge così: nelle classifiche «più venduti» di tre negozi, 18 delle prime 20 famiglie sono di Mari e Munari (<a href="economia.html#piu">economia danese</a>). Iacchetti stesso ha parlato del rischio delle «aziende-museo» (<a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus 2019</a>).</p>
+ <p><b>Non dice dove va.</b> «Dare valore allo spazio» e «oggetti dirompenti» descrivono un risultato, non una direzione.</p>
+ <p><b>Ha perso la parola «editore».</b> Il fondatore descriveva Danese come una casa editrice che non fabbrica, ma cura la produzione di progetti d’autore (Bruno Danese, Aspen 1989, in <a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio</a>). Il manifesto non lo dice più.</p>
+ <p>Serve una vision più chiara e diretta: una frase sola, che dica che cosa Danese progetta e perché.</p>
+</div></div>
 
-<section class="sec" id="percorso">
- <div class="l"><b class="t">03—Il percorso</b>
-  <p>Siamo partiti dalla <a href="storia.html">storia del marchio</a> e dalle diverse direzioni artistiche, e abbiamo analizzato come Danese ha presentato i suoi prodotti nei cataloghi e sul sito. Due cose tornano sempre: gli oggetti sono d’uso quotidiano, piccoli e semplici, e ognuno racconta qualcosa del modo in cui viviamo (i calendari di Mari sul tempo, Cubo sul fumo e sullo stare insieme, i giochi sull’imparare).</p>
-  <p>Poi ci siamo accorti che la Danese che vediamo oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori sia le 139 famiglie che non ci sono più sia quelle entrate dal 2017.</p>
-  <p>Il taglio ha tolto soprattutto oggetti pratici: quasi tutte le famiglie tolte stanno sotto l’asse, verso la pratica. Le famiglie entrate dal 2017 stanno più in alto e più a destra, verso l’utopico e il ludico. Si vede la visione di Gilad: riproporre Danese come un editore di design e riempire il più possibile la parte alta del quadrato. Il manifesto lo conferma con le sue parole: Gilad ha «asciugato il catalogo generale» e ridisegnato collezioni «all’insegna della poesia» (<a href="https://www.danesemilano.com/it/manifesto" target="_blank" rel="noopener">manifesto</a>). <span class="rl">L</span></p>
-  <p>La volontà di Gilad si vede anche nel ripartire dai padri fondatori, Enzo Mari e Bruno Munari. Nel confronto tra il catalogo 2014 e quello 2018 restano 43 dei 49 prodotti di Mari e Munari (88%), contro 30 su 97 degli altri autori (31%): il taglio li ha risparmiati quasi del tutto (<a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, sezione 3 bis</a>). E dai loro quadrati dei valori si capisce perché: a differenza degli altri designer, Mari e Munari si allargano su gran parte del quadrato, spaziando tra i diversi valori del design. <span class="rl">L</span></p>
-  <p><b>La conclusione del percorso: Danese si propone di progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo.</b></p>
- </div>
- <div class="r">
-  <div class="row2 fig"><figure><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg><figcaption><b>Tolte dal catalogo.</b> 139 famiglie del sito 2015–2016 che oggi non ci sono più. Voti prima versione (L), da verificare; elenco in <a href="dati/danese_fuori_catalogo.csv">danese_fuori_catalogo.csv</a>.</figcaption></figure><figure><svg id="gm2" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie entrate dal 2017"></svg><figcaption><b>Entrate dal 2017.</b> Famiglie del catalogo 2026 nate o riedite dal 2017. Il mirino è il baricentro.</figcaption></figure></div>
-  <div class="nums" id="gnums"></div>
-  <div class="sm" id="dsm"></div>
-  <div class="cell"><p id="dnote"></p></div>
- </div>
-</section>
+<div class="rw" id="percorso"><div class="n">03</div><div class="x full">
+ <h2>Il percorso: la storia, le direzioni artistiche, il rebranding di Gilad</h2>
+ <p>Siamo partiti dalla <a href="storia.html">storia del marchio</a> e dalle diverse direzioni artistiche, e abbiamo analizzato come Danese ha presentato i suoi prodotti nei cataloghi e sul sito. Due cose tornano sempre: gli oggetti sono d’uso quotidiano, piccoli e semplici, e ognuno racconta qualcosa del modo in cui viviamo.</p>
+ <p>Poi ci siamo accorti che la Danese di oggi deriva dal rebranding di Ron Gilad. Nel 2017 ha ridisegnato il marchio e tolto, dice lui, l’80% del catalogo, «senza toccare le icone» (<a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune 2017</a>). Abbiamo messo sul quadrato dei valori le famiglie tolte e quelle entrate dal 2017.</p>
+</div></div>
+<div class="rw"><div class="n e"></div><div class="f"><svg id="gm1" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie tolte dal catalogo"></svg></div><div class="x">
+ <h2>Tolte dal catalogo</h2>
+ <p>139 famiglie del sito 2015–2016 che oggi non ci sono più. Il taglio ha tolto soprattutto oggetti pratici: quasi tutte stanno sotto l’asse, verso la pratica.</p>
+ <p class="s">Voti prima versione, nostra lettura (L), da verificare; elenco in <a href="dati/danese_fuori_catalogo.csv">danese_fuori_catalogo.csv</a>. Il mirino è il baricentro.</p>
+</div></div>
+<div class="rw"><div class="n e"></div><div class="f"><svg id="gm2" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato: famiglie entrate dal 2017"></svg></div><div class="x">
+ <h2>Entrate dal 2017</h2>
+ <p>Le famiglie nate o riedite dal 2017 stanno più in alto e più a destra, verso l’utopico e il ludico. Si vede la visione di Gilad: riproporre Danese come un editore di design e riempire il più possibile la parte alta del quadrato. Il manifesto lo conferma: Gilad ha «asciugato il catalogo generale» e ridisegnato collezioni «all’insegna della poesia». <span class="rl">L</span></p>
+ <div class="nums" id="gnums"></div>
+</div></div>
+<div class="rw"><div class="n e"></div><div class="x full">
+ <h2>Ripartire dai fondatori</h2>
+ <p>La volontà di Gilad si vede anche nel ripartire dai padri fondatori, Enzo Mari e Bruno Munari. Tra il catalogo 2014 e quello 2018 restano 43 dei 49 prodotti di Mari e Munari (88%), contro 30 su 97 degli altri autori (31%) (<a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, sezione 3 bis</a>). Dai loro quadrati dei valori si capisce perché: a differenza degli altri designer, Mari e Munari si allargano su gran parte del quadrato, spaziando tra i diversi valori del design. <span class="rl">L</span></p>
+ <p class="s" id="dnote"></p>
+</div></div>
+<div class="gr"><div class="n"></div><div class="sm" id="dsm"></div></div>
+<div class="rw"><div class="n e"></div><div class="x full">
+ <p class="v">La conclusione del percorso: Danese si propone di progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo.</p>
+</div></div>
 
-<section class="sec" id="quadrato">
- <div class="l"><b class="t">04—Il quadrato</b>
-  <p>Abbiamo poi adattato il metodo dei valori di Semprini (dal quadrato semiotico di Floch, vedi <a href="metodo.html">metodo</a>) e messo ogni prodotto del catalogo 2026 sul quadrato, con i quattro voti U P C L. Con lo stesso metodo abbiamo mappato i suoi concorrenti.</p>
-  <p>Danese è la migliore tra le sue concorrenti a riempire il quadrato: occupa più caselle di tutte (32 su 49, la seconda 22) e, con Vitra, è l’unica ad avere oggetti in tutti e quattro i quadranti. È la prova che si propone davvero come un editore di design: dà voce a valori diversi, dall’uso al gioco, dalla critica al senso. <span class="rl">L</span></p>
-  <p>Per questo abbiamo deciso di aggiungere alla vision la frase «dare a ogni gesto tutte le sue voci, dall’uso al gioco, dalla critica al senso». Le quattro voci sono i quattro valori del quadrato: uso = pratica, gioco = ludica, critica = critica, senso = utopica.</p>
- </div>
- <div class="r">
-  <div class="row2 fig"><figure><svg id="big" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato dei valori: macchia dei 180 prodotti Danese"></svg><figcaption><b>Danese, catalogo 2026.</b> La macchia è lo spazio occupato dai 180 prodotti; i pallini sono più grandi dove ci sono più prodotti.</figcaption></figure><div><div class="nums" id="nums" style="border-bottom:1px solid #000"></div><div class="cell" style="border-bottom:0"><p><span class="rl">R</span>Conteggi calcolati sui voti del sito (<a href="data.json">data.json</a>), 180 voci del Danese Catalogue 2026, letti il 1/12/2026. I voti sono una nostra lettura (L); ogni voto ha la sua citazione dalla scheda Danese, in <a href="archivio.html">archivio</a>.</p></div></div></div>
-  <div class="sm" id="sm"></div>
- </div>
-</section>
+<div class="rw" id="quadrato"><div class="n">04</div><div class="x full">
+ <h2>Il quadrato: Danese riempie la mappa più di tutti</h2>
+ <p>Abbiamo poi adattato il metodo dei valori di Semprini (dal quadrato semiotico di Floch, vedi <a href="metodo.html">metodo</a>) e messo ogni prodotto del catalogo 2026 sul quadrato, con i quattro voti U P C L. Con lo stesso metodo abbiamo mappato i suoi concorrenti.</p>
+</div></div>
+<div class="rw"><div class="n e"></div><div class="f w"><svg id="big" viewBox="0 0 1000 1000" role="img" aria-label="Quadrato dei valori: macchia dei 180 prodotti Danese"></svg></div><div class="x">
+ <h2>Danese, catalogo 2026</h2>
+ <div class="nums" id="nums"></div>
+ <p class="s"><span class="rl">R</span>Conteggi sui voti del sito (<a href="data.json">data.json</a>), 180 voci del Danese Catalogue 2026, letti il 1/12/2026. I voti sono una nostra lettura (L); ogni voto ha la sua citazione in <a href="archivio.html">archivio</a>.</p>
+</div></div>
+<div class="gr"><div class="n"></div><div class="sm" id="sm"></div></div>
+<div class="rw"><div class="n e"></div><div class="x full">
+ <p>Danese è la migliore tra le sue concorrenti a riempire il quadrato: occupa più caselle di tutte (32 su 49, la seconda 22) e, con Vitra, è l’unica ad avere oggetti in tutti e quattro i quadranti. È la prova che si propone davvero come un editore di design. <span class="rl">L</span></p>
+ <p class="v">Per questo abbiamo aggiunto alla vision la frase «dare a ogni gesto tutte le sue voci, dall’uso al gioco, dalla critica al senso».</p>
+ <p class="s">Le quattro voci sono i quattro valori del quadrato: uso = pratica, gioco = ludica, critica = critica, senso = utopica.</p>
+</div></div>
 
-<section class="sec" id="nuova">
- <div class="l"><b class="t">05—Vision e mission</b><p>La vision guarda al futuro, la mission dice come ci si arriva oggi: «edita» riprende la parola del fondatore, «autori diversi» è il modo di dare a ogni gesto più voci, «i temi di oggi» è ciò che gli oggetti devono rendere visibile. <span class="rl">L</span></p></div>
- <div class="r">
-  <div class="cell"><b class="h">Vision</b><p class="vis">«Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo, e dare a ogni gesto tutte le sue voci: dall’uso al gioco, dalla critica al senso.»</p></div>
-  <div class="cell"><b class="h">Mission</b><p class="vis">«Danese Milano edita oggetti d’uso quotidiano, disegnati da autori diversi, che rendono visibili nei gesti di ogni giorno i temi di oggi.»</p></div>
-  <div class="row2"><div class="cell" style="border-bottom:0"><b class="h">da dove viene la prima parte</b><p>Dalla storia e dalle direzioni artistiche: oggetti d’uso quotidiano che raccontano il modo in cui viviamo (03).</p></div><div class="cell" style="border-bottom:0"><b class="h">da dove viene la seconda parte</b><p>Dal quadrato: Danese è l’editore che riempie più valori; la vision lo dice e lo chiede anche ai prodotti futuri (04).</p></div></div>
- </div>
-</section>
+<div class="rw" id="nuova"><div class="n">05</div><div class="x full">
+ <h2>Vision</h2>
+ <p class="v">«Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo, e dare a ogni gesto tutte le sue voci: dall’uso al gioco, dalla critica al senso.»</p>
+ <h2 style="margin-top:30px">Mission</h2>
+ <p class="v">«Danese Milano edita oggetti d’uso quotidiano, disegnati da autori diversi, che rendono visibili nei gesti di ogni giorno i temi di oggi.»</p>
+ <p class="s" style="margin-top:30px">La vision guarda al futuro, la mission dice come ci si arriva oggi. La prima parte della vision viene dalla storia (03), la seconda dal quadrato (04). «Edita» riprende la parola del fondatore. <span class="rl">L</span></p>
+</div></div>
 
-<section class="sec" id="fase2">
- <div class="l"><b class="t">06—La fase 2: gli sbocchi possibili</b><p>Se Danese si pone come editore, dovrebbe cercare di riempire il più possibile la mappa dei valori. Non solo aggiungendo oggetti dove non ce ne sono, ma anche spostando un oggetto da una parte all’altra del quadrato: proporre lo stesso oggetto, valorizzato in un altro modo. Le strade per la fase 2 sono quindi diverse. <span class="rl">L</span></p></div>
- <div class="r row3">
-  <div class="cell"><b class="h">1 · Riempire il vuoto della missione</b><p>Il riquadro tra critica e utopica è quasi vuoto: senza le edizioni d’arte c’è un solo oggetto su 129, Bambù di Enzo Mari (1968). È lo spazio più libero, ma è un buco molto difficile da colmare: un oggetto d’uso che sia insieme economico nei mezzi e portatore di un senso.</p></div>
-  <div class="cell"><b class="h">2 · Spostare una famiglia di oggetti</b><p>Gli oggetti per l’ingresso e gli spazi comuni sono 25 e stanno tutti sotto l’asse, verso la pratica (y medio −2,4). Si può progettare un oggetto per l’ingresso più utopico: lo stesso gesto, appendere, posare, entrare, con un senso in più. Lo stesso vale per la scrivania: solo 3 oggetti su 19 stanno sopra l’asse.</p></div>
-  <div class="cell"><b class="h">3 · Ogni oggetto, più voci</b><p>In generale: scegliere un gesto quotidiano e portarlo in una parte del quadrato dove Danese oggi non lo racconta. È la vision applicata al progetto: dare a quel gesto la voce che gli manca.</p></div>
- </div>
-</section>
+<div class="rw" id="fase2"><div class="n">06</div><div class="x full">
+ <h2>La fase 2: gli sbocchi possibili</h2>
+ <p>Se Danese si pone come editore, dovrebbe cercare di riempire il più possibile la mappa dei valori: non solo aggiungendo oggetti dove non ce ne sono, ma anche spostando un oggetto da una parte all’altra del quadrato, per proporre lo stesso oggetto valorizzato in un altro modo. <span class="rl">L</span></p>
+ <p><b>Riempire il vuoto della missione.</b> Il riquadro tra critica e utopica è quasi vuoto: senza le edizioni d’arte c’è un solo oggetto su 129, Bambù di Enzo Mari (1968). È lo spazio più libero, ma un buco molto difficile da colmare.</p>
+ <p><b>Spostare una famiglia di oggetti.</b> Gli oggetti per l’ingresso sono 25 e stanno tutti sotto l’asse, verso la pratica (y medio −2,4). Si può progettare un oggetto per l’ingresso più utopico. Lo stesso vale per la scrivania: solo 3 oggetti su 19 stanno sopra l’asse.</p>
+ <p><b>Ogni oggetto, più voci.</b> Scegliere un gesto quotidiano e portarlo in una parte del quadrato dove Danese oggi non lo racconta.</p>
+</div></div>
 
-<section class="sec" id="fonti">
- <div class="l"><b class="t">Fonti</b></div>
- <div class="r"><div class="cell"><ol class="src">
+<div class="rw" id="fonti"><div class="n e"></div><div class="x full">
+ <h2>Fonti</h2>
+ <ol>
   <li><a href="https://www.danesemilano.com/it/manifesto" target="_blank" rel="noopener">danesemilano.com, manifesto</a>, letto il 1/12/2026.</li>
   <li><a href="https://aisdesign.org/ser/index.php/SeR/article/download/23/19" target="_blank" rel="noopener">Proverbio, AIS/Design. Storia e ricerche</a> (Bruno Danese, Aspen 1989).</li>
   <li><a href="https://www.artribune.com/progettazione/design/2017/04/intervista-ron-gilad-direttore-creativo-danese/" target="_blank" rel="noopener">Artribune, 6/4/2017, intervista a Ron Gilad</a>; <a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus 2019, intervista a Giulio Iacchetti</a>.</li>
-  <li>Famiglie tolte dal catalogo: pagine prodotto del sito Danese 2015–2016 su web.archive.org (<a href="dati/danese_fuori_catalogo.csv">danese_fuori_catalogo.csv</a>). Confronto 2014–2018: Fare book, sezione 3 bis (catalogo Space 2014, Danese Book 2018).</li>
-  <li>Voti U P C L e categorie: <a href="data.json">data.json</a>, <a href="metodo.html">metodo</a>, <a href="tipologiche.html">tavole tipologiche</a>. Classifiche di vendita: <a href="economia.html#piu">economia danese</a>.</li>
-  <li>Storia e direzioni artistiche: <a href="storia.html">pagina storia</a>.</li>
- </ol></div></div>
-</section>
+  <li>Famiglie tolte: sito Danese 2015–2016 su web.archive.org (<a href="dati/danese_fuori_catalogo.csv">CSV</a>). Confronto 2014–2018: Fare book, sezione 3 bis.</li>
+  <li>Voti U P C L: <a href="data.json">data.json</a>, <a href="metodo.html">metodo</a>, <a href="tipologiche.html">tipologiche</a>. Classifiche: <a href="economia.html#piu">economia danese</a>. Storia: <a href="storia.html">storia</a>.</li>
+ </ol>
+</div></div>
+</div>
 
 <footer>
  <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
