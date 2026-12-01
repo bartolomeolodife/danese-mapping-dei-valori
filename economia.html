@@ -515,9 +515,9 @@ function plist(ul,groups){
   return `<li><details${g.n?'':' class="vuoto"'}><summary><b>${esc(g.label)}</b>${g.sub?` <span class="g">(${esc(g.sub)})</span>`:''} — ${txt}</summary>${g.n?`<div class="pl">${list}</div>`:''}</details></li>`}).join('');
 }
 
-function tipOn(ch){ch.addEventListener('pointermove',e=>{const tip=ch.querySelector('.tip');if(!tip)return;const cc=e.target.closest('.pd,.rt');if(!cc){tip.style.display='none';return}
+function tipOn(ch){ch.addEventListener('click',e=>{const cc=e.target.closest('.pd,.rt');if(!cc)return;const p=ALL[+cc.dataset.i];if(p&&p.link)window.open(p.link,'_blank','noopener')});ch.addEventListener('pointermove',e=>{const tip=ch.querySelector('.tip');if(!tip)return;const cc=e.target.closest('.pd,.rt');if(!cc){tip.style.display='none';return}
   const p=ALL[+cc.dataset.i];const box=ch.getBoundingClientRect();
-  tip.innerHTML=`${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(p.famiglia)}</b>${eur(p.prezzo)} · ${esc(p.brand)}<br><span class="g">${p.cd?esc(p.cd)+(p.cat.length?' (sul sito: '+esc(p.cat.join(', '))+')':''):esc(p.cat.join(', '))}<br>${esc(zona(p))} · U${p.voti[0]} P${p.voti[1]} C${p.voti[2]} L${p.voti[3]}${p.nota?'<br>'+esc(p.nota):''}</span>`;
+  tip.innerHTML=`${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(p.famiglia)}</b>${eur(p.prezzo)} · ${esc(p.brand)}<br><span class="g">${p.cd?esc(p.cd)+(p.cat.length?' (sul sito: '+esc(p.cat.join(', '))+')':''):esc(p.cat.join(', '))}<br>${esc(zona(p))} · U${p.voti[0]} P${p.voti[1]} C${p.voti[2]} L${p.voti[3]}${p.nota?'<br>'+esc(p.nota):''}${p.link?'<br>clicca per aprire la scheda ↗':''}</span>`;
   tip.style.display='block';const x=e.clientX-box.left+14,y=e.clientY-box.top+14;tip.style.left=Math.max(0,Math.min(x,box.width-tip.offsetWidth-4))+'px';tip.style.top=y+'px'});
  ch.addEventListener('pointerleave',()=>{const tip=ch.querySelector('.tip');if(tip)tip.style.display='none'})}
 

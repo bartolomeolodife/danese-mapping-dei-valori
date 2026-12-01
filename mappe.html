@@ -39,6 +39,7 @@
 .vv b{display:block;font-size:20px;line-height:24px;color:#000}
 .vv i{display:flex;gap:3px;margin-top:4px}.vv i span{width:7px;height:7px;border-radius:50%;border:1px solid #000}.vv i span.f{background:#000}
 .card .q{font-size:14px;line-height:20px;margin:0 0 14px}
+.card .pz{font-size:14px;line-height:20px;margin:-6px 0 14px}.card .pz span{color:var(--grey);font-size:12px}
 .go{display:inline-block;font:700 14px/20px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .res{border-top:1px solid var(--ink)}
 .res button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--hair);padding:6px 0;cursor:pointer;font:400 14px/19px Archivo,sans-serif;color:#000}
@@ -224,6 +225,7 @@ function card(it,col){
  ${it.d?`<p class="desc">${esc(it.d)}</p><p class="from">dalla scheda di ${esc(it.src||it.b.site)}</p>`:''}
  <div class="vv">${'UPCL'.split('').map((k,i)=>`<div><b>${v[i]}</b>${NAME[k]}${dots(v[i])}</div>`).join('')}</div>
  <p class="q">x ${x>0?'+':''}${x} · y ${y>0?'+':''}${y} · <b>${QN[quad([x,y])]}</b></p>
+ ${prezzo(it)}
  ${it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener">${it.s?'cerca sul sito di '+esc(it.b.name):'apri la scheda su '+esc(it.src||it.b.site)} ↗</a>`:'<p class="hint">Questo prodotto non ha una scheda sul sito.</p>'}
  <p><button class="act" id="close">chiudi</button></p></div>`;
 }
@@ -302,6 +304,15 @@ fig.addEventListener('pointerover',e=>{const mg=e.target.closest&&e.target.close
 fig.addEventListener('pointermove',e=>{if(tip.style.display==='block'){tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+16)+'px';tip.style.top=Math.min(innerHeight-tip.offsetHeight-8,e.clientY+16)+'px'}});
 fig.addEventListener('pointerout',e=>{const o=e.target.closest('.ob');if(o){o.classList.remove('on');tip.style.display='none';if(!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.ob')))$('dots').classList.remove('hov')}});
 fig.addEventListener('pointerleave',()=>{$('med').classList.remove('hov');$('blobs')&&$('blobs').classList.remove('hov');$('dots').classList.remove('hov');tip.style.display='none'});
+// prezzo d'ingresso: Danese da prezzi.json (pagina economia), concorrenti da competitor_prezzi.json (pagina competitor)
+const PZ={};
+const eurz=v=>Math.round(v).toLocaleString('it-IT').replace(/\u00a0/g,'.')+' €';
+function prezzo(it){const p=PZ[it.b.id+'|'+it.n];if(!p)return '';
+ return p.pr?`<p class="pz">prezzo d’ingresso <b>${eurz(p.pr)}</b><br><span>${esc(p.nota)}</span></p>`:`<p class="pz"><span>prezzo: ${esc(p.nota||'non rilevato')}</span></p>`;}
+Promise.all([fetch('prezzi.json').then(r=>r.json()),fetch('competitor_prezzi.json').then(r=>r.json())]).then(([pj,cj])=>{
+ pj.prodotti.forEach(p=>{PZ['danese|'+p.famiglia]={pr:p.prezzo,nota:p.prezzo?p.fonte+(p.nota?' · '+p.nota:''):(p.nota||'non rilevato')}});
+ cj.aziende.forEach(a=>a.items.forEach(i=>{const id=a.id==='ird'?(i.marchio||'').toLowerCase().split(' ')[0]:a.id;PZ[id+'|'+i.n]={pr:i.prezzo,nota:i.nota||''}}));
+ if(selId)draw()}).catch(()=>{});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{B=d;ALL=B.flatMap(b=>b.items.map((it,i)=>({...it,b,id:b.id+'_'+i})));
  const h=location.hash.slice(1).split('-').filter(x=>B.some(b=>b.id===x));if(h.length)on=new Set(h);bars();draw()}).catch(()=>{$('side').textContent='Dati non caricati.'});
 }
