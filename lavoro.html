@@ -84,7 +84,9 @@
 
 <div class="rw" id="valori"><div class="n">01</div>
  <div class="x h">
-  <h2>Un oggetto può avere quattro tipi di valore.</h2>
+  <h2>Ci serviva un modo per capire che valore hanno gli oggetti di Danese.</h2>
+  <p>Per riscrivere la vision dovevamo prima capire che cosa propone il catalogo: perché si sceglie un oggetto Danese.</p>
+  <p>Non abbiamo inventato uno strumento nuovo. Abbiamo ripreso dalla semiotica il <b>quadrato dei valori</b> di Jean-Marie Floch, secondo cui un oggetto può avere quattro tipi di valore:</p>
   <ul class="pt">
    <li><b>Pratico</b>: serve, si usa ogni giorno.</li>
    <li><b>Utopico</b>: dice chi siamo o come vogliamo vivere.</li>
@@ -93,13 +95,13 @@
   </ul>
   <p>Quasi ogni oggetto li ha tutti e quattro, in misura diversa. Capire quale pesa di più dice che cosa propone un’azienda.</p>
  </div>
- <div class="f"><svg viewBox="0 0 600 600" id="fq" role="img" aria-label="I quattro valori: pratico, utopico, ludico, critico"></svg></div>
+ <div class="f"><svg viewBox="0 0 600 600" id="fq" role="img" aria-label="Il quadrato dei valori di Floch: pratico, utopico, ludico, critico"></svg></div>
 </div>
 
 <div class="rw" id="teoria"><div class="n">02</div>
  <div class="x">
-  <h2>Il modello viene dalla semiotica: da Greimas a Floch a Semprini.</h2>
-  <p>Tre passaggi, ognuno costruito sul precedente.</p>
+  <h2>Da dove viene il quadrato: da Greimas a Floch a Semprini.</h2>
+  <p>Tre studiosi di semiotica, ognuno costruisce sul precedente. Noi usiamo la versione di Semprini, la mappa.</p>
   <div class="tri">
    <figure><svg viewBox="0 0 600 600" id="tg"></svg><figcaption><b>Greimas</b>Il quadrato semiotico: un concetto, il suo contrario e le loro negazioni.</figcaption></figure>
    <figure><svg viewBox="0 0 600 600" id="tf"></svg><figcaption><b>Floch</b>Lo usa per il consumo: quattro modi di dare valore a un prodotto.</figcaption></figure>
@@ -201,7 +203,7 @@ function mapOf(items,col,M){const b=blob(items);let s=frame(true)+`<path d="${b.
 {const C=(x,y,a,t,s)=>`<text x="${x}" y="${y}" ${FONT} font-size="34" font-weight="700" text-anchor="${a}">${t}</text><text x="${x}" y="${y+34}" ${FONT} font-size="24" fill="#464646" text-anchor="${a}">${s}</text>`;
  $('fq').innerHTML=`<rect x="140" y="170" width="320" height="260" fill="none" stroke="#000" stroke-width="2"/><line x1="140" y1="170" x2="460" y2="430" stroke="#bbb" stroke-width="2"/><line x1="460" y1="170" x2="140" y2="430" stroke="#bbb" stroke-width="2"/>`+
  [[140,170],[460,170],[140,430],[460,430]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#000"/>`).join('')+
- C(140,110,'middle','PRATICO','serve')+C(460,110,'middle','UTOPICO','dice chi siamo')+C(140,490,'middle','CRITICO','è intelligente')+C(460,490,'middle','LUDICO','piace')}
+ C(140,110,'middle','PRATICO','serve')+C(460,110,'middle','UTOPICO','dice chi siamo')+C(140,490,'middle','CRITICO','è intelligente')+C(460,490,'middle','LUDICO','piace')+`<text x="300" y="585" ${FONT} font-size="22" fill="#464646" text-anchor="middle">il quadrato dei valori · J.-M. Floch, 1990</text>`}
 // 02 tre schemi: Greimas, Floch, Semprini
 {const sq=(a,b,c,d,sub)=>{const T=(x,y,t,an)=>`<text x="${x}" y="${y}" ${FONT} font-size="32" font-weight="700" text-anchor="${an}">${t}</text>`;
   return `<rect x="130" y="160" width="340" height="280" fill="none" stroke="#000" stroke-width="2"/><line x1="130" y1="160" x2="470" y2="440" stroke="#bbb" stroke-width="2"/><line x1="470" y1="160" x2="130" y2="440" stroke="#bbb" stroke-width="2"/>`+
