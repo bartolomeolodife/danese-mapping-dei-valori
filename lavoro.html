@@ -135,10 +135,17 @@
 <div class="rw" id="gilad"><div class="n">05</div>
  <div class="x">
   <h2>Nel 2017 Ron Gilad ha tolto gran parte del catalogo. Volevamo capire perché.</h2>
-  <p>Abbiamo messo sulla mappa le famiglie tolte e quelle aggiunte dal 2017.</p>
+  <p>Prima abbiamo messo a confronto il catalogo prima e dopo il suo intervento.</p>
   <div class="duo">
-   <figure><svg viewBox="0 0 1000 1000" id="gt"></svg><figcaption><b id="gtn"></b> tolte: quasi tutte in basso, verso l’uso.</figcaption></figure>
-   <figure><svg viewBox="0 0 1000 1000" id="ge"></svg><figcaption><b id="gen"></b> aggiunte: salgono verso il senso e il gioco.</figcaption></figure>
+   <figure><svg viewBox="0 0 1000 1000" id="gp"></svg><figcaption><b>Prima di Gilad</b> · <span id="gpn"></span> famiglie</figcaption></figure>
+   <figure><svg viewBox="0 0 1000 1000" id="gd"></svg><figcaption><b>Dopo Gilad, oggi</b> · <span id="gdn"></span> famiglie · i cerchi rossi sono le caselle di prima</figcaption></figure>
+  </div>
+  <p class="big" id="gbig"></p>
+  <p class="s">Il mirino è il baricentro: il punto medio di tutte le famiglie. Rosso prima, nero oggi; la freccia mostra come si è spostato.</p>
+  <p style="margin-top:28px">Poi abbiamo separato le famiglie tolte da quelle aggiunte dal 2017.</p>
+  <div class="duo">
+   <figure><svg viewBox="0 0 1000 1000" id="gt"></svg><figcaption><b>Tolte</b> · <span id="gtn"></span> famiglie: quasi tutte in basso, verso l’uso.</figcaption></figure>
+   <figure><svg viewBox="0 0 1000 1000" id="ge"></svg><figcaption><b>Aggiunte dal 2017</b> · <span id="gen"></span> famiglie: salgono verso il senso e il gioco.</figcaption></figure>
   </div>
   <p class="big">Danese nasce e vuole crescere come editore: si sposta verso il centro per toccare tutti i valori.</p>
  </div>
@@ -199,6 +206,33 @@ function blob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join
 function mapOf(items,col,M){const b=blob(items);let s=frame(true)+`<path d="${b.d}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="4"/>`;
  b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(8+22*Math.sqrt(c.n/(M||b.mx))).toFixed(1)}" fill="${col}"><title>${c.n} prodotti</title></circle>`});return s}
 
+// mappe del catalogo prima e dopo Gilad: stesso codice di mission.html (pallini, macchia, cerchi rossi = prima, riquadro = casella nuova, mirino = baricentro, freccia = spostamento)
+function mframe(lab){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="${lab?3:6}" fill="#c8c8c8"/>`);
+ f.push(`<line x1="70" y1="500" x2="930" y2="500" stroke="#000" stroke-width="${lab?1.5:3}"/><line x1="500" y1="70" x2="500" y2="930" stroke="#000" stroke-width="${lab?1.5:3}"/>`);
+ if(lab){const T=(x,y,s,a,c,w)=>f.push(`<text x="${x}" y="${y}" font-family="Archivo,sans-serif" font-size="${lab===2?26:17}" font-weight="${w||700}" text-anchor="${a}" fill="${c||'#000'}">${s}</text>`);
+  T(500,52,'UTOPICA · senso','middle');T(500,968,'PRATICA · uso','middle');T(72,488,'CRITICA · critica','start');T(928,488,'LUDICA · gioco','end');
+  if(lab!==2){T(70,40,'missione','start','#9a9a9a');T(930,40,'progetto','end','#9a9a9a');T(70,990,'informazione','start','#9a9a9a');T(930,990,'euforia','end','#9a9a9a')}}
+ return f.join('')}
+function mblob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join(',');(cells[c]=cells[c]||{p,n:0}).n++});
+ const cl=Object.values(cells),mx=Math.max(...cl.map(c=>c.n)),f=new Float64Array(GN*GN);
+ cl.forEach(c=>{const cx=P(c.p[0]),cy=P(-c.p[1]),w=.75+.5*Math.sqrt(c.n/mx);
+  const i0=Math.max(0,Math.floor((cx-3*SIG)/GS)),i1=Math.min(GN-1,Math.ceil((cx+3*SIG)/GS)),j0=Math.max(0,Math.floor((cy-3*SIG)/GS)),j1=Math.min(GN-1,Math.ceil((cy+3*SIG)/GS));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=(i+.5)*GS-cx,dy=(j+.5)*GS-cy;f[j*GN+i]+=w*Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG))}});
+ const mp=d3.contours().size([GN,GN]).thresholds([.5])(f)[0];
+ return {d:mp.coordinates.map(poly=>poly.map(r=>'M'+r.map(([x,y])=>(x*GS).toFixed(1)+','+(y*GS).toFixed(1)).join('L')+'Z').join('')).join(''),cl,mx}}
+const mbar=L=>{const p=L.map(i=>xy(i.v));return [p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length]};
+function mmapOf(items,col,lab,extra,M,G){const b=mblob(items),[bx,by]=mbar(items);
+ let s=mframe(lab)+`<path d="${b.d}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="${lab===1?2:4}"/>`;
+ if(G)mblob(G).cl.forEach(c=>{const r=(5+15*Math.sqrt(c.n/(M||b.mx)))*(lab===1?1:1.5),h=b.cl.find(q=>q.p.join()===c.p.join());if(!h||h.n<c.n)s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${r}" fill="#fff" stroke="#d0021b" stroke-width="4"><title>prima del 2017: ${c.n}</title></circle>`});
+ b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(5+15*Math.sqrt(c.n/(M||b.mx)))*(lab===1?1:1.5)}" fill="${col}"><title>${c.n} prodotti</title></circle>`});
+ if(G){const old=new Set(G.map(i=>xy(i.v).join()));b.cl.filter(c=>!old.has(c.p.join())).forEach(c=>{const X=P(c.p[0]),Y=P(-c.p[1]);s+=`<rect x="${X-52}" y="${Y-52}" width="104" height="104" fill="none" stroke="#000" stroke-width="6"/><text x="${X}" y="${Y-62}" text-anchor="middle" font-size="30" font-weight="700">nuova</text>`})}
+ if(G){const [gx,gy]=mbar(G),x0=P(gx),y0=P(-gy),x1=P(bx),y1=P(-by),L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,e=20;
+  s+=`<g transform="translate(${x0},${y0})"><circle r="16" fill="#fff" stroke="#d0021b" stroke-width="5"/><line x1="-26" x2="26" stroke="#d0021b" stroke-width="4"/><line y1="-26" y2="26" stroke="#d0021b" stroke-width="4"/></g>`;
+  const ax=x1-ux*e,ay=y1-uy*e,bx0=x0+ux*e,by0=y0+uy*e,hx=ax-ux*30,hy=ay-uy*30;
+  s+=`<line x1="${bx0}" y1="${by0}" x2="${hx}" y2="${hy}" stroke="#000" stroke-width="10"/><path d="M${ax},${ay}L${hx-uy*26},${hy+ux*26}L${hx+uy*26},${hy-ux*26}Z" fill="#000"/>`}
+ if(extra)s+=`<g transform="translate(${P(bx)},${P(-by)})"><circle r="16" fill="#fff" stroke="#000" stroke-width="5"/><line x1="-26" x2="26" stroke="#000" stroke-width="4"/><line y1="-26" y2="26" stroke="#000" stroke-width="4"/></g>`;
+ return s}
 // 01 i quattro valori agli angoli (come Floch)
 {const C=(x,y,a,t,s)=>`<text x="${x}" y="${y}" ${FONT} font-size="34" font-weight="700" text-anchor="${a}">${t}</text><text x="${x}" y="${y+34}" ${FONT} font-size="24" fill="#464646" text-anchor="${a}">${s}</text>`;
  $('fq').innerHTML=`<rect x="140" y="170" width="320" height="260" fill="none" stroke="#000" stroke-width="2"/><line x1="140" y1="170" x2="460" y2="430" stroke="#bbb" stroke-width="2"/><line x1="460" y1="170" x2="140" y2="430" stroke="#bbb" stroke-width="2"/>`+
@@ -232,10 +266,15 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  const cells=L=>new Set(L.map(i=>xy(i.v).join())).size;
  const others=B.filter(b=>!/^danese/.test(b.id)).map(b=>({n:b.name,c:cells(b.items)})).sort((a,b)=>b.c-a.c);
  $('dnum').textContent=`${cells(it)} caselle su 49: più di ogni concorrente (la seconda, ${others[0].n}, ne occupa ${others[0].c}).`;
- // 05 tolte ed entrate dal 2017, stessa scala
- const dal=it.filter(i=>(i.g.epoca||[]).includes('Dal 2017'));const M=Math.max(blob(FC).mx,blob(dal).mx);
- $('gt').innerHTML=mapOf(FC,'#8a8a8a',M);$('ge').innerHTML=mapOf(dal,'#000',M);
- $('gtn').textContent=FC.length+' famiglie';$('gen').textContent=dal.length+' famiglie';
+ // 05 prima e dopo Gilad (stessa scala), poi tolte e aggiunte
+ const dal=it.filter(i=>(i.g.epoca||[]).includes('Dal 2017')),KEEP=it.filter(i=>!(i.g.epoca||[]).includes('Dal 2017')),PRE=FC.concat(KEEP);
+ const below=L=>L.filter(i=>xy(i.v)[1]<0).length;
+ $('gp').innerHTML=mmapOf(PRE,'#464646',2,true,mblob(PRE).mx);
+ $('gd').innerHTML=mmapOf(it,'#000',2,true,mblob(PRE).mx,PRE);
+ $('gpn').textContent=PRE.length;$('gdn').textContent=it.length;
+ $('gbig').textContent=`Ha tolto soprattutto oggetti pratici: sotto l’asse, verso l’uso, le famiglie passano da ${below(PRE)} a ${below(it)}.`;
+ $('gt').innerHTML=mmapOf(FC,'#8a8a8a',2,true);$('ge').innerHTML=mmapOf(dal,'#000',2,true);
+ $('gtn').textContent=FC.length;$('gen').textContent=dal.length;
  // 07 opportunità, calcolate sui voti
  const art=i=>(i.g.categoria||[]).some(c=>/arte/i.test(c)),noArt=it.filter(i=>!art(i));
  const inQ=(L,f)=>L.filter(i=>{const [x,y]=xy(i.v);return f(x,y)}).length;
