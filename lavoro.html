@@ -79,7 +79,7 @@
 <div class="wrap">
 <header class="top">
  <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
- <nav class="menu"><a href="storia.html">storia</a><a href="lavoro.html" aria-current="page">metodo e vision</a><a href="mission.html">mission e vision</a><a href="tipologiche.html">tipologiche</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
+ <nav class="menu"><a href="storia.html">storia</a><a href="lavoro.html" aria-current="page">metodo e vision</a><a href="tipologiche.html">tipologiche</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="metodo.html">metodo analisi dei valori</a><a href="archivio.html">archivio</a><a href="progetto.html">progetto e fonti</a></nav>
 </header>
 <div class="page">
 
@@ -168,7 +168,7 @@
   <blockquote class="qt">«Sin dalla sua fondazione negli anni Cinquanta Danese Milano è un’azienda che dà valore allo spazio. Lo fa con un catalogo di oggetti dirompenti.»</blockquote>
   <p>Perché non basta:</p>
   <ul class="pt">
-   <li><b>Guarda indietro.</b> È costruito sull’eredità dei fondatori. E il mercato compra quasi solo loro: 18 dei 20 oggetti più venduti sono di Enzo Mari e Bruno Munari.</li>
+   <li><b>Guarda indietro.</b> È costruito sull’eredità dei fondatori. E il mercato compra quasi solo loro: 18 dei 20 oggetti più venduti sono di Enzo Mari e Bruno Munari. Iacchetti stesso, direttore artistico dal 2019, ha parlato del rischio delle «aziende-museo» (<a href="https://domusweb.it/en/events/salone-del-mobile/Salone-Interviews/2019/giulio-iacchetti-objects-that-tell-a-story.html" target="_blank" rel="noopener">Domus 2019</a>).</li>
    <li><b>Non dice dove va.</b> «Dare valore allo spazio» e «oggetti dirompenti» descrivono un risultato, non una direzione.</li>
    <li><b>Ha perso la parola «editore».</b> Bruno Danese descriveva l’azienda come una casa editrice: non fabbrica, cura progetti d’autore.</li>
   </ul>
@@ -184,7 +184,7 @@
    <li>gli oggetti sono <b>d’uso quotidiano</b>, piccoli e semplici;</li>
    <li>ognuno <b>racconta qualcosa del modo in cui viviamo</b>.</li>
   </ul>
-  <p>Anche Gilad, quando taglia il catalogo, riparte dai fondatori: tiene 43 dei 49 oggetti di Mari e Munari, e solo 30 dei 97 degli altri autori. Sulla mappa Mari e Munari sono gli unici che si allargano su quasi tutto il quadrato.</p>
+  <p>Anche Gilad, quando taglia il catalogo, riparte dai fondatori: tiene 43 dei 49 oggetti di Mari e Munari (88%), e solo 30 dei 97 degli altri autori (31%) (<a href="dati/book/3%20bis.%20La%20svolta%20del%202017%20come%20Ron%20Gilad%20ha%20cambiato%20il%20catalogo.txt">Fare book, sezione 3 bis</a>). Sulla mappa Mari e Munari sono gli unici che si allargano su quasi tutto il quadrato.</p>
   <div class="duo">
    <figure><svg viewBox="0 0 1000 1000" id="fm1"></svg><figcaption><b>Enzo Mari</b> · <span id="fm1n"></span></figcaption></figure>
    <figure><svg viewBox="0 0 1000 1000" id="fm2"></svg><figcaption><b>Bruno Munari</b> · <span id="fm2n"></span></figcaption></figure>
@@ -227,7 +227,7 @@
 <div class="rw"><div class="n"></div>
  <div class="x">
   <details class="more"><summary>i dettagli: voti, regole e fonti</summary>
-   <p>Le scale da 0 a 3, le regole fisse e le aziende confrontate sono nella pagina <a href="metodo.html">metodo analisi dei valori</a>. L’analisi completa del catalogo prima e dopo Gilad, degli autori e del quadrato è in <a href="mission.html">mission e vision</a>. Ogni voto ha la sua scheda di origine in <a href="archivio.html">archivio</a> e nelle <a href="tipologiche.html">tipologiche</a>.</p>
+   <p>Le scale da 0 a 3, le regole fisse e le aziende confrontate sono nella pagina <a href="metodo.html">metodo analisi dei valori</a>. Ogni voto ha la sua scheda di origine in <a href="archivio.html">archivio</a> e nelle <a href="tipologiche.html">tipologiche</a>.</p>
    <p>Fonti: A. J. Greimas e F. Rastier, «The Interaction of Semiotic Constraints», Yale French Studies 41, 1968; J.-M. Floch, Sémiotique, marketing et communication, PUF 1990; J.-P. Petitimbert, Acta Semiotica 3, 2022 (la critica come ingegno, non solo prezzo); A. Semprini, Le marketing de la marque, Liaisons 1992. Manifesto di danesemilano.com, letto il 1/12/2026; Artribune, 6/4/2017, intervista a Ron Gilad; <a href="https://artemide.com/company/identity" target="_blank" rel="noopener">Artemide</a> (gruppo dal 2014); famiglie tolte dal sito Danese 2015–2016 su web.archive.org. I voti sono una nostra lettura: le tolte sono in prima versione, da verificare.</p>
   </details>
  </div>
@@ -265,7 +265,7 @@ function blob(items){const cells={};items.forEach(it=>{const p=xy(it.v),c=p.join
 function mapOf(items,col,M){const b=blob(items);let s=frame(true)+`<path d="${b.d}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="4"/>`;
  b.cl.forEach(c=>{s+=`<circle cx="${P(c.p[0])}" cy="${P(-c.p[1])}" r="${(8+22*Math.sqrt(c.n/(M||b.mx))).toFixed(1)}" fill="${col}"><title>${c.n} prodotti</title></circle>`});return s}
 
-// mappe del catalogo prima e dopo Gilad: stesso codice di mission.html (pallini, macchia, cerchi rossi = prima, riquadro = casella nuova, mirino = baricentro, freccia = spostamento)
+// mappe del catalogo prima e dopo Gilad: stesso codice della vecchia mission.html (pallini, macchia, cerchi rossi = prima, riquadro = casella nuova, mirino = baricentro, freccia = spostamento)
 function mframe(lab){const f=['<rect width="1000" height="1000" fill="#fff"/>'];
  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)f.push(`<circle cx="${P(i)}" cy="${P(-j)}" r="${lab?3:6}" fill="#c8c8c8"/>`);
  f.push(`<line x1="70" y1="500" x2="930" y2="500" stroke="#000" stroke-width="${lab?1.5:3}"/><line x1="500" y1="70" x2="500" y2="930" stroke="#000" stroke-width="${lab?1.5:3}"/>`);
@@ -351,7 +351,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  const cat=n=>it.filter(i=>(i.g.categoria||[]).includes(n));
  const ing=cat('Ingresso e spazi comuni'),scr=cat('Scrivania e oggetti personali');
  $('opp').innerHTML=[
-  `<b>Riempire la missione</b>, tra utopica e critica: senza le edizioni d’arte c’è ${inQ(noArt,(x,y)=>x<0&&y>0)===1?'un solo oggetto':inQ(noArt,(x,y)=>x<0&&y>0)+' oggetti'} su ${noArt.length}.`,
+  (()=>{const M=noArt.filter(i=>{const [x,y]=xy(i.v);return x<0&&y>0});return `<b>Riempire la missione</b>, tra utopica e critica: senza le edizioni d’arte c’è ${M.length===1?'un solo oggetto su '+noArt.length+', '+M[0].n+' di '+((M[0].g.designer||[])[0]||'')+' ('+((M[0].i||'').match(/\d{4}/)||[''])[0]+')':M.length+' oggetti su '+noArt.length}. È lo spazio più libero, ma il più difficile da riempire.`})(),
   `<b>Spostare l’ingresso</b>: ${inQ(ing,(x,y)=>y<0)} oggetti su ${ing.length} stanno sotto l’asse, verso la pratica. Si può pensare un oggetto per l’ingresso che dica qualcosa.`,
   `<b>Spostare la scrivania</b>: solo ${inQ(scr,(x,y)=>y>0)} oggetti su ${scr.length} stanno sopra l’asse.`,
   `<b>Ogni oggetto, più valori</b>: prendere un gesto quotidiano e portarlo in una parte del quadrato dove Danese oggi non lo racconta.`
