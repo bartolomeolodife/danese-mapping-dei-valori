@@ -47,8 +47,8 @@ section.t{scroll-margin-top:60px;border-bottom:1px solid var(--ink);padding:24px
 </header>
 <div class="lead">
  <h1>Tavole tipologiche</h1>
- <div><p>Le otto tavole tipologiche del catalogo Danese 2026, una per categoria. A sinistra la <b>lettura (L)</b>: chi lo usa, la posizione sulla mappa dei valori (la stessa delle mappe del sito) e, per ogni prodotto, la frase della scheda su danesemilano.com da cui viene il voto. A destra la <b>struttura (R)</b>, rilevata dalle schede: materiali, uso, dimensioni.</p>
- <p class="g">Scegli una categoria per vedere la sua tavola; clic sulla tavola per vederla a grandezza piena. Le citazioni con il loro link sono raccolte nel file <a href="tipologiche/fonti-quadrato.csv" download>fonti del quadrato semiotico (CSV, 180 righe)</a>; la <a href="tipologiche/legenda.pdf" target="_blank" rel="noopener">legenda</a> spiega come si legge il mapping.</p></div>
+ <div><p>Le otto tavole tipologiche del catalogo Danese 2026, una per categoria: materiali, uso e dimensioni di ogni prodotto, rilevati dalle schede di danesemilano.com.</p>
+ <p class="g">Scegli una categoria per vedere la sua tavola; clic sulla tavola per vederla a grandezza piena. Le citazioni con il loro link sono raccolte nel file <a href="tipologiche/fonti-quadrato.csv" download>fonti delle schede (CSV, 180 righe)</a>.</p></div>
 </div>
 <div class="sel"><p class="lab">categoria</p><div class="words" id="nav"></div></div>
 <main id="list"></main>
@@ -72,11 +72,10 @@ section.t{scroll-margin-top:60px;border-bottom:1px solid var(--ink);padding:24px
 <div id="zoom" role="dialog" aria-label="Tavola a grandezza piena"><span class="x">chiudi</span><img alt=""></div>
 <script>
 {
-const T=[['0','Legenda','legenda.png','legenda.pdf',''],
-['1','Ingresso e spazi comuni','tipologica-1.svg','',25],['2','Accessori per la tavola','tipologica-2.svg','',30],['3','Accessori vari','tipologica-3.svg','',19],['4','Scrivania e oggetti personali','tipologica-4.svg','',19],
+const T=[['1','Ingresso e spazi comuni','tipologica-1.svg','',25],['2','Accessori per la tavola','tipologica-2.svg','',30],['3','Accessori vari','tipologica-3.svg','',19],['4','Scrivania e oggetti personali','tipologica-4.svg','',19],
 ['5','Sedute e tavoli','tipologica-5.svg','',12],['6','Librerie e carrelli','tipologica-6.svg','',11],['7','Lampade','tipologica-7.svg','',13],['8','Edizioni d’arte','tipologica-8.svg','',51]];
 const $=id=>document.getElementById(id);
-let cur=(location.hash.match(/^#t(\d)$/)||[])[1]||'1';
+let cur=(location.hash.match(/^#t([1-8])$/)||[])[1]||'1';
 function show(id){cur=id;const t=T.find(x=>x[0]===id);
  $('nav').innerHTML=T.map(x=>`<button class="word" aria-pressed="${x[0]===id}" data-id="${x[0]}"><b>${x[0]}</b>${x[1]}</button>`).join('');
  $('list').innerHTML=`<section class="t" id="t${t[0]}"><div class="h"><h2><span>${t[0]}</span>${t[1]}</h2><div class="acts">${t[4]?`<span class="g">${t[4]} prodotti</span>`:''}<a href="#" id="big">ingrandisci</a><a href="tipologiche/${t[3]||t[2]}" target="_blank" rel="noopener">apri ${t[3]?'il PDF':'a parte'} ↗</a><a href="tipologiche/${t[3]||t[2]}" download>scarica</a></div></div>
