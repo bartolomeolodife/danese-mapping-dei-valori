@@ -62,6 +62,7 @@
 .sub{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px;padding-left:18px;border-left:1px solid #2f9a5c;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .45s ease}.sub.open{max-height:80px;opacity:1;margin:2px 0 4px}
 #blobs path{transition:opacity .45s ease,fill .45s ease;cursor:pointer}
 #blobs{transition:opacity .45s ease}#dots{transition:opacity .45s ease}
+#svg:not(.img) #imgs{display:none}#svg.img #dots,#svg.img #bary{opacity:0;pointer-events:none}#imgs a.ob image{transition:opacity .2s}#imgs a.ob.dim{opacity:.12}#imgs a.ob.sel rect,#imgs a.ob.hit rect{stroke:#000}
 #svg:not(.mac) #blobs{opacity:0;pointer-events:none}
 #svg.mac #dots{opacity:0;pointer-events:none}
 #svg.med #dots,#svg.med #bary{opacity:0;pointer-events:none}#svg:not(.med) #med{opacity:0;pointer-events:none}#med{transition:opacity .45s ease}#med g{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}#med circle{transition:transform .3s cubic-bezier(.2,.8,.2,1)}#med text{transition:font-size .3s}#med.hov g{opacity:.15}#med.hov g.on{opacity:1}#med g.on circle{transform:scale(1.7)}#med g.on text{font-size:20px}#med g{cursor:pointer}#bary{transition:opacity .45s}
@@ -82,7 +83,7 @@
  <div class="sep"></div>
  <p class="lab">aziende</p><div class="row" id="brands"></div>
  <div class="sep"></div>
- <p class="lab">vista</p><div class="row" id="vista"><button class="word" aria-pressed="true" data-v="pallini">pallini</button><button class="word" aria-pressed="false" data-v="macchie">macchie</button><button class="word" aria-pressed="false" data-v="mediane">solo baricentri</button></div>
+ <p class="lab">vista</p><div class="row" id="vista"><button class="word" aria-pressed="true" data-v="pallini">pallini</button><button class="word" aria-pressed="false" data-v="macchie">macchie</button><button class="word" aria-pressed="false" data-v="mediane">solo baricentri</button><button class="word" aria-pressed="false" data-v="immagini">immagini</button></div>
  <div class="sep cpr"></div>
  <p class="lab cpr">colora per</p><div class="row cpr" id="grps"></div>
  <div class="sep msr"></div>
@@ -184,13 +185,25 @@ function drawMed(vis,keys,col){const G=$('med');if(mode!=='mediane'){window.MEDL
  G.innerHTML=pts.map(p=>{const tot=cnt[p.mx+','+p.my],a=tot>1?2*Math.PI*p.i/tot:0,off=tot>1?24:0,X=P(p.mx)+off*Math.cos(a),Y=P(-p.my)+off*Math.sin(a);
   return `<g data-k="${esc(p.k)}" style="transform:translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)"><circle r="11" fill="${p.c}" stroke="#fff" stroke-width="2"/><text x="16" y="-12" font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="${p.c}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(p.k)}</text><title>${esc(p.k)} · baricentro x ${p.mx.toFixed(2)} y ${p.my.toFixed(2)} · ${p.n} prodotti</title></g>`}).join('');
 }
+// immagini (2/12, richiesta di Barto): al posto dei pallini le foto scontornate dei prodotti Danese, come nel libro.
+// In ogni casella gli oggetti stanno su una griglia; chi non ha la foto scontornata (e le altre aziende) resta un pallino.
+let IMG={};
+function drawImgs(cells,keys,col){const G=$('imgs');if(mode!=='immagini'){G.innerHTML='';return}
+ let h='';Object.values(cells).forEach(c=>{const cx=P(c.p[0]),cy=P(-c.p[1]);
+  const its=c.its.slice().sort((a,b)=>keys.indexOf(key(a))-keys.indexOf(key(b))||a.n.localeCompare(b.n));
+  const n=its.length,k=Math.ceil(Math.sqrt(n)),r=Math.ceil(n/k),u=Math.min(122/k,122/r,76);
+  its.forEach((it,i)=>{const row=Math.floor(i/k),inRow=row<r-1?k:n-k*(r-1),cI=i-row*k;
+   const x=cx+(cI-(inRow-1)/2)*u,y=cy+(row-(r-1)/2)*u,f=it.b.id==='danese'&&IMG[it.n];
+   const m=q&&match(it),cl='ob'+(q&&!m?' dim':'')+(m?' hit':'')+(selId===it.id?' sel':'');
+   h+=`<a class="${cl}" data-id="${it.id}" tabindex="0">`+(f?`<rect x="${(x-u/2).toFixed(1)}" y="${(y-u/2).toFixed(1)}" width="${u.toFixed(1)}" height="${u.toFixed(1)}" fill="#fff" fill-opacity="0" stroke="none" stroke-width="1" vector-effect="non-scaling-stroke"/><image href="mappe/img/${encodeURIComponent(f)}" x="${(x-u*.45).toFixed(1)}" y="${(y-u*.45).toFixed(1)}" width="${(u*.9).toFixed(1)}" height="${(u*.9).toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(2,Math.min(4.5,u*.12)).toFixed(1)}" fill="${col[key(it)]||OTHER}"/>`)+'</a>'})});
+ G.innerHTML=h}
 function draw(){
  const all=items(),{keys,col}=colors(all);
  const vis=all.filter(it=>!hide.has(key(it)));
  const cells={};vis.forEach(it=>{const p=xy(it);const k=p.join(',');(cells[k]=cells[k]||{p,its:[]}).its.push(it)});
  const nmax=Math.max(1,...Object.values(cells).map(c=>c.its.length));
  const s=Math.min(19,96/Math.sqrt(nmax*1.1)),rd=Math.max(1.8,Math.min(8.5,s/2-.7));
- if(!$('fr'))$('svg').innerHTML=`<g id="fr">${frame()}</g><g id="blobs"></g><g id="dots"></g><g id="bary" pointer-events="none"></g><g id="med"></g>`;
+ if(!$('fr'))$('svg').innerHTML=`<g id="fr">${frame()}</g><g id="blobs"></g><g id="dots"></g><g id="imgs"></g><g id="bary" pointer-events="none"></g><g id="med"></g>`;
  const tgt=new Map();
  Object.values(cells).forEach(c=>{const cx=P(c.p[0]),cy=P(-c.p[1]);
   const its=c.its.slice().sort((a,b)=>keys.indexOf(key(a))-keys.indexOf(key(b))||a.n.localeCompare(b.n));
@@ -213,6 +226,7 @@ function draw(){
   g.style.opacity=q||selId?.2:1;g.style.transform=`translate(${x}px,${y}px)`});
  $('leg').innerHTML=keys.map(k=>`<button class="word" aria-pressed="${!hide.has(k)}" data-k="${esc(k)}"><span class="dot" style="background:${col[k]||OTHER}"></span>${esc(k)}</button>`).join('');
  document.querySelectorAll('.msr').forEach(e=>e.style.display=on.size>1||grp==='uno'?'none':'');
+ $('svg').classList.toggle('img',mode==='immagini');drawImgs(cells,keys,col);
  $('svg').classList.toggle('mac',mode==='macchie');$('svg').classList.toggle('med',mode==='mediane');drawBlobs(vis,keys,col);drawMed(vis,keys,col);
  side(vis,col);
 }
@@ -313,6 +327,7 @@ Promise.all([fetch('prezzi.json').then(r=>r.json()),fetch('competitor_prezzi.jso
  pj.prodotti.forEach(p=>{PZ['danese|'+p.famiglia]={pr:p.prezzo,nota:p.prezzo?p.fonte+(p.nota?' · '+p.nota:''):(p.nota||'non rilevato')}});
  cj.aziende.forEach(a=>a.items.forEach(i=>{const id=a.id==='ird'?(i.marchio||'').toLowerCase().split(' ')[0]:a.id;PZ[id+'|'+i.n]={pr:i.prezzo,nota:i.nota||''}}));
  if(selId)draw()}).catch(()=>{});
+fetch('mappe/img/indice.json').then(r=>r.json()).then(j=>{IMG=j;if(mode==='immagini')draw()}).catch(()=>{});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{B=d;ALL=B.flatMap(b=>b.items.map((it,i)=>({...it,b,id:b.id+'_'+i})));
  const h=location.hash.slice(1).split('-').filter(x=>B.some(b=>b.id===x));if(h.length)on=new Set(h);bars();draw()}).catch(()=>{$('side').textContent='Dati non caricati.'});
 }
