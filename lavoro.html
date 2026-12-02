@@ -39,7 +39,7 @@
 .duo figure{margin:0;border-right:1px solid #000}.duo figure:last-child{border-right:0}
 .duo svg{display:block;width:100%;height:auto;padding:3px;box-sizing:border-box}
 .duo figcaption{padding:4px 18px 18px;font:400 17px/24px Archivo,sans-serif}.duo figcaption b{font-weight:700}
-.big{font:700 30px/38px Archivo,sans-serif!important;max-width:30ch!important;margin-top:8px!important}
+.big{font:700 16px/22.86px Archivo,sans-serif;max-width:74ch;margin-top:8px}
 /* il voto: quattro barre e il punto */
 .ex{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px}
 .ex button{font:inherit;font-size:17px;line-height:24px;background:none;border:0;border-bottom:2px solid transparent;padding:0;color:#464646;cursor:pointer}
@@ -64,12 +64,10 @@
 .rw:last-of-type{border-bottom:1px solid #000}
 .part+.rw{border-top:1px solid #000}
 @media(max-width:866px){
- .part{grid-template-columns:1fr;padding:40px 0 24px}.part p{grid-column:1;font-size:32px;line-height:38px}.qt{font-size:19px;line-height:27px}
- .open{grid-template-columns:1fr}.open p{grid-column:1;font-size:28px;line-height:34px}
+ .part{grid-template-columns:1fr;padding:40px 0 24px}.part p{grid-column:1}
+ .open{grid-template-columns:1fr}.open p{grid-column:1}
  .rw{grid-template-columns:1fr}.rw>.n{grid-column:1;border-right:0;justify-content:flex-start;padding:22px 0 0;font-size:28px}
  .rw>.x,.rw>.x.h{grid-column:1;padding:12px 0 28px}.rw>.f{grid-column:1;border-left:0;border-top:1px solid #000;margin-bottom:24px}
- .x h2,.big,.vm q{font-size:24px!important;line-height:30px!important}
- .x p,.pt li{font-size:18px;line-height:26px}
  .tri{grid-template-columns:1fr;margin:8px 0 0}.tri figure{border-right:0;border-bottom:1px solid #000}
  .duo{margin:20px 0}
 }
@@ -83,6 +81,45 @@
 .sc p.rg{font:400 15px/21px Archivo,sans-serif;margin:0;padding-top:10px;border-top:1px solid #000}
 @media(max-width:866px){.scg{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 24px}.sc:nth-child(2n){border-right:0}.sc:nth-child(-n+2){border-bottom:1px solid #000}}
 @media(max-width:560px){.scg{grid-template-columns:1fr}.sc{border-right:0;border-bottom:1px solid #000}.sc:last-child{border-bottom:0}}
+
+/* 2/12, richiesta di Barto: impaginata come danesemilano.com (manifesto, news, designers), come la vecchia mission:
+   testo Archivo 16/22,86, titoli bold 16, numero della sezione 35 bold centrato, didascalie 14/20, molto bianco, niente caratteri grandi */
+.open{margin:0 0 40px}
+.open p{font:700 16px/22.86px Archivo,sans-serif;max-width:74ch}
+.open p+p{font:400 16px/22.86px Archivo,sans-serif;color:#000;margin-top:15px;max-width:74ch}
+.rw{min-height:228px}
+.rw>.n{align-items:center;padding-top:0}
+.rw>.x{padding:18px 32px 32px}
+.x h2{font:700 16px/22.86px Archivo,sans-serif;margin:0 0 15px;max-width:74ch}
+.x p{font:400 16px/22.86px Archivo,sans-serif;margin:0 0 15px;max-width:74ch}
+.x p.s{font-size:14px;line-height:20px;color:#000;max-width:74ch}
+.x a{text-underline-offset:3px}
+.pt{margin:0 0 15px}
+.pt li{font:400 16px/22.86px Archivo,sans-serif;max-width:74ch;margin:0 0 12px}
+.pt li::before{top:6px}
+.tri{margin:8px -32px 18px;border-bottom:1px solid #000}
+.rw:has(.more){min-height:0}
+.tri figcaption,.duo figcaption{font:400 14px/20px Archivo,sans-serif;padding:4px 15px 18px}
+.tri figcaption b{font-size:14px;line-height:20px;margin-bottom:0}
+.duo{margin:18px -32px 18px}
+.ex button{font-size:14px;line-height:20px}
+.vt{font:400 14px/20px Archivo,sans-serif;grid-template-columns:120px 1fr 20px}
+.calc{font:400 14px/20px Archivo,sans-serif}
+.vm{margin:0 0 22px}
+.vm span{font:700 16px/22.86px Archivo,sans-serif;text-transform:none;letter-spacing:0;margin-bottom:4px}
+.vm q{font:400 16px/22.86px Archivo,sans-serif;max-width:60ch}
+.part{padding:40px 0 24px}
+.part p{font:700 16px/22.86px Archivo,sans-serif}
+.part p+p{font:400 16px/22.86px Archivo,sans-serif;color:#000;margin-top:4px;max-width:74ch}
+.qt{border-left:0;padding:0;font:400 16px/22.86px Archivo,sans-serif;max-width:74ch;margin:0 0 15px}
+.more summary{font:700 14px/20px Archivo,sans-serif}
+.more p,.more li{font-size:14px!important;line-height:20px!important}
+.sc{padding:15px 15px 18px}
+.sc h3{font:700 16px/22.86px Archivo,sans-serif}
+.sc p.q,.sc ol li,.sc p.rg{font:400 14px/20px Archivo,sans-serif}
+.sc ol li{padding-left:22px}
+.scg{margin:10px -32px 18px}
+@media(max-width:866px){.rw{min-height:0}.rw>.n{align-items:flex-start;padding-top:18px}.rw>.x,.rw>.x.h{padding:12px 0 28px}.tri,.duo,.scg{margin-left:0;margin-right:0}}
 </style>
 </head>
 <body>
