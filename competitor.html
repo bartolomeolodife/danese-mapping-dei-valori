@@ -182,13 +182,6 @@
 .rback .rb2{display:flex;align-items:center;gap:10px;font:700 20px/26px Archivo,sans-serif;color:#000;text-decoration:none;margin:0;padding:6px 0;background:#fff}
 .rback .rb2 .ar{font-size:34px;line-height:26px;font-weight:400}.rback .rb2:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:866px){.rback{position:static}.rback .rb2{font-size:17px;margin:6px 0 4px}.rback .rb2 .ar{font-size:26px}}
-.bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.bg>div{padding:12px 14px 16px 0;border-bottom:1px solid var(--ink)}.bg>div:not(:nth-child(4n+1)){padding-left:14px;border-left:1px solid var(--ink)}
-.bg h3{font:700 16px/21px Archivo,sans-serif;margin:0}.bg .so{font-size:12.5px;line-height:17px;color:#464646;margin:0 0 6px}
-.bg svg{display:block;width:100%;height:auto}.bg .fr{font-size:13.5px;line-height:19px;margin:6px 0 0}.bg .un{font-size:11.5px;color:#464646;margin:2px 0 0}
-.bg .bb:hover rect:first-child{opacity:.7}
-@media(max-width:1000px){.bg{grid-template-columns:repeat(2,minmax(0,1fr))}.bg>div:not(:nth-child(4n+1)){border-left:0;padding-left:0}.bg>div:nth-child(2n){border-left:1px solid var(--ink);padding-left:14px}}
-@media(max-width:560px){.bg{grid-template-columns:1fr}.bg>div:nth-child(2n){border-left:0;padding-left:0}}
 </style>
 </head>
 <body>
@@ -218,15 +211,8 @@
 </section>
 
 
-<section class="sec" id="bilanci">
- <h2><span>04</span>I bilanci negli anni</h2>
- <p class="big" id="bbig" style="font:700 22px/29px Archivo,sans-serif;max-width:60ch;margin:6px 0 16px"></p>
- <div class="bg" id="bgrid"></div>
- <p class="g" style="font-size:13px;line-height:19px;margin-top:12px"><span class="rl">R</span>Fatturato per anno dai bilanci depositati (Registro imprese, Bolagsverket, registro finlandese), letti il 3/12/2026 su aziende.it, Top Aziende, registroaziende.it, allabolag.se, asiakastieto.fi. Sotto ogni barra il risultato dell’anno; «—» = dato non trovato. Le società hanno dimensioni diverse: ogni scheda ha la sua scala. File completo: <a class="u" href="dati/bilanci.csv" download>bilanci.csv</a>.</p>
-</section>
-
 <section class="sec fine" id="note">
- <h2><span>05</span>Come leggere questa pagina</h2>
+ <h2><span>04</span>Come leggere questa pagina</h2>
  <h3>La ruota</h3>
  <p>Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana; il colore è più scuro dove ci sono più famiglie a quel prezzo. Cliccando un’azienda si apre la sua ruota, per categorie o per valori. Per ogni famiglia contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro, come per Danese. I prodotti dei competitor sono rimessi da noi nelle 8 categorie di Danese.</p>
  <h3>Perché queste aziende</h3>
@@ -467,25 +453,6 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{
  document.getElementById('qg').innerHTML=A.map(a=>`<figure><svg viewBox="0 0 1000 1000" role="img" aria-label="Quadrato dei valori: ${a.n}">${map(a.it,a.col)}</svg><figcaption><b>${a.n}</b><br>${a.it.length} famiglie · ${a.c} caselle su 49 · ${a.q.filter(Boolean).length} quadranti su 4</figcaption></figure>`).join('');
 }).catch(e=>console.error(e));
 }
-</script>
-<script src="bilanci.js"></script>
-<script>
-// 04 i bilanci negli anni (dati/bilanci.csv)
-Promise.all([Bilanci.load(),fetch('data.json',{cache:'no-cache'}).then(r=>r.json())]).then(([R,B])=>{
- const col=id=>(B.find(b=>b.id===id)||{}).col||'#000';
- const C=[['Danese (dentro Artemide)','Artemide S.p.A.','#000'],['Alessi','Alessi S.p.A. Società Benefit',col('alessi')],['Seletti','Seletti S.p.A.',col('seletti')],
-  ['Fornasetti','Immaginazione S.r.l. (marchio e licenze)',col('fornasetti')],['Fornasetti','Fornasettiana S.r.l. (negozio)',col('fornasetti')],
-  ['Design House Stockholm','Design House Stockholm AB',col('dhs')],['Artek','Artek oy ab',col('artek')],['Italian Radical Design','Gufram S.r.l.','#2f9a5c']];
- const out=[],cad=[],sal=[];
- C.forEach(([m,so,c])=>{const rows=R.filter(r=>r.societa===so);if(!rows.length)return;const k=Bilanci.card(rows,{col:c});
-  const v=rows.filter(r=>r.fatturato!=null).sort((a,b)=>a.anno-b.anno),pk=v.reduce((a,b)=>b.fatturato>a.fatturato?b:a),last=v[v.length-1];
-  if(m!=='Danese (dentro Artemide)'){if(pk!==last&&last.fatturato<pk.fatturato*.95)cad.push(m);else if(last===pk)sal.push(m)}
-  out.push(`<div><h3>${Bilanci.esc(m==='Danese (dentro Artemide)'?'Danese, dentro Artemide S.p.A.':m)}</h3><p class="so">${Bilanci.esc(so)} · ${k.unita}</p>${k.svg}<p class="fr">${k.frase}</p>${k.tipo?`<p class="un">sotto: ${Bilanci.esc(k.tipo)}</p>`:''}</div>`)});
- out.push(`<div><h3>Vitra</h3><p class="so">Vitra AG · non pubblica i bilanci</p><p class="fr" style="margin-top:14px">L’unico dato trovato è il fatturato 2017: 299,6 milioni di euro (Wikipedia). Artek, a fianco, fa parte del gruppo Vitra.</p><p class="fr">Memphis e Meritalia: bilanci per anno non trovati.</p></div>`);
- document.getElementById('bgrid').innerHTML=out.join('');
- const u=[...new Set(cad)],g=[...new Set(sal)];
- document.getElementById('bbig').textContent=`Dopo il picco del 2021–2023 quasi tutti scendono: ${u.join(', ')}. ${g.length?'Cresce '+(g.length>1?'solo ':'')+g.join(' e ')+'.':''}`;
-}).catch(e=>console.error(e));
 </script>
 </body>
 </html>

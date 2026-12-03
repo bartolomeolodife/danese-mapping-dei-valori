@@ -256,11 +256,6 @@
 .plist .pl{margin:4px 0 14px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine p,.fine li{max-width:80ch}.fine h3{font:700 16px/22px Archivo,sans-serif;margin:18px 0 6px}
-.an{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start;border-top:1px solid var(--ink);padding-top:14px}
-.anc svg{display:block;width:100%;height:auto}.ant p{font-size:17px;line-height:25px;margin:0 0 12px}
-.anl{list-style:none;padding:0;margin:8px 0 0;max-width:72ch}.anl li{position:relative;padding-left:22px;margin:0 0 10px;font-size:17px;line-height:25px}.anl li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;background:#000}
-.ank{font-size:12.5px;line-height:18px;color:#464646;margin:4px 0 0}
-@media(max-width:866px){.an{grid-template-columns:1fr;gap:12px}.ant p,.anl li{font-size:16px;line-height:23px}}
 </style>
 </head>
 <body>
@@ -310,17 +305,8 @@
  <ul class="plist" id="tab2"></ul>
  <a class="pdl" href="dati/danese_prezzi.csv">scarica danese_prezzi.csv ↓</a>
 </section>
-<section class="sec" id="anni">
- <h2><span>05</span>Danese negli anni</h2>
- <p class="big" style="font:700 22px/29px Archivo,sans-serif;max-width:60ch;margin:6px 0 10px">Danese non ha un bilancio suo: dal 2014 è una divisione di Artemide S.p.A. Le sue vendite da sole non sono pubbliche.</p>
- <div class="an"><div class="anc" id="anchart"></div><div class="ant" id="antxt"></div></div>
- <h3 class="th3" style="margin-top:26px">i prodotti entrati dal 2017, nelle classifiche</h3>
- <ul class="anl" id="anrank"></ul>
- <p class="g" style="font-size:13px;line-height:19px;margin-top:10px"><span class="rl">R</span>Bilanci di Artemide S.p.A. dal Registro imprese (Top Aziende), gruppo Artemide da BusinessPeople (2015) e dal Sustainability Report 2024 di Artemide, letti il 3/12/2026; classifiche dei più venduti come nella sezione 03. <span class="rl">L</span>La lettura è nostra: senza i numeri di Danese non si può dire se i prodotti nuovi hanno fatto crescere le vendite. File: <a class="u" href="dati/bilanci.csv" download>bilanci.csv</a>.</p>
-</section>
-
 <section class="sec" id="fonti"><span id="limiti"></span>
- <h2><span>06</span>Come leggere, fonti e limiti</h2>
+ <h2><span>05</span>Come leggere, fonti e limiti</h2>
  <h3 class="th3">come leggere</h3>
  <div class="fine">
  <p><b>La ruota.</b> Ogni anello è un insieme di prodotti, ogni trattino sottile una famiglia. La scala parte da 0 € in alto e gira in senso orario fino al prezzo più alto della ruota, ed è lineare. Il tratto colorato va dalla famiglia più economica alla più cara, il cerchio bianco è la mediana. Il colore è più scuro dove ci sono più famiglie a quel prezzo. Per ogni famiglia del catalogo 2026 contiamo il <b>prezzo d’ingresso</b>: la versione più economica, IVA inclusa, in euro.</p>
@@ -607,27 +593,5 @@ fetch('prezzi.json',{cache:'no-cache'}).then(r=>r.json()).then(init).catch(()=>{
 }
 </script>
 
-<script src="bilanci.js"></script>
-<script>
-// 05 Danese negli anni
-Promise.all([Bilanci.load(),fetch('mercato.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data.json',{cache:'no-cache'}).then(r=>r.json())]).then(([R,M,B])=>{
- const sp=R.filter(r=>r.societa==='Artemide S.p.A.'),gr=R.filter(r=>r.societa==='Gruppo Artemide (consolidato)');
- const k2=Bilanci.card(sp,{W:560,H:210,y0:2014,y1:2025,marks:[{y:2014,t:'Artemide'},{y:2017,t:'Gilad'},{y:2019,t:'Iacchetti'}],dots:gr}),svg=k2.svg;
- document.getElementById('anchart').innerHTML=svg+'<p class="ank">barre nere = Artemide S.p.A. (la società che contiene Danese) · cerchi = gruppo Artemide · sotto le barre l’utile netto · milioni di euro</p>';
- const f=y=>sp.find(r=>r.anno===y),g=y=>gr.find(r=>r.anno===y),pk=sp.reduce((a,b)=>b.fatturato>a.fatturato?b:a),ls=sp.reduce((a,b)=>b.anno>a.anno?b:a);
- document.getElementById('antxt').innerHTML=`<p><b>Artemide S.p.A.</b> passa da ${Bilanci.mil(f(2019).fatturato)} milioni nel 2019 a ${Bilanci.mil(pk.fatturato)} nel ${pk.anno}, poi resta intorno ai ${Math.round(ls.fatturato/1e6)}. Nel ${ls.anno} chiude con una perdita di ${Bilanci.mil(-ls.risultato)} milioni.</p><p><b>Il gruppo Artemide</b> era intorno ai ${Math.round(g(2014).fatturato/1e6)} milioni nel 2014; nel ${Math.max(...gr.map(r=>r.anno))} è a ${Math.round(gr.reduce((a,b)=>b.anno>a.anno?b:a).fatturato/1e6)}.</p><p>In questi numeri Danese è una parte piccola e non separabile: non dicono se Gilad o Iacchetti hanno fatto vendere di più.</p>`;
- // classifiche: prodotti entrati dal 2017
- const D=(B.find(b=>b.id==='danese')||{items:[]}).items,ep=n=>((D.find(i=>i.n===n)||{}).g||{}).epoca||[];
- const nuovi=D.filter(i=>(i.g.epoca||[]).includes('Dal 2017')),S=M.rank.stat;
- const inC=S.in_classifica.famiglie.filter(n=>ep(n).includes('Dal 2017')),top=S.top20_consenso.famiglie.filter(n=>ep(n).includes('Dal 2017'));
- const fond=S.top20_consenso.famiglie.filter(n=>ep(n).some(e=>/Fondatori/.test(e))).length;
- const pc=v=>Math.round(v).toString().replace('.',',');
- document.getElementById('anrank').innerHTML=[
-  `Dal 2017 sono entrate <b>${nuovi.length} famiglie</b>. ${inC.length} compaiono in almeno una classifica dei più venduti, ${nuovi.length-inC.length} in nessuna.`,
-  `Nei <b>primi 20</b> ne entra ${top.length===1?'una sola':top.length}${top.length?': '+top.join(', '):''}. Degli altri ${S.top20_consenso.famiglie.length-top.length}, ${fond} sono di Enzo Mari e Bruno Munari.`,
-  `I primi 20 stanno per il ${pc(S.top20_consenso.dist.progetto)}% nel quadrante <b>progetto</b> (utopica + ludica), contro il ${pc(S.catalogo.dist.progetto)}% del catalogo: chi compra sceglie soprattutto oggetti che hanno un’idea e giocano.`
- ].map(t=>'<li>'+t+'</li>').join('');
-}).catch(e=>console.error(e));
-</script>
 </body>
 </html>
