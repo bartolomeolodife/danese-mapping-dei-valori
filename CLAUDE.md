@@ -7,9 +7,19 @@ Sito di studio di Alessandro dell'Aquila (Ale) e Bartolomeo Lodi-Fè per il Fare
 https://bartolomeolodife.github.io/danese-mapping-dei-valori/ — ogni push su `main` va online in circa un minuto.
 Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si scrive in italiano.
 
-## Pagine e dati
+## Nuova versione (dal 3/12/2026, richiesta e conferma di Ale) — in lavorazione
 
-Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<style>` e usa `style.css`.
+`index.html` è ora il sito nuovo, «da esplorare»: un’unica pagina con percorsi `#/…`, codice in `sito/` (nessun build).
+- `sito/core.js`: dati, mappa 7×7 (`P.photos`, `P.dots`), ruota dei prezzi (`P.wheel`, `P.wtable`), «spazio» di oggetti sospesi che vengono in primo piano (`P.space`), passi bloccati per lo scorrimento (`P.stepper`: un gesto = un passo, a qualsiasi velocità), percorso, briciole (`P.setCrumbs`), tasto indietro fisso in basso a sinistra.
+- `sito/ricerca.js` (intro, storia a striscia con tutti i testi dell’archivio, 8 tavole tipologiche nello spazio), `sito/analisi.js` (indice, metodo, taglio 2017, prodotti Danese: mappa unica con cerca / vista / colora per), `sito/economia.js` (due ruote nello spazio, mappamondo d3 con città cliccabili, funzione SWOT), `sito/competitor.js` (marchi, scheda con mappa e ruota che si ingrandiscono, confronta), `sito/fine.js` (vision e mission a passi, mercato + SWOT, soluzione).
+- Dati nuovi in `sito/`: `tipologiche.json` (le 8 tavole di Barto lette dal PDF del libro, 180 righe), `storia.json` (testi e foto dell’archivio, da `strumenti/storia/history_desktop.json`), `sol.json`, `swot.json`, `world.json` (world-atlas 110m), `iso.json`. Miniature leggere dei prodotti in `mappe/thumb/*.webp` (128 px, generate da `mappe/img`).
+- Ordine: Ricerca (storia, tipologiche) → Analisi (metodo, taglio 2017, prodotti, economia, vision e mission, competitor, mercato + SWOT) → Soluzione (scenari, campo di progetto).
+- Loghi dei competitor: per ora il nome in carattere grande, in attesa dei file da Ale.
+- La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
+
+## Pagine e dati (versione di prima, ancora online)
+
+Sito statico: HTML + JS scritti a mano, nessun build. Ogni pagina ha il suo `<style>` e usa `style.css`. Nella tabella, `index.html` va letto come `vecchio.html`.
 
 | pagina | cosa fa | legge |
 |---|---|---|

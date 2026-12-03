@@ -1,48 +1,29 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>analisi danese 2026 · ISIA Roma Design</title>
-<meta name="description" content="Il sito di ricerca di Bartolomeo Lodi-Fè e Alessandro dell’Aquila su Danese Milano, per Design del Prodotto 3 (prof. Datti, ISIA Roma, 2026).">
-<script>if(location.hash.length>1)location.replace('mappe.html'+location.hash)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-.hero{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:space-between;gap:40px;padding:40px 0 60px}
-.hero .lw{flex:1;display:flex;justify-content:center;align-items:center}
-.hero .logo{width:clamp(110px,17vw,260px);height:auto;flex-shrink:0}
-@media(max-width:700px){.hero{flex-direction:column-reverse;align-items:flex-start;justify-content:center}.hero .lw{flex:none;justify-content:flex-start}}
-.hero h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1.02;letter-spacing:-.02em;color:#000;margin:0;max-width:12ch}
-.hero p.t2{font-size:clamp(18px,1.6vw,24px);line-height:1.35;max-width:44ch;margin-top:28px}
-.hero p{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:22px;margin:36px 0 0}
-.hero p a{text-decoration:underline;text-underline-offset:3px}
-a.hero{color:inherit;text-decoration:none;cursor:pointer}
-.hero p.go{font-size:13px;line-height:18px;color:#8a8a8a;margin-top:40px;letter-spacing:.02em}
-a.hero:hover p.go{color:#000}
-</style>
+<meta name="description" content="Fare book su Danese Milano: storia, tipologiche, mappa dei valori, economia, competitor, mercato. Progetto di studio ISIA Roma Design 2026.">
+<link rel="preload" href="sito/font/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sito/app.css">
 </head>
 <body>
-<div class="wrap">
 <header class="top">
- <a class="brand" href="index.html">analisi danese 2026<span>ISIA Roma Design</span></a>
- <nav class="menu"><a href="storia.html">storia</a><a href="tipologiche.html">tipologiche</a><a href="lavoro.html">metodo e vision</a><a href="mappe.html">mappe</a><a href="economia.html">economia danese</a><a href="competitor.html">competitor</a><a href="archivio.html">archivio</a></nav>
+ <a class="brand" href="#/">analisi danese 2026<span>ISIA Roma Design</span></a>
+
+ <nav class="crumbs" aria-label="dove sei"></nav>
+ <nav class="parts" aria-label="parti"><a href="#/ricerca/storia" data-p="ricerca"><b>1</b><span>ricerca</span></a><a href="#/analisi" data-p="analisi"><b>2</b><span>analisi</span></a><a href="#/soluzione/scenari" data-p="soluzione"><b>3</b><span>soluzione</span></a></nav>
 </header>
-<a class="hero" href="storia.html" aria-label="Inizia dalla storia">
- <div>
- <h1>Danese Milano, letta da vicino.</h1>
- <p class="t2">Una ricerca di Bartolomeo Lodi-Fè e Alessandro dell’Aquila per Design del Prodotto 3, prof. Massimiliano Datti, ISIA Roma 2026. Storia, catalogo, valori, prezzi e concorrenti: da qui, una nuova vision per il marchio.</p>
- <p class="go">clicca per iniziare →</p>
- </div>
- <div class="lw"><img class="logo" src="danese-logo.svg" alt="Danese Milano"></div>
-</a>
-<footer>
- <div><p><b>Progetto</b></p><p>Fare book Danese Milano, fase 1. Design del Prodotto 3, prof. Datti, ISIA Roma, 2026.</p></div>
- <div><p><b>Autori</b></p><p>Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila</p></div>
- <div><p><b>Fonti</b></p><p>Ogni pagina ha le sue fonti; l’elenco completo è in <a href="archivio.html#fonti">archivio</a>.</p></div>
- <div><p><b>Avvertenza</b></p><p>Progetto di studio, non è un sito di Danese Milano né dei marchi citati.</p></div>
-</footer>
-</div>
+<main id="view"></main>
+<button class="back" type="button" hidden aria-label="torna indietro"><b>←</b> indietro</button>
+<footer class="foot"><div><b>Progetto</b>Fare book Danese Milano. Design del Prodotto 3, prof. Massimiliano Datti, ISIA Roma, 2026.</div><div><b>Autori</b>Bartolomeo Lodi-Fè, Alessandro dell’Aquila</div><div><b>Fonti</b>Accanto a ogni numero. R = dato rilevato con link, L = nostra lettura. <a href="vecchio.html">Versione precedente del sito</a></div><div><b>Avvertenza</b>Progetto di studio, non è un sito di Danese Milano né dei marchi citati. Versione in lavorazione.</div></footer>
+<script src="sito/d3.min.js"></script>
+<script src="sito/topojson-client.min.js"></script>
+<script src="sito/core.js"></script>
+<script src="sito/ricerca.js"></script>
+<script src="sito/analisi.js"></script>
+<script src="sito/economia.js"></script>
+<script src="sito/competitor.js"></script>
+<script src="sito/fine.js"></script>
 </body>
 </html>
