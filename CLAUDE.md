@@ -96,6 +96,8 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 
 ## Come lavorare
 
+- Dal 3/12 (Ale): le parti nuove di contenuto (sezioni, pagine) si mostrano prima ad Ale e si caricano sul sito solo dopo la sua conferma. La ricerca su bilanci e scenari del 3/12 è stata tolta dal sito (revert) in attesa di decidere come fare la parte finanziaria.
+
 - Prima di cambiare una pagina leggerla tutta: molto codice è in una riga sola dentro `<script>`.
 - Dopo ogni modifica: aprire la pagina in un browser headless (desktop 1440 px e telefono 390 px), controllare la console, guardare lo screenshot.
 - Commit piccoli con messaggio in italiano che dice cosa cambia per chi guarda il sito. Poi push su `main` e controllare il sito online.
