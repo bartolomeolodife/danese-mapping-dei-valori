@@ -1,4 +1,4 @@
-// PROVA v4 — nucleo: dati, mappe, ruote, spazio, percorso (3/12/2026, non è il sito)
+// analisi danese 2026 — nucleo: dati, mappe, ruote, spazio, passi, percorso (dal 3/12/2026)
 const P={};
 P.VAL=[['u','utopica','var(--utopica)'],['p','pratica','var(--pratica)'],['c','critica','var(--critica)'],['l','ludica','var(--ludica)']];
 P.xy=v=>{const[U,Pp,C,L]=String(v).split('').map(Number);return[L-C,U-Pp]};
