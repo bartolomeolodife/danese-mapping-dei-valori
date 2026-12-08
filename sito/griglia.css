@@ -1,0 +1,130 @@
+/* PROVE DI LAYOUT (8/12/2026, da confermare con Ale) — si accendono con ?griglia=a o ?griglia=b, ?mostra disegna la griglia.
+   Riferimento: J. Müller-Brockmann, «Grid systems in graphic design» (1981), adattato al web:
+   - una sola famiglia (Switzer, ITF), due pesi; nessun carattere allargato;
+   - scala tipografica corta, rapporto 4:3, interlinee multiple di 4 px (riga di base);
+   - griglia a 12 colonne, margini e intervalli fissi; tutto allineato a sinistra, a bandiera;
+   - gerarchia data da grandezza, peso e posizione, non da scatole: filetti al posto dei bordi. */
+@font-face{font-family:Switzer;font-weight:400;font-style:normal;font-display:swap;src:url(font/switzer-400.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:400;font-style:italic;font-display:swap;src:url(font/switzer-400i.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:500;font-style:normal;font-display:swap;src:url(font/switzer-500.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:600;font-style:normal;font-display:swap;src:url(font/switzer-600.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:700;font-style:normal;font-display:swap;src:url(font/switzer-700.woff2) format("woff2")}
+
+html.gr{
+ /* griglia: 12 colonne */
+ --m:max(20px,3.333vw);--g:max(16px,1.667vw);
+ --W:calc(100vw - 2*var(--m) - var(--sbw,0px));--col:calc((var(--W) - 11*var(--g))/12);
+ --c2:calc(2*var(--col) + var(--g));--c3:calc(3*var(--col) + 2*var(--g));--c4:calc(4*var(--col) + 3*var(--g));
+ --c5:calc(5*var(--col) + 4*var(--g));--c6:calc(6*var(--col) + 5*var(--g));--c8:calc(8*var(--col) + 7*var(--g));--c9:calc(9*var(--col) + 8*var(--g));
+ /* scala 4:3 sulla riga di base di 4 px: 12 · 16 · 21 · 28 · 37 · 50 · 66 · 88 · 118 */
+ --t0:12px;--l0:16px;--t1:16px;--l1:24px;--t2:21px;--l2:28px;--t3:28px;--l3:32px;--t4:37px;--l4:40px;--t5:50px;--l5:52px;--t6:66px;--l6:68px;--t7:88px;--l7:88px;--t8:118px;--l8:116px;
+ --sans:Switzer,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+html.gr body{font:400 var(--t1)/var(--l1) var(--sans);font-feature-settings:"tnum" 0,"kern" 1;letter-spacing:0}
+html.gr *{font-variation-settings:normal!important;font-stretch:normal!important}
+html.gr svg text{font-family:var(--sans)}
+html.gr b,html.gr strong{font-weight:600}
+html.gr h1,html.gr h2,html.gr h3{font-weight:600}
+
+/* barra, briciole, menu, avanti/indietro */
+html.gr .top .brand{font-size:var(--t0);line-height:var(--l0);font-weight:600}
+html.gr .crumbs{font-size:var(--t0)}
+html.gr .burger{font-size:var(--t0);font-weight:600}
+html.gr .back,html.gr .fwd{font-size:var(--t0);line-height:var(--l0);font-weight:600;padding:8px 12px}
+html.gr .fwd span{font-weight:400}
+html.gr .mnu{grid-template-columns:repeat(3,var(--c4));gap:var(--g)}
+html.gr .mnu h2{font-size:var(--t6);line-height:var(--l6);letter-spacing:-.025em;font-weight:600}
+html.gr .mnu li a{font-size:var(--t2);line-height:var(--l2)}
+
+/* testate di pagina */
+html.gr .kick{font-size:var(--t0);line-height:var(--l0);font-weight:500;color:var(--grey);letter-spacing:0;margin:0 0 var(--l0)}
+html.gr .hd h1{font-size:var(--t5);line-height:var(--l5);letter-spacing:-.025em;font-weight:600}
+html.gr .hd p{font-size:var(--t1);line-height:var(--l1);max-width:var(--c6);margin-top:var(--l0)}
+html.gr .h2b{font-size:var(--t4);line-height:var(--l4);letter-spacing:-.02em;font-weight:600}
+html.gr .lead{font-size:var(--t2);line-height:var(--l2);max-width:var(--c6)}
+
+/* lettura guidata (metodo, taglio, vision) */
+html.gr .scr>.pin{padding:var(--l1) var(--m);column-gap:var(--g);grid-template-columns:var(--c5) var(--col) var(--c6)}
+html.gr .scr>.pin>.txt,html.gr .scr>.pin>.tgl{grid-column:1}
+html.gr .scr>.pin>.trio,html.gr .scr>.pin>.vsr,html.gr .scr>.pin>.tgm{grid-column:3}
+html.gr .scr .txt h2{font-size:var(--t5);line-height:var(--l5);letter-spacing:-.025em;font-weight:600;margin:0 0 var(--l1)}
+html.gr .scr .txt p{font-size:var(--t2);line-height:var(--l2);max-width:none;margin:0 0 var(--l0)}
+html.gr .scr .txt p.big2{font-size:var(--t3);line-height:var(--l3);font-weight:600;letter-spacing:-.01em}
+html.gr .scr .txt .q4{font-size:var(--t1);line-height:var(--l1)}
+html.gr .prog button{font-size:var(--t0);border-top-width:2px}
+html.gr .vtx{font-size:var(--t5);line-height:var(--l5);letter-spacing:-.02em;font-weight:600;max-width:var(--c6)}
+html.gr .vtx.man{font-size:var(--t4);line-height:var(--l4);font-weight:400;letter-spacing:-.01em}
+html.gr .vtab button{font-size:var(--t1)}
+html.gr .vlab{font-size:var(--t0)}
+html.gr .tgq{font-size:var(--t4);line-height:var(--l4);letter-spacing:-.02em}
+html.gr .tgn{font-size:var(--t8)!important;line-height:var(--l8)!important;font-weight:600;letter-spacing:-.04em}
+html.gr .tgn span{font-size:var(--t1)}
+html.gr .scr .txt p.tgy{font-size:var(--t0)!important}
+
+/* valori sui quadrati */
+html.gr .sq .lab{font-size:var(--t0);font-weight:600}
+html.gr .sq .q{font-size:11px}
+
+/* mercato */
+html.gr .mkh{padding:var(--l3) var(--m)}
+html.gr .mkh h1{font-size:var(--t6);line-height:var(--l6);letter-spacing:-.03em;font-weight:600;max-width:var(--c9);margin:var(--l0) 0 var(--l5)}
+html.gr .mkn{grid-template-columns:repeat(4,var(--c3));column-gap:var(--g)}
+html.gr .mkn a{border-right:0;padding:var(--l0) 0 0}
+html.gr .mkn b{font-size:var(--t5);line-height:var(--l5);font-weight:600;letter-spacing:-.03em}
+html.gr .mkn span{font-size:var(--t1);line-height:var(--l1)}
+html.gr .mkn i{font-size:var(--t0)}
+html.gr .mkx{padding:var(--l3) var(--m)}
+html.gr .mkxh{grid-template-columns:var(--c6) var(--c6);gap:var(--g)}
+html.gr .mkxh h2{font-size:var(--t5);line-height:var(--l5);letter-spacing:-.025em}
+html.gr .mkxh p{font-size:var(--t2);line-height:var(--l2)}
+html.gr .mkr{grid-template-columns:var(--c3) var(--c9);gap:var(--g);padding:var(--l0) 0 var(--l2)}
+html.gr .mkr header h3{font-size:var(--t4);line-height:var(--l4);letter-spacing:-.02em}
+html.gr .mkr header p{font-size:var(--t0);line-height:var(--l0)}
+html.gr .mkr header p.hw{font-size:var(--t2);line-height:var(--l2);font-weight:600}
+html.gr .mkr.mid{background:none}
+html.gr .mkcs{grid-template-columns:repeat(3,var(--c3));gap:var(--l2) var(--g)}
+html.gr .mkc{border:0;border-top:1px solid var(--ink);padding:var(--l0) 0 0;background:none}
+html.gr .mkc.me{border:0;border-top:4px solid var(--ink)}
+html.gr .mkc b{font-size:var(--t4);line-height:var(--l4);font-weight:600;letter-spacing:-.02em}
+html.gr .mkw,html.gr .mks{font-size:var(--t0);line-height:var(--l0)}
+html.gr .mkt{font-size:var(--t1);line-height:var(--l1)}
+
+/* competitor */
+html.gr .sch .sd{font-size:var(--t2);line-height:var(--l2)}
+html.gr .sch .sw{font-size:var(--t1);line-height:var(--l1)}
+html.gr .sn dd{font-size:var(--t4);line-height:var(--l4);font-weight:600;letter-spacing:-.02em}
+html.gr .sn dt,html.gr .sch .schl>.s,html.gr .sch .ctile>.s{font-size:var(--t0);line-height:var(--l0)}
+html.gr .sch .ctile h3{font-size:var(--t2);line-height:var(--l2);font-weight:600}
+html.gr .focus-box .fh h2{font-size:var(--t4);line-height:var(--l4)}
+
+/* storia */
+html.gr .per h2,html.gr .per .t{letter-spacing:-.02em}
+
+/* chiusura */
+html.gr .next a{font-size:var(--t2);line-height:var(--l2);font-weight:600}
+html.gr .next a span{font-size:var(--t0)}
+html.gr .foot{grid-template-columns:repeat(4,var(--c3));gap:var(--g);font-size:var(--t0);line-height:var(--l0)}
+
+/* ---------- PROVA B: colonna di servizio a sinistra (2 colonne) per numeri ed etichette, contenuto da colonna 3 ---------- */
+html.gr-b .scr>.pin{grid-template-columns:var(--c2) var(--c4) var(--c6)}
+html.gr-b .scr>.pin>.txt,html.gr-b .scr>.pin>.tgl{grid-column:2}
+html.gr-b .scr>.pin>.trio,html.gr-b .scr>.pin>.vsr,html.gr-b .scr>.pin>.tgm{grid-column:3}
+html.gr-b .scr .txt article .kick,html.gr-b .tgl>.kick{position:absolute;left:calc(-1 * (var(--c2) + var(--g)));width:var(--c2);top:6px}
+html.gr-b .scr .txt article{padding-top:0}
+html.gr-b .scr .txt h2{font-size:var(--t5);line-height:var(--l5)}
+html.gr-b .tgl{position:relative}
+html.gr-b .mkh{display:grid;grid-template-columns:var(--c2) var(--c10,calc(10*var(--col) + 9*var(--g)));column-gap:var(--g);align-content:center}
+html.gr-b .mkh>.kick{grid-column:1;grid-row:1;align-self:start;margin-top:22px}
+html.gr-b .mkh>h1{grid-column:2;grid-row:1;font-size:var(--t7);line-height:var(--l7);letter-spacing:-.035em;max-width:none}
+html.gr-b .mkh>.mkn{grid-column:2;grid-template-columns:repeat(4,calc((100% - 3*var(--g))/4))}
+html.gr-b .mkr{grid-template-columns:var(--c2) calc(10*var(--col) + 9*var(--g))}
+html.gr-b .mkcs{grid-template-columns:repeat(5,var(--c2))}
+html.gr-b .mkc b{font-size:var(--t3);line-height:var(--l3)}
+html.gr-b .mkxh{grid-template-columns:var(--c2) var(--c6) var(--c4);}
+html.gr-b .mkxh::before{content:""}
+html.gr-b .mkr header h3{font-size:var(--t3);line-height:var(--l3)}
+html.gr-b .mkr header p.hw{font-size:var(--t1);line-height:var(--l1)}
+
+/* griglia visibile per le prove: ?mostra */
+html.gshow body::after{content:"";position:fixed;top:0;bottom:0;left:var(--m);right:var(--m);pointer-events:none;z-index:9999;
+ background:repeating-linear-gradient(90deg,rgba(255,0,60,.08) 0 var(--col),transparent var(--col) calc(var(--col) + var(--g))),repeating-linear-gradient(180deg,transparent 0 3px,rgba(0,120,255,.12) 3px 4px)}
