@@ -21,6 +21,10 @@ P.comp=()=>P.compData||(P.compData=Promise.all([P.get('competitor_prezzi.json'),
  return {dan,CO,ALL:[dan,...CO]}}));
 
 P.CL={mappa:'la mappa',ruota:'la ruota dei prezzi'};
+P.LOGO={danese:'danese-logo.svg',alessi:'sito/loghi/alessi.svg',seletti:'sito/loghi/seletti.svg',fornasetti:'sito/loghi/fornasetti.svg',dhs:'sito/loghi/dhs.svg',artek:'sito/loghi/artek.svg',vitra:'sito/loghi/vitra.svg',gufram:'sito/loghi/gufram.svg',ird:['sito/loghi/gufram.svg','sito/loghi/memphis.svg','sito/loghi/meritalia.svg']};
+P.logo=(id,name)=>{const L=P.LOGO[id];if(!L)return `<span class="wm">${P.esc(name)}</span>`;return Array.isArray(L)?`<span class="lgs">${L.map(u=>`<img src="${u}" alt="">`).join('')}</span>`:`<img class="lg1" src="${L}" alt="${P.esc(name)}">`};
+// anteprima grande di un prodotto (al posto del riquadro che segue il mouse)
+P.pvHTML=(i,brand)=>{const v=String(i.v||i.voti).split('').map(Number),im=P.pic(i);return `<div class="pvp">${im?`<img src="${P.esc(im)}" alt="" referrerpolicy="no-referrer">`:''}</div><p class="s" style="margin:10px 0 0">${P.esc(brand||'')}</p><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),i.cd||((i.g&&i.g.categoria)||[]).join(', ')].filter(Boolean).join(' · '))}${i.prezzo?' · '+P.eur(i.prezzo):''}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
 P.sec('analisi/competitor',{label:'Competitor',
  crumbs:sub=>{const out=[];if(sub[0])out.push([(P.BRAND&&P.BRAND[sub[0]])||sub[0],'analisi/competitor/'+sub[0]]);if(sub[1])out.push([P.CL[sub[1]]||sub[1],`analisi/competitor/${sub[0]}/${sub[1]}`]);if(sub[2])out.push(['confronta','']);return out},
  mount(el,sub){P.comp().then(C=>{this.C=C;P.BRAND=Object.fromEntries(C.ALL.map(a=>[a.id,a.name]));this.el=el;this.mode=null;this.update(sub);P.setCrumbs()})},
@@ -30,71 +34,76 @@ P.sec('analisi/competitor',{label:'Competitor',
   if(!sub[0]){this.sp.close();return}
   const was=this.sp.cur===sub[0];this.sp.open(sub[0]);if(was)this.inner()},
  inner(){const v=this.sub[1];if(v==='mappa'||v==='ruota')this.big(v);else this.scheda()},
- space(el){const{dan,CO}=this.C;
-  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Analisi','I competitor','Sette marchi votati con lo stesso metodo di Danese. Sotto ogni marchio il motivo della scelta; toccalo per entrare.')}<div class="sp brands"></div></div>${P.next('analisi/mercato','Mercato')}`;
+ space(el){const{CO}=this.C;
+  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Analisi','I competitor','Sette marchi votati con lo stesso metodo di Danese. Tocca un marchio per entrare.')}<div class="sp brands"></div></div>${P.next('analisi/mercato','Mercato')}`;
   const items=CO.map(a=>({key:a.id,title:a.name,sub:`${a.items.length} famiglie`,extra:`<p class="why">${P.esc(a.why)}</p>`,a}));
   this.sp=P.space(el.querySelector('.sp'),items,{cols:innerWidth<900?2:4,
-   face:(it,f)=>{f.classList.add('logo');f.innerHTML=`<span class="wm" style="--bc:${it.a.col}">${P.esc(it.a.name)}</span>`},
-   full:(it,fb)=>{this.fb=fb;this.a=it.a;this.inner()},
+   face:(it,f)=>{f.classList.add('logo');f.innerHTML=P.logo(it.a.id,it.a.name)},
+   full:(it,fb,box)=>{this.fb=fb;this.a=it.a;const h=box.querySelector('.fh h2');h.innerHTML=P.logo(it.a.id,it.a.name);h.classList.add('fhl');this.inner()},
    go:k=>P.go('analisi/competitor/'+k)})},
  st(x){const pr=x.items.map(i=>i.prezzo).filter(p=>p>0);return{n:x.items.length,c:P.count(x.items),cen:P.cent(x.items),med:P.med(pr),np:pr.length}},
  rings(a){const{dan}=this.C,dr=c=>dan.items.filter(i=>i.cd===c&&i.prezzo>0).map(i=>i.prezzo).sort((x,y)=>x-y);
   return [P.ring('tutto '+a.name,a.col,a.items,{bold:1,ref:dan.items.map(i=>i.prezzo).filter(p=>p>0).sort((x,y)=>x-y)}),...P.CATORD.map(c=>P.ring(c,P.catCol(c),a.items.filter(i=>i.cd===c),{ref:dr(c)}))]},
  scheda(){const a=this.a,{dan}=this.C,A=this.st(a),Dn=this.st(dan),fb=this.fb;
-  fb.innerHTML=`<div class="bhead"><p style="margin:0;font-size:13.5px;line-height:20px">${P.esc(a.desc)}<br><span class="s">Perché nel confronto: ${P.esc(a.why)}.</span></p>
-    <div class="mk" style="grid-template-columns:repeat(3,1fr);margin:0"><article><p class="big">${A.c}<span class="s">/49</span></p>caselle · Danese ${Dn.c}</article><article><p class="big">${P.eur(A.med)}</p>mediana · Danese ${P.eur(Dn.med)}</article><article><p class="big">${P.f1(A.cen[1])}</p>baricentro y · Danese ${P.f1(Dn.cen[1])}</article></div></div>
-   <div class="tiles"><a class="ctile" href="#/analisi/competitor/${a.id}/mappa"><h3>La mappa dei valori <span>apri →</span></h3><div class="tv tvd"></div><p class="s">${A.n} famiglie · ${A.c} caselle</p></a>
-    <a class="ctile" href="#/analisi/competitor/${a.id}/ruota"><h3>La ruota dei prezzi <span>apri →</span></h3><div class="tv wheel"></div><p class="s">${A.np} prezzi · filo nero: Danese nella stessa categoria</p></a></div>
-   <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra'].includes(a.id)?', in prima versione':''}</p>`;
+  fb.innerHTML=`<div class="sch"><aside class="schl"><p class="sd">${P.esc(a.desc)}</p><p class="sw"><span class="hl2">Perché lo confrontiamo:</span> ${P.esc(a.why)}.</p>
+    <dl class="sn"><div><dt>caselle occupate su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo d’ingresso mediano</dt><dd>${P.eur(A.med)}<span>Danese ${P.eur(Dn.med)}</span></dd></div><div><dt>baricentro: + verso utopica, − verso pratica</dt><dd>${P.f1(A.cen[1])}<span>Danese ${P.f1(Dn.cen[1])}</span></dd></div></dl>
+    <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra'].includes(a.id)?', in prima versione':''}</p></aside>
+   <a class="ctile" href="#/analisi/competitor/${a.id}/mappa"><h3>La mappa dei valori <span>apri ↗</span></h3><div class="tv tvd"></div><p class="s">${A.n} famiglie · colori per categoria</p></a>
+   <a class="ctile" href="#/analisi/competitor/${a.id}/ruota"><h3>La ruota dei prezzi <span>apri ↗</span></h3><div class="tv wheel"></div><p class="s">${A.np} prezzi · filo nero: Danese nella stessa categoria</p></a></div>`;
   P.wheel(fb.querySelector('.tv.wheel'),this.rings(a),{small:1,c1:a.name});P.dots(fb.querySelector('.tvd'),a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});
   P.$$('.ctile',fb).forEach(t=>t.addEventListener('click',()=>{P.flipRect=t.querySelector('.tv').getBoundingClientRect()}))},
- big(v){const a=this.a,fb=this.fb,{dan}=this.C;
-  fb.innerHTML=v==='mappa'?`<div class="bigv"><div class="bvbar"><div class="chips"><span class="s">colora per</span><button class="chip" data-g="categoria" type="button">categoria</button><button class="chip" data-g="designer" type="button">designer</button></div><a class="btn" href="#/analisi/competitor/${a.id}/mappa/confronta" style="text-decoration:none">confronta con gli altri marchi →</a></div>
-     <div class="pm" style="grid-template-columns:minmax(0,min(600px,calc(100vh - 260px))) 280px"><div class="mp"></div><aside class="side"><div class="st"></div><p class="s" style="margin:10px 0 4px;display:flex;gap:10px">tocca per accendere o spegnere <a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a></p><ul class="leg"></ul></aside></div></div>`
-   :`<div class="bigv"><div class="bvbar"><p class="s" style="margin:0">Passa su un anello o sul suo nome per i numeri, su una tacca per il prodotto. Tocca un anello per isolarlo.</p><a class="btn" href="#/analisi/competitor/${a.id}/ruota/confronta" style="text-decoration:none">confronta con gli altri marchi →</a></div><div class="bigw"><div class="wheel"></div><table class="wt sm"></table></div></div>`;
+ big(v){const a=this.a,fb=this.fb;
+  const cmpBtn=`<a class="btn" href="#/analisi/competitor/${a.id}/${v}/confronta" style="text-decoration:none">confronta con gli altri marchi →</a>`;
+  fb.innerHTML=v==='mappa'?`<div class="bigv bm"><div class="mp"></div><aside class="bs"><div class="bvbar"><div class="chips"><span class="s">colora per</span><button class="chip" data-g="categoria" type="button">categoria</button><button class="chip" data-g="designer" type="button">designer</button></div>${cmpBtn}</div>
+     <div class="pvi"><p class="pvh">Passa su un pallino: qui vedi il prodotto.</p></div><div class="st"></div><p class="s" style="margin:10px 0 4px;display:flex;gap:10px">tocca per accendere o spegnere <a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a></p><ul class="leg"></ul></aside></div>`
+   :`<div class="bigv bw"><div class="wheel"></div><aside class="bs"><div class="bvbar">${cmpBtn}</div><table class="wt sm"></table><p class="s" style="margin-top:10px">Passa su un anello per i numeri, su una tacca per il prodotto. Tocca un anello per isolarlo. Il filo nero è Danese nella stessa categoria.</p></aside></div>`;
   const bv=fb.querySelector('.bigv');
   if(P.flipRect&&!P.reduce){const r0=P.flipRect,r1=bv.getBoundingClientRect();bv.style.transformOrigin='0 0';bv.style.transform=`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`;bv.style.opacity=.3;bv.getBoundingClientRect();bv.style.transition='transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s';bv.style.transform='none';bv.style.opacity=1}
   P.flipRect=null;
   if(v==='ruota'){const R=this.rings(a),wd=fb.querySelector('.wheel'),tb=fb.querySelector('.wt');let on=null;const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
    P.wheel(wd,R,{c1:a.name,c2:'filo nero: Danese',onRing:sel,onItem:p=>P.open(p,a.name),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
-  let G='categoria';const off={categoria:new Set(),designer:new Set()},mp=fb.querySelector('.mp'),lg=fb.querySelector('.leg');
+  let G='categoria';const off={categoria:new Set(),designer:new Set()},mp=fb.querySelector('.mp'),lg=fb.querySelector('.leg'),pvi=fb.querySelector('.pvi'),BY=Object.fromEntries(a.items.map(i=>[i.n,i]));
+  mp.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])pvi.innerHTML=P.pvHTML(BY[t.dataset.n],a.name)});
+  mp.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.open(BY[t.dataset.n],a.name)});
   const gv=i=>G==='categoria'?[i.cd]:i.g.designer;
   const draw=()=>{P.$$('[data-g]',fb).forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===G));const vals={};a.items.forEach(i=>gv(i).forEach(v=>v&&(vals[v]=(vals[v]||0)+1)));
    const keys=Object.keys(vals).sort((x,y)=>G==='categoria'?P.CATORD.indexOf(x)-P.CATORD.indexOf(y):vals[y]-vals[x]),cm={};keys.forEach((k,j)=>cm[k]=G==='categoria'?P.catCol(k):(j<11?P.PAL[j+1]||P.PAL[0]:'#c4c4c4'));
    const O=off[G],on=i=>gv(i).some(v=>!O.has(v));
-   P.dots(mp,a.items,{col:i=>{const v=gv(i).find(v=>cm[v]&&!O.has(v));return v?cm[v]:'#c4c4c4'},brand:a.name});
-   P.$$('.pt',mp).forEach(p=>{const i=a.items.find(x=>x.n===p.dataset.n);p.classList.toggle('dim',!(i&&on(i)))});
+   P.dots(mp,a.items,{col:i=>{const v=gv(i).find(v=>cm[v]&&!O.has(v));return v?cm[v]:'#c4c4c4'},brand:a.name,nobind:true});setTimeout(()=>P.fit(mp),520);
+   P.$$('.pt',mp).forEach(p=>{const i=BY[p.dataset.n];p.classList.toggle('dim',!(i&&on(i)))});
    fb.querySelector('.st').innerHTML=P.stats(a.items.filter(on),a.name);
    lg.innerHTML=keys.slice(0,40).map(k=>`<li><button type="button" data-v="${P.esc(k)}" class="${O.has(k)?'off':''}"><i style="background:${cm[k]}"></i>${P.esc(k)}<span>${vals[k]}</span></button></li>`).join('')};
   fb.querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-g]');if(b){G=b.dataset.g;draw()}};
-  fb.querySelector('.side').onclick=e=>{const x=e.target.closest('[data-a]');if(x){e.preventDefault();const O=off[G];if(x.dataset.a==='all')O.clear();else P.$$('.leg [data-v]',fb).forEach(b=>O.add(b.dataset.v));draw();return}const b=e.target.closest('.leg button');if(b){const O=off[G];O.has(b.dataset.v)?O.delete(b.dataset.v):O.add(b.dataset.v);draw()}};
+  fb.querySelector('.bs').onclick=e=>{const x=e.target.closest('[data-a]');if(x){e.preventDefault();const O=off[G];if(x.dataset.a==='all')O.clear();else P.$$('.leg [data-v]',fb).forEach(b=>O.add(b.dataset.v));draw();return}const b=e.target.closest('.leg button');if(b){const O=off[G];O.has(b.dataset.v)?O.delete(b.dataset.v):O.add(b.dataset.v);draw()}};
   draw()},
  confronta(el,from,kind){const{ALL}=this.C,st=P.S('cmp',{on:null,from:null,cats:new Set(P.CATORD),view:'pallini'});
   if(st.from!==from||!st.on){st.on=new Set(['danese',from]);st.from=from}
   const isMap=kind==='mappa';
-  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Competitor',isMap?'Confronta le mappe':'Confronta le ruote dei prezzi',isMap?'Accendi e spegni i marchi e le categorie. Passa su un pallino per vedere il prodotto.':'Un anello per marchio. Passa su un anello per i numeri, su una tacca per il prodotto. Con una sola categoria accesa è la ruota del libro.',`<a class="chip" href="#/analisi/competitor/${from}/${isMap?'ruota':'mappa'}/confronta" style="text-decoration:none">passa a ${isMap?'le ruote':'le mappe'} →</a>`)}
-   <div class="cmp${isMap?'':' cw'}"><div class="ctl"><div><p class="s" style="margin:0 0 4px;display:flex;gap:8px">marchi <a href="#" id="ba">tutti</a><a href="#" id="bn">solo Danese</a></p><div class="chips" id="cb">${ALL.map(a=>`<button class="chip" type="button" data-b="${a.id}"><i style="background:${a.col}"></i>${P.esc(a.name)}<span class="s" style="margin-left:auto" data-nb="${a.id}"></span></button>`).join('')}</div></div>
-    <div><p class="s" style="margin:0 0 4px;display:flex;gap:8px">categorie <a href="#" id="ca">tutte</a></p><div class="chips" id="cc">${P.CATORD.map(c=>`<button class="chip" type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c)}</button>`).join('')}</div></div>
-    ${isMap?`<div><p class="s" style="margin:0 0 4px">vista</p><div class="chips" id="cv">${['pallini','macchie','baricentri'].map(v=>`<button class="chip" type="button" data-v="${v}">${v}</button>`).join('')}</div></div>`:'<table class="wt sm" id="ct"></table>'}</div>
-    <div><p class="s" id="cnote" style="margin:0 0 6px;min-height:17px"></p><div class="cmap" id="cm"></div></div></div></div>`;
-  const cm=el.querySelector('#cm');
+  el.innerHTML=`<div class="wrap cfr${isMap?'':' cfrw'}"><div class="cxl"><p class="kick">2.6 · Competitor</p><h1 class="cxt">${isMap?'Confronta le mappe':'Confronta i prezzi'}</h1>
+    <p class="cxh">marchi <a href="#" id="ba">tutti</a> <a href="#" id="bn">solo Danese</a></p><div class="lgrid" id="cb">${ALL.map(a=>`<button type="button" class="lbt" data-b="${a.id}" title="${P.esc(a.name)}" style="--bc:${a.col}">${P.logo(a.id,a.name)}<span class="nb" data-nb="${a.id}"></span></button>`).join('')}</div>
+    <p class="cxh">categorie <a href="#" id="ca">tutte</a></p><div class="chips" id="cc">${P.CATORD.map(c=>`<button class="chip" type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c)}</button>`).join('')}</div>
+    ${isMap?`<p class="cxh">vista</p><div class="chips" id="cv">${['pallini','macchie','baricentri'].map(v=>`<button class="chip" type="button" data-v="${v}">${v}</button>`).join('')}</div>`:''}
+    <a class="chip" href="#/analisi/competitor/${from}/${isMap?'ruota':'mappa'}/confronta" style="text-decoration:none;margin-top:6px;align-self:flex-start">passa a ${isMap?'i prezzi':'le mappe'} →</a></div>
+   <div class="cmap" id="cm"></div>
+   <aside class="cxr"><p class="s" id="cnote" style="margin:0 0 8px"></p>${isMap?'<div class="pvi"><p class="pvh">Passa su un pallino: qui vedi il prodotto. Cliccalo per la scheda.</p></div>':'<table class="wt sm" id="ct"></table><p class="s" style="margin-top:10px">Un anello per marchio. Con una sola categoria accesa è la ruota del libro.</p>'}</aside></div>`;
+  const cm=el.querySelector('#cm'),pvi=el.querySelector('.pvi');
   const draw=()=>{P.$$('#cb [data-b]',el).forEach(b=>b.setAttribute('aria-pressed',st.on.has(b.dataset.b)));P.$$('#cc [data-c]',el).forEach(b=>b.setAttribute('aria-pressed',st.cats.has(b.dataset.c)));P.$$('#cv [data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
    const sets=ALL.filter(a=>st.on.has(a.id)).map(a=>({id:a.id,name:a.name,col:a.col,items:a.items.filter(i=>st.cats.has(i.cd))}));
    ALL.forEach(a=>{const s=el.querySelector(`[data-nb="${a.id}"]`);if(s)s.textContent=a.items.filter(i=>st.cats.has(i.cd)).length});
    if(!isMap){const R=sets.sort((x,y)=>(y.id==='danese')-(x.id==='danese')).map(s=>P.ring(s.name,s.col,s.items,{bold:s.id==='danese'}));
     cm.innerHTML='<div class="wheel"></div>';const wd=cm.querySelector('.wheel'),tb=el.querySelector('#ct');let k0=null;const sel=k=>{k0=k0===k?null:k;P.dimRings(wd,k0);P.wtable(tb,R,k0)};
     P.wheel(wd,R,{c1:st.cats.size===8?'tutte le categorie':st.cats.size===1?[...st.cats][0]:st.cats.size+' categorie',c2:'prezzo d’ingresso',onRing:sel,onItem:p=>P.open(p,(ALL.find(a=>a.id===(p.brand||'danese'))||{}).name),hover:1,sel:()=>k0,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
-   if(st.view!=='pallini')el.querySelector('#cnote').innerHTML='';
+   const note=el.querySelector('#cnote');note.innerHTML=st.view==='pallini'?(sets.length===1?'un solo marchio acceso: colori per <b>categoria</b>':'più marchi accesi: colori per <b>marchio</b>'):st.view==='macchie'?'macchie: dove si addensano i prodotti di ogni marchio; Danese è il contorno nero':'baricentri: il punto medio di ogni marchio';
    if(st.view==='macchie'){cm.innerHTML=P.blob(sets.map(s=>s.id==='danese'?{...s,line:1,col:'#000'}:s),{size:600,fs:13,lw:2.2});return}
    const S=600,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
    if(st.view==='baricentri'){sets.forEach(t=>{if(!t.items.length)return;const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;s+=`<g stroke="${t.col}" stroke-width="2.4"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g><text x="${X+12}" y="${Y-11}" font-size="13" font-weight="700" fill="${t.col}" font-family="Archivo,sans-serif">${P.esc(t.name)}</text>`});cm.innerHTML=s+'</svg>';return}
-   const one=sets.length===1;el.querySelector('#cnote').innerHTML=one?'un solo marchio acceso: i pallini sono colorati per <b>categoria</b>':'più marchi accesi: i pallini sono colorati per <b>marchio</b>';
+   const one=sets.length===1;
    const cells={};sets.forEach(t=>t.items.forEach(i=>{const k=P.xy(i.v).join(',');(cells[k]=cells[k]||[]).push([t,i])}));const mx=Math.max(1,...Object.values(cells).map(L=>L.length)),k=Math.ceil(Math.sqrt(mx*1.1)),r=Math.max(1.6,Math.min(7,c*.88/k/2-.5));
    for(const key in cells){const[x,y]=key.split(',').map(Number),L=cells[key],kk=Math.ceil(Math.sqrt(L.length)),x0=pad+(x+3)*c+c/2-(kk-1)*(r*2+1)/2,y0=pad+(3-y)*c+c/2-(Math.ceil(L.length/kk)-1)*(r*2+1)/2;
     L.forEach(([t,i],j)=>{s+=`<circle class="cp" cx="${(x0+(j%kk)*(r*2+1)).toFixed(1)}" cy="${(y0+Math.floor(j/kk)*(r*2+1)).toFixed(1)}" r="${r.toFixed(2)}" fill="${one?P.catCol(i.cd):t.col}" data-t="${t.id}" data-i="${P.esc(i.n)}"/>`})}
    cm.innerHTML=s+'</svg>'};
-  cm.addEventListener('pointermove',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t),i=a.items.find(x=>x.n===t.dataset.i);P.tip(e,P.itemTip(i)+`<br><span style="color:#bbb">${P.esc(a.name)} · ${P.esc(i.cd||'')} · ${P.quad(i.v)}</span>`)}else if(isMap)P.untip()});
-  cm.addEventListener('click',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t);P.open(a.items.find(x=>x.n===t.dataset.i),a.name)}});
+  if(isMap){cm.addEventListener('pointerover',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t),i=a.items.find(x=>x.n===t.dataset.i);pvi.innerHTML=P.pvHTML(i,a.name)}});
+   cm.addEventListener('click',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t);P.open(a.items.find(x=>x.n===t.dataset.i),a.name)}})}
   el.querySelector('#cb').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;st.on.has(b.dataset.b)?st.on.delete(b.dataset.b):st.on.add(b.dataset.b);draw()};
   el.querySelector('#ba').onclick=e=>{e.preventDefault();st.on=new Set(ALL.map(a=>a.id));draw()};el.querySelector('#bn').onclick=e=>{e.preventDefault();st.on=new Set(['danese']);draw()};
   el.querySelector('#cc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(st.cats.size===8){st.cats=new Set([c])}else st.cats.has(c)?st.cats.delete(c):st.cats.add(c);if(!st.cats.size)st.cats=new Set(P.CATORD);draw()};

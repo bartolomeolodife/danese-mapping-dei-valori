@@ -23,37 +23,36 @@ P.FOUR=[['missione','utopica + critica','Bambù','Vasi nati da una ricerca sulla
 P.sqsvg=(a,b,c,d,col)=>{const F='font-family="Archivo,Helvetica,sans-serif"',T=(x,y,t,cl)=>`<text x="${x}" y="${y}" ${F} font-size="30" font-weight="700" text-anchor="middle" fill="${cl||'#000'}">${t}</text>`,R=(x,y,t)=>`<text x="${x}" y="${y}" ${F} font-size="19" fill="#777" text-anchor="middle">${t}</text>`;
  return `<svg viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff"/><line x1="130" y1="170" x2="470" y2="170" stroke="#000" stroke-width="3"/><line x1="130" y1="430" x2="470" y2="430" stroke="#000" stroke-width="1.5" stroke-dasharray="8 6"/><line x1="130" y1="170" x2="470" y2="430" stroke="#aaa" stroke-width="2"/><line x1="470" y1="170" x2="130" y2="430" stroke="#aaa" stroke-width="2"/><line x1="130" y1="170" x2="130" y2="430" stroke="#000" stroke-width="1.5"/><line x1="470" y1="170" x2="470" y2="430" stroke="#000" stroke-width="1.5"/>${[[130,170],[470,170],[130,430],[470,430]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/>`).join('')}${T(130,130,a,col&&col[0])+T(470,130,b,col&&col[1])+T(130,486,c,col&&col[2])+T(470,486,d,col&&col[3])+R(300,156,'contrarietà')+R(300,295,'contraddizione')+R(300,462,'subcontrarietà')}</svg>`};
 P.sec('analisi/metodo',{label:'Il metodo',
- mount(el){const four=P.FOUR.map(q=>P.BY[q[2]]),S0=P.S('metodo2',{k:0});
+ mount(el){const four=P.FOUR.map(q=>P.BY[q[2]]);
   const STEPS=[
-   ['Dal tipo al valore','<p>Le tavole tipologiche dicono di che cosa è fatto un oggetto e come si usa. Non dicono perché lo si sceglie, né che cosa propone il catalogo nel suo insieme.</p><p>Per questo abbiamo preso in prestito uno strumento della semiotica, costruito in tre passaggi. <b>Tocca un quadrato</b> o scorri.</p>'],
-   ['Greimas · 1966','<p>Il quadrato semiotico: un concetto si definisce per opposizioni. Due termini <b>contrari</b> (S1, S2) generano le loro <b>contraddizioni</b> (non-S1, non-S2). È la struttura elementare del significato.</p>'],
-   ['Floch · 1990','<p>Floch applica il quadrato al consumo. I contrari sono i valori <b class="p">pratici</b> (l’uso) e <b class="u">utopici</b> (l’identità, il senso). Le loro negazioni sono la valorizzazione <b class="l">ludica</b> (il piacere, la gratuità) e <b class="c">critica</b> (il calcolo, l’ingegno, l’economia di mezzi).</p>'],
-   ['Semprini · 1992','<p>Semprini apre il quadrato in una mappa continua: utopica contro pratica in verticale, critica contro ludica in orizzontale. Ogni prodotto diventa un punto; i quattro quadranti sono quattro modi di dare valore: <b>missione, progetto, informazione, euforia</b>.</p>'],
-   ['Perché la usiamo','<p>Ci serve una misura comune per 180 oggetti molto diversi. Sulla mappa si vede che cosa propone Danese, dove è forte e dove è vuota, come è cambiata nel tempo e come si confronta con gli altri marchi.</p><p>A differenza di Floch, la mappa è graduale: un oggetto può essere un po’ pratico e molto ludico.</p>'],
-   ['Quattro prodotti, quattro quadranti',`<ul class="q4">${P.FOUR.map(([q,v,n,t])=>`<li><b>${q}</b> <span class="s">${v}</span><br>${n}, ${P.esc(P.des(P.BY[n]))}: ${t}</li>`).join('')}</ul>`],
-   ['Come diamo i voti','<p>Per ogni famiglia quattro voti da 0 a 3, guardando foto, prodotto, prezzo, costruzione e scheda ufficiale. La posizione si ottiene per differenza: <b>x = ludica − critica</b>, <b>y = utopica − pratica</b>.</p><p>Scorri ancora per provarci tu.</p>']];
-  el.innerHTML=`<div class="wrap" style="padding-bottom:12px">${P.hd('2.1 · Analisi','Il metodo','')}</div>
-   <section class="stp"><div class="pin"><div class="txt">${STEPS.map(([t,p],k)=>`<article data-k="${k}"><p class="kick">${k+1} / ${STEPS.length}</p><h2>${t}</h2>${p}</article>`).join('')}</div>
+   ['Dal tipo al valore','<p>Le tavole tipologiche dicono <mark>di che cosa è fatto</mark> un oggetto e <mark>come si usa</mark>.</p><p class="big2">Non dicono <mark>perché lo scegliamo</mark>.</p><p>Per capirlo prendiamo in prestito uno strumento della semiotica, costruito in tre passaggi.</p>'],
+   ['Greimas, 1966','<p>Un significato nasce da <mark>opposizioni</mark>.</p><p>Due termini contrari, S1 e S2, e le loro negazioni: è il <mark>quadrato semiotico</mark>, la struttura più semplice del senso.</p>'],
+   ['Floch, 1990','<p>Floch porta il quadrato nei consumi.</p><p>Da una parte il valore <mark class="p">pratico</mark>: l’uso. Dall’altra quello <mark class="u">utopico</mark>: il senso, chi siamo.</p><p>Le loro negazioni sono il valore <mark class="l">ludico</mark>, il piacere, e quello <mark class="c">critico</mark>, l’ingegno e l’economia di mezzi.</p>'],
+   ['Semprini, 1992','<p>Semprini apre il quadrato in una <mark>mappa</mark>: ogni oggetto diventa un punto.</p><p>I quattro angoli sono quattro modi di dare valore: <mark>missione, progetto, informazione, euforia</mark>.</p>'],
+   ['Perché la usiamo','<p>Ci serve <mark>una misura comune</mark> per 180 oggetti diversissimi.</p><p>Sulla mappa si vede dove Danese è forte, <mark>dove è vuota</mark>, come è cambiata nel tempo e come sta rispetto agli altri marchi.</p>'],
+   ['Quattro oggetti, quattro angoli',`<ul class="q4">${P.FOUR.map(([q,v,n,t])=>`<li><mark>${q}</mark> <span class="s">${v}</span><br><b>${n}</b><span class="dsc">, ${P.esc(P.des(P.BY[n]))}: ${t}</span></li>`).join('')}</ul>`],
+   ['Come diamo i voti','<p>Ogni famiglia riceve <mark>quattro voti da 0 a 3</mark>, guardando foto, prezzo, costruzione e scheda ufficiale.</p><p>La posizione è una differenza: <mark>x = ludica − critica</mark>, <mark>y = utopica − pratica</mark>.</p><p class="s">Più giù puoi provarci tu.</p>']];
+  el.innerHTML=`<section class="scr met"><div class="pin"><div class="txt">${STEPS.map(([t,p],k)=>`<article data-k="${k}"><p class="kick">2.1 · Il metodo · ${k+1}/${STEPS.length}</p><h2>${t}</h2>${p}</article>`).join('')}</div>
     <div class="trio"><button class="sqd g" type="button" data-go="1">${P.sqsvg('S1','S2','non-S2','non-S1')}<span class="lbl">Greimas<span>1966</span></span></button><button class="sqd f" type="button" data-go="2">${P.sqsvg('pratica','utopica','critica','ludica',['var(--pratica)','var(--utopica)','var(--critica)','var(--ludica)'])}<span class="lbl">Floch<span>1990</span></span></button><div class="sqd semp" data-go="3" role="button" tabindex="0"><div class="sq"></div><span class="lbl">Semprini<span>1992</span></span></div></div>
-    <nav class="dots" aria-label="passi">${STEPS.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${s[0]}"></button>`).join('')}</nav>${P.arrow()}</div></section>
-   <section class="wrap" id="prova"><h2 style="margin:0 0 4px;font-size:22px">Prova tu</h2><p class="s" style="margin:0 0 14px">Scegli un prodotto, poi sposta i voti: il punto si muove sulla mappa.</p>
-    <div class="prova"><div><div class="chips" id="pp"></div><div class="sl" id="sl" style="margin-top:14px"></div><p id="calc" style="font-size:13px;line-height:19px;margin:12px 0 0"></p><button class="chip" id="scl" type="button" style="margin-top:12px">che cosa vuol dire 0, 1, 2, 3</button><div id="scales"></div></div><div id="pm" style="position:relative"></div></div></section>
+    <nav class="prog" aria-label="passi">${STEPS.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${s[0]}"><span>${s[0]}</span></button>`).join('')}</nav>${P.arrow()}</div></section>
+   <section class="wrap" id="prova"><h2 class="h2b">Prova tu</h2><p class="lead">Scegli un prodotto, poi sposta i voti: il punto si muove sulla mappa.</p>
+    <div class="prova"><div><div class="chips" id="pp"></div><div class="sl" id="sl" style="margin-top:14px"></div><p id="calc" style="font-size:15px;line-height:22px;margin:14px 0 0"></p><button class="chip" id="scl" type="button" style="margin-top:12px">che cosa vuol dire 0, 1, 2, 3</button><div id="scales"></div></div><div id="pm" style="position:relative"></div></div></section>
    ${P.next('analisi/taglio','Il taglio del 2017')}`;
-  const sec=el.querySelector('.stp'),trio=el.querySelector('.trio'),[g,f,s]=P.$$('.sqd',trio),semp=s.querySelector('.sq');P.photos(semp,four);
-  const imgs=P.$$('img',semp),arts=P.$$('.txt article',el),dots=P.$$('.dots button',el);
-  const place=k=>{S0.k=k;arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.arrow').style.opacity=k>=STEPS.length-1?.25:1;
-   const W=trio.clientWidth,H=trio.clientHeight,B=Math.min(W*.92,H*.92),sm=Math.min(W*.4,H*.46),small=Math.min(W*.24,H*.3),bg='blur(4px)';
+  const sec=el.querySelector('.scr'),trio=el.querySelector('.trio'),[g,f,s]=P.$$('.sqd',trio),semp=s.querySelector('.sq');P.photos(semp,four);
+  const imgs=P.$$('img',semp),arts=P.$$('.txt article',el),dots=P.$$('.prog button',el);
+  const place=k=>{arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.arrow').style.opacity=k?0:1;
+   const W=trio.clientWidth,H=trio.clientHeight,B=Math.min(W*.96,H*.94),sm=Math.min(W*.42,H*.48),small=Math.min(W*.22,H*.28),bg='blur(4px)';
    const set=(e,l,t,w,tf,fl,op)=>{Object.assign(e.style,{left:l+'px',top:t+'px',width:w+'px',transform:tf||'none',filter:fl||'none',opacity:op==null?1:op});e.classList.toggle('front',!fl&&k>0)};
-   if(k===0){set(g,W*.02,H*.04,sm,'rotateY(16deg) translateZ(-60px)');set(f,W*.52,0,sm,'rotateY(-14deg) translateZ(-30px)');set(s,W*.27,H*.47,sm,'rotateX(10deg) translateZ(-90px)')}
-   else if(k===1){set(g,(W-B*.86)/2,H*.04,B*.86);set(f,W*.8,H*.02,small,'translateZ(-200px)',bg,.4);set(s,W*.8,H*.64,small,'translateZ(-260px)',bg,.4)}
-   else if(k===2){set(f,(W-B*.86)/2,H*.04,B*.86);set(g,-small*.4,H*.02,small,'translateZ(-200px)',bg,.4);set(s,W*.8,H*.64,small,'translateZ(-260px)',bg,.4)}
-   else{set(s,(W-B)/2,(H-B)/2,B);set(g,-small*.6,H*.02,small,'translateZ(-300px)',bg,.18);set(f,W-small*.4,H*.02,small,'translateZ(-300px)',bg,.18)}
+   if(k===0){set(g,W*.02,H*.04,sm,'rotateY(16deg) translateZ(-60px)');set(f,W*.54,0,sm,'rotateY(-14deg) translateZ(-30px)');set(s,W*.28,H*.47,sm,'rotateX(10deg) translateZ(-90px)')}
+   else if(k===1){set(g,(W-B*.86)/2,H*.04,B*.86);set(f,W*.82,H*.02,small,'translateZ(-200px)',bg,.35);set(s,W*.82,H*.64,small,'translateZ(-260px)',bg,.35)}
+   else if(k===2){set(f,(W-B*.86)/2,H*.04,B*.86);set(g,-small*.4,H*.02,small,'translateZ(-200px)',bg,.35);set(s,W*.82,H*.64,small,'translateZ(-260px)',bg,.35)}
+   else{set(s,(W-B)/2,(H-B)/2,B);set(g,-small*.6,H*.02,small,'translateZ(-300px)',bg,.15);set(f,W-small*.4,H*.02,small,'translateZ(-300px)',bg,.15)}
    imgs.forEach(im=>{const on=k>=5;im.style.transition='transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s';im.style.opacity=on?1:0;im.style.transform=on?'none':'translateY(-70px) scale(.5)'});
    P.$$('.q',semp).forEach(q=>{q.style.fontWeight=k===3||k===4?'800':'';q.style.color=k===3||k===4?'#000':''})};
-  this.stp=P.stepper(sec,STEPS.length,place,S0.k);
-  trio.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){this.stp.align();this.stp.set(+b.dataset.go)}});
-  el.querySelector('.dots').onclick=e=>{const b=e.target.closest('button');if(b){this.stp.align();this.stp.set(+b.dataset.k)}};
-  el.querySelector('.arrow').onclick=()=>{const k=this.stp.k;if(k<STEPS.length-1){this.stp.align();this.stp.set(k+1)}else el.querySelector('#prova').scrollIntoView({behavior:'smooth'})};
+  this.stp=P.scrub(sec,STEPS.length,place);
+  trio.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)this.stp.go(+b.dataset.go)});
+  el.querySelector('.prog').onclick=e=>{const b=e.target.closest('button');if(b)this.stp.go(+b.dataset.k)};
+  el.querySelector('.arrow').onclick=()=>this.stp.go(1);
   this.onR=()=>place(this.stp.k);addEventListener('resize',this.onR);
   // prova tu
   const EX=['16 Animali','Bambù','Timor','Ponza','Ovio','Koro','Putrella'].map(n=>P.BY[n]).filter(Boolean),st=P.S('metodo',{n:'16 Animali',v:null});
@@ -76,54 +75,60 @@ P.sec('analisi/metodo',{label:'Il metodo',
 P.sec('analisi/taglio',{label:'Il taglio del 2017',
  mount(el){const D=P.D,A=D.filter(i=>(i.g.epoca||[]).includes('Dal 2017')),K=D.filter(i=>!A.includes(i)),T=P.B.find(b=>b.id==='danese_fc').items,PRE=[...K,...T],NOW=[...K,...A];
   const ALL=[...K.map(i=>[i,'k']),...T.map(i=>[i,'t']),...A.map(i=>[i,'a'])],cat=i=>(i.g.categoria||[])[0];
-  const lamp=T.filter(i=>cat(i)==='Lampade').length,low=T.filter(i=>P.xy(i.v)[1]<0).length,f=n=>P.f1(n);
-  const S=[['2016 · prima',`${PRE.length} famiglie: le ${K.length} rimaste oggi più le ${T.length} che usciranno. Il catalogo della fase 2010–2016, molto esteso.`,PRE,{t:''}],
-   ['2017 · il taglio',`Escono ${T.length} famiglie: ${lamp} sono lampade, che passano ad Artemide, e ${low} su ${T.length} stavano nella metà bassa, quella pratica.`,K,{t:'cut'}],
-   ['2017–2026 · le aggiunte',`Entrano ${A.length} famiglie con Gilad e poi con Iacchetti: più vicine al centro e più in alto di quelle tolte.`,NOW,{t:'off',a:'new'}],
-   ['2026 · oggi',`${NOW.length} famiglie. Il baricentro è salito da y = ${f(P.cent(PRE)[1])} a y = ${f(P.cent(NOW)[1])}: meno oggetti pratici, più oggetti che raccontano.`,NOW,{t:'off'}]];
-  const st=P.S('taglio',{k:0,col:'',w:'p'});
-  el.innerHTML=`<div class="wrap">${P.hd('2.2 · Analisi','Perché Gilad ha tagliato metà del catalogo?','Nel 2017 Ron Gilad, nuovo direttore artistico, toglie gran parte del catalogo «senza toccare le icone». È la domanda da cui siamo partiti: che cosa cambia nell’azienda, guardata con la mappa dei valori? Sposta il cursore.')}
-   <div class="gm"><div><div class="range"><input type="range" min="0" max="3" step="1" value="${st.k}" aria-label="anno"><div class="ticks">${S.map((s,k)=>`<span data-k="${k}">${s[0].split(' · ')[0]}</span>`).join('')}</div></div>
-    <div class="chips" style="margin:0 0 10px"><button class="chip" id="play" type="button">▶ riproduci</button><span class="s" style="margin-left:10px">vista</span><button class="chip" data-w="p" type="button">pallini</button><button class="chip" data-w="m" type="button">macchie</button><span class="s cc" style="margin-left:10px">colore</span><button class="chip cc" data-c="" type="button">uno</button><button class="chip cc" data-c="cat" type="button">per categoria</button></div>
-    <div class="mp"></div></div><aside class="side"><div id="sd"></div><div id="kg" class="s"></div></aside></div>
-   <p class="s" style="margin-top:16px;max-width:80ch"><span class="rl">R</span>Catalogo di prima: sito Danese 2015–2016 su web.archive.org. Citazione: Artribune, 6/4/2017 (Gilad parla dell’80% del catalogo, probabilmente contando articoli e varianti; noi contiamo famiglie). <span class="rl">L</span>Le aggiunte sommano Gilad (2017–2018) e Iacchetti (dal 2019); i voti delle famiglie tolte sono in prima versione.</p></div>
+  const lamp=T.filter(i=>cat(i)==='Lampade').length,low=T.filter(i=>P.xy(i.v)[1]<0).length,f=n=>P.f1(n),c0=P.cent(PRE),c3=P.cent(NOW);
+  const S=[['2016 · prima',String(PRE.length),'famiglie in catalogo',`Il catalogo della fase 2010–2016 era <mark>molto esteso</mark>: le ${K.length} famiglie rimaste oggi più le ${T.length} che usciranno.`,PRE],
+   ['2017 · il taglio','−'+T.length,'famiglie tolte',`Ron Gilad toglie gran parte del catalogo «senza toccare le icone». <mark>${lamp} sono lampade</mark>, che passano ad Artemide, e <mark>${low} su ${T.length}</mark> stavano nella metà bassa, quella pratica.`,K],
+   ['2017–2026 · le aggiunte','+'+A.length,'famiglie nuove',`Con Gilad e poi con Iacchetti entrano oggetti <mark>più vicini al centro</mark> e <mark>più in alto</mark> di quelli tolti.`,NOW],
+   ['2026 · oggi',String(NOW.length),'famiglie',`Il baricentro sale da y = ${f(c0[1])} a y = ${f(c3[1])}: <mark>meno oggetti pratici, più oggetti che raccontano</mark>.`,NOW]];
+  const st=P.S('taglio',{w:'p'});
+  el.innerHTML=`<section class="scr tg"><div class="pin"><div class="tgl"><p class="kick">2.2 · Analisi · scorri per vedere il taglio ↓</p><h1 class="tgq">Perché Gilad ha tagliato metà del catalogo?</h1>
+     <div class="txt">${S.map(([t,n,u,tx],k)=>`<article data-k="${k}"><p class="tgy">${t}</p><p class="tgn">${n}<span>${u}</span></p><p>${tx}</p></article>`).join('')}</div>
+     <div class="tgs" id="sd"></div></div>
+    <div class="tgm"><div class="mp"></div><div class="tgw"><button class="chip" data-w="p" type="button">pallini</button><button class="chip" data-w="m" type="button">macchie</button></div><p class="s tgk" id="kg"></p></div>
+    <nav class="prog" aria-label="passi">${S.map((s,k)=>`<button type="button" data-k="${k}"><span>${s[0].split(' · ')[0]}</span></button>`).join('')}</nav>${P.arrow()}</div></section>
+   <div class="wrap"><p class="s" style="max-width:80ch"><span class="rl">R</span>Catalogo di prima: sito Danese 2015–2016 su web.archive.org. Citazione: Artribune, 6/4/2017 (Gilad parla dell’80% del catalogo, probabilmente contando articoli e varianti; noi contiamo famiglie). <span class="rl">L</span>Le aggiunte sommano Gilad (2017–2018) e Iacchetti (dal 2019); i voti delle famiglie tolte sono in prima versione.</p></div>
    ${P.next('analisi/prodotti','Prodotti Danese')}`;
   const m=el.querySelector('.mp');m.classList.add('sq');const cells={};ALL.forEach(([i],j)=>{const k=P.xy(i.v).join(',');(cells[k]=cells[k]||[]).push(j)});
   let h='<div class="grid">';for(let y=3;y>=-3;y--)for(let x=-3;x<=3;x++)h+=`<div class="cell dc">${(cells[x+','+y]||[]).map(j=>`<span class="pt" data-j="${j}" data-s="${ALL[j][1]}"></span>`).join('')}</div>`;
-  m.innerHTML=h+'</div><div class="blobs"></div>'+P.axes()+'<div class="cx" id="c0" style="--cc:#aaa"><i></i></div><div class="cx" id="c1"><i></i></div>';m.dataset.maxn=Math.max(...Object.values(cells).map(L=>L.length));P.fit(m);
-  const pts=P.$$('.pt',m);
+  m.innerHTML=h+'</div><div class="blobs"></div>'+P.axes()+'<svg class="tga" viewBox="0 0 700 700" preserveAspectRatio="none"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0442a"/></marker></defs><line id="al" stroke="#e0442a" stroke-width="4" marker-end="url(#ah)"/></svg><div class="cx" id="c0" style="--cc:#aaa"><i></i></div><div class="cx" id="c1"><i></i></div>';m.dataset.maxn=Math.max(...Object.values(cells).map(L=>L.length));
+  const pts=P.$$('.pt',m);setTimeout(()=>P.fit(m),60);
   m.addEventListener('pointerover',e=>{const t=e.target.closest('.pt');if(t){const[i,s]=ALL[+t.dataset.j];P.tip(e,P.itemTip(i)+(s==='t'?'<br>tolta nel 2017':s==='a'?'<br>arrivata dal 2017':''))}});m.addEventListener('pointerout',P.untip);
   m.addEventListener('click',e=>{const t=e.target.closest('.pt');if(t){const[i,s]=ALL[+t.dataset.j];P.open(i,s==='t'?'Danese, fuori catalogo dal 2017':'Danese Milano')}});
-  const pos=(c,L)=>{const[x,y]=P.cent(L);c.style.left=(x+3.5)/7*100+'%';c.style.top=(3.5-y)/7*100+'%'};
-  const go=k=>{st.k=k;el.querySelector('input[type=range]').value=k;P.$$('.ticks span',el).forEach(s=>s.style.fontWeight=+s.dataset.k===k?'800':'');P.$$('.chips [data-c]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.col));
-   const[t,tx,L,cls]=S[k];pts.forEach(p=>{const[i,s]=ALL[+p.dataset.j],c=s==='k'?'':s==='t'?(cls.t||''):(k<2?'off':(cls.a||''));p.className='pt'+(c?' '+c:'');const col=s==='t'?'#9a9a9a':st.col?P.catCol(cat(i)):'#1b1b1b';p.style.background=col;p.style.setProperty('--c','#9a9a9a')});
-   m.classList.toggle('mac',st.w==='m');P.$$('[data-w]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.w));P.$$('.cc',el).forEach(b=>b.style.display=st.w==='m'?'none':'');
+  const pos=(c,L)=>{const[x,y]=P.cent(L);c.style.left=(x+3.5)/7*100+'%';c.style.top=(3.5-y)/7*100+'%';return[(x+3.5)*100,(3.5-y)*100]};
+  const arts=P.$$('.tg .txt article',el),dots=P.$$('.tg .prog button',el);
+  const go=k=>{this.k=k;arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.arrow').style.opacity=k?0:1;
+   const L=S[k][4];pts.forEach(p=>{const[i,s]=ALL[+p.dataset.j];let c='';if(s==='t')c=k===0?'':k===1?'cut':'off';if(s==='a')c=k<2?'off':k===2?'new':'';p.className='pt'+(c?' '+c:'');p.style.background=s==='t'?(k===0?'#1b1b1b':'#9a9a9a'):s==='a'?(k===2?'#2747c4':'#1b1b1b'):'#1b1b1b'});
+   m.classList.toggle('mac',st.w==='m');P.$$('[data-w]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.w));
    const F=[1,4,12],LN=[1,5];const BL=[[{items:PRE,col:'#1b1b1b',th:F}],[{items:T,col:'#9a9a9a',th:F},{items:K,col:'#000',line:1,th:LN}],[{items:A,col:'#2747c4',th:[1,3]},{items:K,col:'#000',line:1,th:LN}],[{items:NOW,col:'#1b1b1b',th:F},{items:PRE,col:'#9a9a9a',line:1,th:[1],dash:1}]];
    m.querySelector('.blobs').innerHTML=st.w==='m'?P.blob(BL[k],{size:600,pad:0,labels:false,lw:2,sigma:.42}):'';
-   pos(el.querySelector('#c0'),PRE);pos(el.querySelector('#c1'),L);el.querySelector('#c0').style.opacity=k?1:0;
-   el.querySelector('#sd').innerHTML=`<p class="kick">${k+1} di 4</p><h3>${t}</h3><p>${tx}</p>${P.stats(L)}`;
-   el.querySelector('#kg').innerHTML=(st.w==='m'?(['nero: il catalogo, più scuro dove ci sono più famiglie','grigio: le tolte · contorno nero: le rimaste','blu: le aggiunte · contorno nero: le rimaste','nero: oggi · tratteggio grigio: prima del 2017'][k]+' · '):(k===1?'○ grigio: tolte nel 2017 · ':'')+(k===2?'◉ arrivate dal 2017 · ':''))+'<span style="color:#e0442a">⌖</span> baricentro'+(k?' · <span style="color:#aaa">⌖</span> prima':'')+(st.col?`<div style="margin-top:8px">${P.CATORD.map(c=>`<span style="display:inline-flex;align-items:center;gap:4px;margin:0 8px 3px 0"><i style="width:8px;height:8px;border-radius:50%;background:${P.catCol(c)}"></i>${c}</span>`).join('')}</div>`:'')};
-  el.querySelector('input[type=range]').oninput=e=>{stop();go(+e.target.value)};
-  el.querySelector('.ticks').onclick=e=>{const s=e.target.closest('[data-k]');if(s){stop();go(+s.dataset.k)}};
-  el.querySelectorAll('.chips [data-c]').forEach(b=>b.onclick=()=>{st.col=b.dataset.c;go(st.k)});el.querySelectorAll('.chips [data-w]').forEach(b=>b.onclick=()=>{st.w=b.dataset.w;go(st.k)});
-  let tm=null;const stop=()=>{clearInterval(tm);tm=null;el.querySelector('#play').textContent='▶ riproduci'};this.stop=stop;
-  el.querySelector('#play').onclick=()=>{if(tm)return stop();let k=0;go(0);el.querySelector('#play').textContent='❚❚ ferma';tm=setInterval(()=>{k++;if(k>3)return stop();go(k)},1600)};
-  go(st.k)},
- unmount(){this.stop&&this.stop()}});
+   const a=pos(el.querySelector('#c0'),PRE),b=pos(el.querySelector('#c1'),L),ln=m.querySelector('#al');el.querySelector('#c0').style.opacity=k?1:0;
+   Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]}).forEach(([q,v])=>ln.setAttribute(q,v));ln.style.opacity=k===3?1:0;
+   el.querySelector('#sd').innerHTML=P.stats(L);
+   el.querySelector('#kg').innerHTML=(st.w==='m'?['nero: il catalogo, più scuro dove ci sono più famiglie','grigio: le tolte · contorno nero: le rimaste','blu: le aggiunte · contorno nero: le rimaste','nero: oggi · tratteggio grigio: prima del 2017'][k]+' · ':(k===1?'○ grigio: tolte nel 2017 · ':k===2?'● blu: arrivate dal 2017 · ':''))+'<span style="color:#e0442a">⌖</span> baricentro'+(k?' · <span style="color:#aaa">⌖</span> prima del 2017':'')};
+  this.stp=P.scrub(el.querySelector('.tg'),S.length,go);
+  el.querySelector('.tg .prog').onclick=e=>{const b=e.target.closest('button');if(b)this.stp.go(+b.dataset.k)};
+  el.querySelector('.tg .arrow').onclick=()=>this.stp.go(1);
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{st.w=b.dataset.w;go(this.k)})},
+ unmount(){this.stp&&this.stp.stop()}});
 
 // ---------- prodotti Danese: una mappa sola, da guardare in modi diversi ----------
 P.GRP=[['','un colore'],['categoria','categoria'],['materiale','materiale'],['designer','designer'],['epoca','epoca']];
 P.sec('analisi/prodotti',{label:'Prodotti Danese',
  mount(el){const D=P.D,st=P.S('atlas',{view:'foto',G:'',off:{},q:''});
-  el.innerHTML=`<div class="wrap">${P.hd('2.3 · Analisi','I prodotti Danese sulla mappa dei valori','Le tipologiche dicono che cosa sono gli oggetti; qui guardiamo il loro valore. Cerca, cambia vista, colora per categoria, materiale, designer o epoca.')}
+  el.innerHTML=`<div class="wrap prod">${P.hd('2.3 · Analisi','I prodotti Danese sulla mappa dei valori','Passa sugli oggetti per vederli, cliccali per la scheda.')}
    <div class="atl-bar"><label class="srch"><span class="s">cerca</span><input type="search" placeholder="cucchiaio, lampada, legno, Munari…" value="${P.esc(st.q)}"></label>
     <div class="chips" data-k="view"><span class="s">vista</span>${[['foto','immagini'],['pallini','pallini'],['bari','baricentri']].map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div>
-    <div class="chips" data-k="G"><span class="s">colora per</span>${P.GRP.map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div></div>
+    <div class="chips" data-k="G"><span class="s">dividi per</span>${P.GRP.map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${k?t+' ▾':t}</button>`).join('')}</div></div>
    <div class="gbar" aria-live="polite"></div>
-   <div class="pm"><div class="mp"><div class="atl sq"></div></div><aside class="side"><div class="lg"></div><div class="st"></div></aside></div></div>${P.next('analisi/economia','Economia Danese')}`;
+   <div class="pm2"><div class="mp"><div class="atl sq"></div></div><aside class="pv"><div class="pvi"></div><div class="st"></div></aside></div></div>${P.next('analisi/economia','Economia Danese')}`;
   const map=el.querySelector('.atl');map.innerHTML='<div class="grid">'+Array.from({length:49},()=>'<div class="cell"></div>').join('')+'</div>'+P.axes()+'<div class="its"></div><svg class="bx" viewBox="0 0 700 700" preserveAspectRatio="none"></svg>';
   const its=map.querySelector('.its');its.innerHTML=D.map((i,k)=>`<span class="it${P.IX[i.n]?'':' noimg'}" data-n="${P.esc(i.n)}" data-k="${k}">${P.IX[i.n]?`<img src="${P.tb(i.n)}" alt="" draggable="false" decoding="async">`:''}</span>`).join('');
-  P.bind(its,P.BY);const nodes=P.$$('.it',its);
+  const nodes=P.$$('.it',its),pvi=el.querySelector('.pvi');
+  const pvHint='<p class="pvh">Passa su un oggetto: qui lo vedi grande, con i suoi quattro voti.</p>';
+  const show=i=>{const v=String(i.v).split('').map(Number);pvi.innerHTML=`<div class="pvp">${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}</div><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
+  pvi.innerHTML=pvHint;
+  its.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])show(P.BY[t.dataset.n])});
+  its.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])P.open(P.BY[t.dataset.n])});
   const cellsOf=L=>{const c={};L.forEach(i=>{const k=P.xy(i.v).join(',');(c[k]=c[k]||[]).push(i)});return c};
   const gv=i=>st.G?((i.g[st.G])||[]):[];
   const draw=()=>{P.$$('[data-k="view"] .chip',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));P.$$('[data-k="G"] .chip',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.G));
@@ -149,13 +154,12 @@ P.sec('analisi/prodotti',{label:'Prodotti Danese',
     P.$$('g',bx).forEach((g,j)=>{const[k,,L]=groups[j];g.innerHTML+=`<title>${k}: ${L.length} famiglie</title>`})}else bx.innerHTML='';
    el.querySelector('.st').innerHTML=P.stats(vis,q?`«${st.q}»`:st.G?'famiglie accese':'tutto il catalogo');
    const gl=P.GRP.find(g=>g[0]===st.G)[1];
-   el.querySelector('.lg').innerHTML=st.G?`<p class="lgh"><b>${gl}</b><a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a></p><ul class="leg">${keys.map(k=>`<li><button type="button" data-g="${P.esc(k)}" class="${off.has(k)?'off':''}"><i style="background:${cm[k]}"></i>${P.esc(k)}<span>${vals[k]}</span></button></li>`).join('')}</ul>`:`<p class="s" style="margin:0 0 12px">Passa su un oggetto per vederlo, cliccalo per la scheda. Scegli «colora per» per dividere il catalogo.</p>`;
    const gb=el.querySelector('.gbar'),was=gb.dataset.g;gb.dataset.g=st.G;gb.classList.toggle('on',!!st.G);
-   gb.innerHTML=st.G?`<span class="s">${gl}: tocca per accendere o spegnere</span>${keys.slice(0,24).map(k=>`<button class="chip gch${off.has(k)?' off':''}" type="button" data-g="${P.esc(k)}"><i style="background:${cm[k]}"></i>${P.esc(k)} <span class="s">${vals[k]}</span></button>`).join('')}${keys.length>24?`<span class="s">+${keys.length-24} nell’elenco a destra</span>`:''}<a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a>`:'';
+   gb.innerHTML=st.G?`<p class="gbh"><b>${gl}</b> <span class="s">tocca per accendere o spegnere</span><a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a><a href="#" data-a="x">chiudi</a></p>${keys.map(k=>`<button class="chip gch${off.has(k)?' off':''}" type="button" data-g="${P.esc(k)}"><i style="background:${cm[k]}"></i>${P.esc(k)} <span class="s">${vals[k]}</span></button>`).join('')}`:'';
    if(st.G&&was!==st.G){gb.classList.remove('in');gb.offsetWidth;gb.classList.add('in')}};
   el.querySelector('.atl-bar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.parentNode.dataset.k;st[k]=b.dataset.v;if(k==='G'&&st.G&&st.view==='foto')st.view='pallini';draw()});
   el.querySelector('input[type=search]').addEventListener('input',e=>{st.q=e.target.value;draw()});
-  const lgc=e=>{const off=st.off[st.G];const a=e.target.closest('[data-a]');if(a){e.preventDefault();const keys=[...new Set(P.$$('.leg [data-g]',el).map(b=>b.dataset.g))];if(a.dataset.a==='all')off.clear();else keys.forEach(k=>off.add(k));draw();return}
+  const lgc=e=>{const off=st.off[st.G];const a=e.target.closest('[data-a]');if(a){e.preventDefault();if(a.dataset.a==='x'){st.G='';draw();return}const keys=[...new Set(P.$$('.gbar [data-g]',el).map(b=>b.dataset.g))];if(a.dataset.a==='all')off.clear();else keys.forEach(k=>off.add(k));draw();return}
    const b=e.target.closest('[data-g]');if(b){off.has(b.dataset.g)?off.delete(b.dataset.g):off.add(b.dataset.g);draw()}};
-  el.querySelector('.lg').addEventListener('click',lgc);el.querySelector('.gbar').addEventListener('click',lgc);
+  el.querySelector('.gbar').addEventListener('click',lgc);
   draw()}});

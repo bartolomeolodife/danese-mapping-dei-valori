@@ -56,7 +56,7 @@ P.dots=(el,items,o={})=>{const cells=P.cells(items),col=o.col||(()=>'#1b1b1b');l
  for(let y=3;y>=-3;y--)for(let x=-3;x<=3;x++)h+=`<div class="cell dc" data-c="${x},${y}">${(cells[x+','+y]||[]).map(i=>`<span class="pt" data-n="${P.esc(i.n)}" style="background:${col(i)}"></span>`).join('')}</div>`;
  el.classList.add('sq');el.innerHTML=h+'</div>'+P.axes(o.quads!==false);el.dataset.maxn=Math.max(1,...Object.values(cells).map(L=>L.length));P.fit(el);
  if(!o.nobind)P.bind(el,Object.fromEntries(items.map(i=>[i.n,i])),o.brand)};
-P.fit=el=>{const n=+el.dataset.maxn||1,cw=el.clientWidth/7||60,k=Math.ceil(Math.sqrt(n*1.15));el.style.setProperty('--pd',Math.max(3,Math.min(10,Math.floor(cw*.84/k-2)))+'px')};
+P.fit=el=>{const n=+el.dataset.maxn||1,cw=el.clientWidth/7||60,k=Math.ceil(Math.sqrt(n*1.15));el.style.setProperty('--pd',Math.max(3,Math.min(16,Math.floor(cw*.84/k-2)))+'px')};
 addEventListener('resize',()=>P.$$('.sq[data-maxn]').forEach(P.fit));
 // mappa piccola in svg: dimensione del cerchio = numero di famiglie nella casella
 P.mini=(items,o={})=>{const S=o.size||200,pad=o.pad==null?16:o.pad,c=(S-2*pad)/7,cells={};items.forEach(i=>{const k=P.xy(i.v).join(',');cells[k]=(cells[k]||0)+1});
@@ -118,7 +118,7 @@ P.ZCOL={utopica:'#2747c4',progetto:'#7a4fb3',ludica:'#e0442a',euforia:'#d4762a',
 P.zona=(x,y)=>{const b=v=>v>=2?1:v<=-2?-1:0;return P.ZONE.find(z=>z[2][0]===b(x)&&z[2][1]===b(y))[0]};
 
 // ---------- passi: uno scorrimento = un passo, a qualsiasi velocità ----------
-P.stepper=(sec,n,onStep,start=0)=>{let k=-1,busy=false,t=0,last=0,ty=null;const bar=()=>52;
+P.stepper=(sec,n,onStep,start=0)=>{let k=-1,busy=false,t=0,last=0,ty=null;const bar=()=>P.topH();
  const set=j=>{j=Math.max(0,Math.min(n-1,j));if(j===k)return;k=j;onStep(k)};
  const off=()=>sec.getBoundingClientRect().top-bar();
  const near=()=>Math.abs(off())<innerHeight*.65;
@@ -137,6 +137,12 @@ P.stepper=(sec,n,onStep,start=0)=>{let k=-1,busy=false,t=0,last=0,ty=null;const 
  addEventListener('wheel',wheel,{passive:false});addEventListener('keydown',key);sec.addEventListener('touchstart',ts,{passive:true});sec.addEventListener('touchmove',tm,{passive:false});sec.addEventListener('touchend',te);
  set(start);
  return{set,get k(){return k},stop(){removeEventListener('wheel',wheel);removeEventListener('keydown',key)},align}};
+P.topH=()=>document.body.classList.contains('bk')?102:52;
+// scorrimento normale che fa avanzare i passi (8/12: niente blocco della rotella)
+P.scrub=(sec,n,on)=>{let k=-1;sec.style.setProperty('--n',n);const H=()=>Math.max(1,sec.offsetHeight-(innerHeight-P.topH()));
+ const f=()=>{const p=Math.min(.9999,Math.max(0,(P.topH()-sec.getBoundingClientRect().top)/H())),j=Math.floor(p*n);if(j!==k){k=j;on(k)}};
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);requestAnimationFrame(f);
+ return{get k(){return k},stop(){removeEventListener('scroll',f);removeEventListener('resize',f)},go(j){scrollTo({top:sec.getBoundingClientRect().top+scrollY-P.topH()+(j+.35)/n*H(),behavior:P.reduce?'auto':'smooth'})}}};
 P.arrow=(label='scorri')=>`<button class="arrow" type="button" aria-label="${label}"><img src="sito/freccia.svg" alt=""><span>${label}</span></button>`;
 
 // ---------- spazio: oggetti sospesi, uno viene in primo piano ----------
@@ -150,9 +156,9 @@ P.space=(el,items,o)=>{const cols=o.cols||4;
  el.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f&&!el.classList.contains('focus'))o.go(f.dataset.k)});
  el.addEventListener('keydown',e=>{const f=e.target.closest('.fl');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.go(f.dataset.k)}});
  let cur=null,box=null;
- const target=()=>{const r=el.getBoundingClientRect(),top=Math.max(0,(56+8)-r.top),h=Math.min(innerHeight-56-16,o.maxH||9999);return{left:0,top,width:el.clientWidth,height:h}};
+ const target=()=>{const r=el.getBoundingClientRect(),top=Math.max(0,(P.topH()+8)-r.top),h=Math.min(innerHeight-P.topH()-16,o.maxH||9999);return{left:0,top,width:el.clientWidth,height:h}};
  const view=()=>el.closest('.view');
- const api={open(key,instant){if(cur===key)return;if(cur)api.close(true);const it=items.find(i=>i.key===key);if(!it)return;cur=key;view()&&view().classList.add('focused');const yy=el.getBoundingClientRect().top+scrollY-60;if(Math.abs(scrollY-yy)>4)scrollTo(0,yy);
+ const api={open(key,instant){if(cur===key)return;if(cur)api.close(true);const it=items.find(i=>i.key===key);if(!it)return;cur=key;view()&&view().classList.add('focused');const yy=el.getBoundingClientRect().top+scrollY-P.topH()-4;if(Math.abs(scrollY-yy)>4)scrollTo(0,yy);
    const f=el.querySelector(`.fl[data-k="${key}"] .face`),fr=f.getBoundingClientRect(),er=el.getBoundingClientRect(),t=target();
    el.style.minHeight=(t.top+t.height+10)+'px';
    box=document.createElement('div');box.className='focus-box';Object.assign(box.style,{left:t.left+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px'});
@@ -196,7 +202,7 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
  if(sec.label&&key!=='analisi')crumbs.push([sec.label,key]);
  if(sec.crumbs)crumbs.push(...sec.crumbs(sub));
  P.$('.crumbs').innerHTML=crumbs.map(([t,h],k)=>k===crumbs.length-1?`<b>${P.esc(t)}</b>`:`<a href="#/${h}">${P.esc(t)}</a><i>›</i>`).join('');
- P.$('.back').hidden=crumbs.length<2&&P.hist.length<2;
+ {const hb=crumbs.length<2&&P.hist.length<2;P.$('.back').hidden=hb;document.body.classList.toggle('bk',!hb)}
  document.title=crumbs.map(c=>c[0]).reverse().join(' · ')+' — analisi danese 2026'};
 P.back=()=>{if(P.hist.length>1)history.back();else{const seg=P.parse();seg.pop();P.go(seg.join('/')||'ricerca/storia')}};
 P.next=(href,label,what)=>`<nav class="next"><a href="#/${href}"><span>${P.esc(what||'passa a')}</span>${P.esc(label)} →</a></nav>`;

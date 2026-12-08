@@ -70,22 +70,22 @@ P.TCAT=['Ingresso e spazi comuni','Accessori per la tavola','Accessori vari','Sc
 P.sec('ricerca/tipologiche',{label:'Tipologiche',
  crumbs:sub=>sub[0]?[[P.TCAT[+sub[0]-1]||'',`ricerca/tipologiche/${sub[0]}`]]:[],
  mount(el,sub){P.get('sito/tipologiche.json').then(T=>{this.T=T;
-  el.innerHTML=`<div class="wrap">${P.hd('1 · Ricerca','Le tavole tipologiche','Il catalogo 2026 in otto tavole, una per categoria: chi usa ogni prodotto, di che cosa è fatto, come si usa, se si può personalizzare, se è sostenibile, se è una riedizione. Tocca una tavola per aprirla.')}<div class="sp"></div></div>${P.next('analisi/metodo','Il metodo','finita la ricerca, passa all’analisi:')}`;
+  el.innerHTML=`<div class="wrap">${P.hd('1 · Ricerca','Le tavole tipologiche','Il catalogo 2026 in otto tavole: chi usa ogni prodotto, di che cosa è fatto, come si usa. Tocca una tavola per aprirla.')}<div class="sp"></div></div>${P.next('analisi/metodo','Il metodo','finita la ricerca, passa all’analisi:')}`;
   const items=T.tav.map((t,k)=>({key:String(k+1),title:`${k+1} ${P.TCAT[k]}`,sub:`${t.rows.length} prodotti`,t}));
-  this.sp=P.space(el.querySelector('.sp'),items,{cols:4,maxH:900,
+  el.querySelector('.sp').classList.add('tavsp');this.sp=P.space(el.querySelector('.sp'),items,{cols:4,
    face:(it,f)=>{f.innerHTML=P.tvsvg(it.t,T)},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
   if(innerWidth<760)el.querySelector('.stage').style.setProperty('--sc',2);
   this.update(sub)})},
  update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()}});
-P.tvsvg=(t,T)=>{const G=T.groups,cols=26,gap=[5,6,15,19,21,25],cw=7,rh=4,W=cols*cw+gap.length*5,H=t.rows.length*rh;
- const X=c=>c*cw+gap.filter(g=>c>=g).length*5;let s=`<svg viewBox="0 0 ${W} ${Math.max(H,60)}" width="100%" height="150" preserveAspectRatio="xMidYMin meet" aria-hidden="true">`;
- t.rows.forEach((r,k)=>{for(let c=0;c<cols;c++)s+=`<rect x="${X(c)}" y="${k*rh}" width="${cw-1}" height="${rh-1}" fill="${r.m.includes(c)?'#000':'#efefef'}"/>`});
+P.tvsvg=(t,T)=>{const cols=26,gap=[5,6,15,19,21,25],cw=7,W=cols*cw+gap.length*5,H=Math.round(W*.62),rh=H/Math.max(t.rows.length,8);
+ const X=c=>c*cw+gap.filter(g=>c>=g).length*5;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+ t.rows.forEach((r,k)=>{for(let c=0;c<cols;c++)s+=`<rect x="${X(c)}" y="${(k*rh).toFixed(2)}" width="${cw-1}" height="${Math.max(rh-1,1).toFixed(2)}" fill="${r.m.includes(c)?'#000':'#efefef'}"/>`});
  return s+'</svg>'};
 P.tavola=(t,T,box)=>{const C=T.cols,G=T.groups,cg=[];G.forEach(([n,a,b])=>{for(let c=a;c<b;c++)cg.push(c)});
  const tot=C.map((_,c)=>t.rows.filter(r=>r.m.includes(c)).length);
- let h=`<div class="tavwrap"><div class="tavscroll"><table class="tav"><thead><tr class="g"><th class="nm"></th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+`<th colspan="${b-a}"><span>${n.toUpperCase()}</span></th>`).join('')}</tr>
+ let h=`<div class="tavwrap"><div class="tavscroll"><table class="tav fill"><thead><tr class="g"><th class="nm"></th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+`<th colspan="${b-a}"><span>${n.toUpperCase()}</span></th>`).join('')}</tr>
   <tr class="c"><th class="nm" style="vertical-align:bottom;text-align:left;font-size:11px;color:#6a6a6a;padding-bottom:6px">passa su una riga o una colonna</th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+C.slice(a,b).map((c,j)=>`<th class="cc" data-c="${a+j}"><div>${c}</div></th>`).join('')).join('')}</tr></thead><tbody>`;
  let grp=null;
  t.rows.forEach(r=>{if(r.grp&&r.grp!==grp){grp=r.grp;h+=`<tr class="grp"><td colspan="${C.length+G.length}">${P.esc(grp)}</td></tr>`}
@@ -94,6 +94,7 @@ P.tavola=(t,T,box)=>{const C=T.cols,G=T.groups,cg=[];G.forEach(([n,a,b])=>{for(l
   <aside class="tavcard"><p class="s">In fondo, il totale di ogni colonna: in rosso i vuoti. Passa su un prodotto per la sua scheda, cliccalo per aprirla.</p><div class="tc"></div><p class="s" style="margin-top:14px"><span class="rl">L</span>Tavole di Bartolomeo Lodi-Fè per il Fare book. «Chi lo usa» e «didattico» sono una nostra lettura; il resto viene dalle schede del Danese Catalogue 2026.</p></aside></div>`;
  box.innerHTML=h;
  const tb=box.querySelector('.tav'),card=box.querySelector('.tc');
+ const fit=()=>{const sc=box.querySelector('.tavscroll'),hd=tb.tHead.offsetHeight,ft=tb.tFoot.offsetHeight,g=tb.querySelectorAll('tr.grp').length,n=t.rows.length;const rh=Math.max(24,Math.min(64,Math.floor((sc.clientHeight-hd-ft-g*26-4)/n)));tb.style.setProperty('--rh',rh+'px')};requestAnimationFrame(fit);setTimeout(fit,520);
  tb.addEventListener('pointerover',e=>{const td=e.target.closest('[data-c]');P.$$('.hl',tb).forEach(x=>x.classList.remove('hl'));if(td){const c=td.dataset.c;P.$$(`[data-c="${c}"]`,tb).forEach(x=>x.classList.add('hl'))}
   const tr=e.target.closest('tr[data-n]');if(tr){const i=P.BY[tr.dataset.n];card.innerHTML=i?`${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}<h3>${P.esc(i.n)}</h3><p class="s" style="margin:2px 0 6px">${P.esc(P.des(i))}${P.year(i)?', '+P.year(i):''} · ${P.esc((i.i||'').split(' · ').pop())}</p><p style="margin:0">${P.esc((i.d||'').slice(0,240))}${(i.d||'').length>240?'…':''}</p>`:''}});
  tb.addEventListener('pointerleave',()=>P.$$('.hl',tb).forEach(x=>x.classList.remove('hl')));
