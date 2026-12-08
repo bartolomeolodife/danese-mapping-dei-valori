@@ -335,7 +335,7 @@ html.st-g .back b,html.st-g .fwd .fwa,html.st-g .updn button,html.st-g .gstart b
 .gpvb{display:grid;grid-template-columns:70px 1fr 16px;gap:6px 10px;align-items:center;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px}
 .gpvb i{height:6px;background:#eee;position:relative}.gpvb s{position:absolute;inset:0 auto 0 0;background:#000;transition:width .9s cubic-bezier(.2,.75,.12,1) .4s}
 .gprod:not(.on) .gpvb s{width:0!important}
-.gpd{font:500 14px/20px var(--sans);margin:0 0 16px}
+.gpd{font:500 14px/20px var(--sans);margin:0 0 16px}.gpf{margin:0 0 16px}.gpf img{display:block;width:100%;height:auto;background:#eee}.gpf figcaption{font:500 11px/1 var(--sans);color:#555;padding-top:8px}
 .gpr{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #000;padding:12px 0;font:700 12px/16px var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#000;text-decoration:none}
 .gpr b{text-transform:none;letter-spacing:0;text-align:right}
 .gpl:hover{background:#000;color:#fff;padding-left:8px;padding-right:8px}

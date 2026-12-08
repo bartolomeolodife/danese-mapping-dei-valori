@@ -54,6 +54,7 @@ P.openG=(i,brand)=>{P.untip();let ov=P.gpEl;
  ov.querySelector('.gpp').innerHTML=`<p class="gpb">${P.esc(brand||'Danese Milano')}</p><h2>${P.esc(i.n)}</h2><div class="gpm"><span>${P.esc(P.des(i)||'—')}</span><span>${P.esc(P.year(i)||'')}</span></div>
   <div class="gpvb">${P.VAL.map(([k,n],j)=>`<span>${n}</span><i><s style="width:${v[j]/3*100}%"></s></i><b>${v[j]}</b>`).join('')}</div>
   ${i.d?`<p class="gpd">${P.esc(i.d.slice(0,520))}${i.d.length>520?'…':''}</p>`:''}
+  ${i.p&&!brand?`<figure class="gpf"><img src="${P.esc(i.p)}" alt="${P.esc(i.n)}, foto dal sito Danese" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption><span class="rl">R</span>foto danesemilano.com</figcaption></figure>`:''}
   <div class="gpr"><span>posizione sulla mappa</span><b>(${x}, ${y}) · ${q==='asse'?'sugli assi':q}</b></div>
   <div class="gpr"><span>categoria</span><b>${P.esc(((i.g&&i.g.categoria)||[i.cd]).filter(Boolean).join(', ')||'—')}</b></div>
   ${i.prezzo?`<div class="gpr"><span>prezzo d’ingresso</span><b>${P.eur(i.prezzo)}</b></div>`:''}
