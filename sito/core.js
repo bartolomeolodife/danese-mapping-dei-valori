@@ -183,7 +183,7 @@ P.cur=null;
 P.render=()=>{const seg=P.parse(),path=seg.join('/');
  // storia della navigazione per il tasto indietro
  if(P.hist[P.hist.length-2]===path)P.hist.pop();else if(P.hist[P.hist.length-1]!==path)P.hist.push(path);
- if(!seg.length){P.intro();return}
+ if(!seg.length){P.$('.fwd').hidden=true;P.intro();return}
  const key2=seg.slice(0,2).join('/'),key=P.SEC[key2]?key2:seg[0],sec=P.SEC[key];
  if(!sec){P.go('ricerca/storia');return}
  const sub=seg.slice(key.split('/').length);
@@ -202,13 +202,24 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
  if(sec.label&&key!=='analisi')crumbs.push([sec.label,key]);
  if(sec.crumbs)crumbs.push(...sec.crumbs(sub));
  P.$('.crumbs').innerHTML=crumbs.map(([t,h],k)=>k===crumbs.length-1?`<b>${P.esc(t)}</b>`:`<a href="#/${h}">${P.esc(t)}</a><i>›</i>`).join('');
- {const hb=crumbs.length<2&&P.hist.length<2;P.$('.back').hidden=hb;document.body.classList.toggle('bk',!hb)}
+ {const hb=crumbs.length<2&&P.hist.length<2;P.$('.back').hidden=hb;const nx=P.nextOf(key),f=P.$('.fwd');f.hidden=!nx;if(nx){f.href='#/'+nx;f.querySelector('.fwl').textContent=P.SEC[nx]?P.SEC[nx].label:nx;f.setAttribute('aria-label','avanti: '+(P.SEC[nx]?P.SEC[nx].label:nx))}document.body.classList.toggle('bk',!hb||!!nx)}
  document.title=crumbs.map(c=>c[0]).reverse().join(' · ')+' — analisi danese 2026'};
+// ordine di lettura e menu (8/12, Ale)
+P.MENU=[['ricerca','Ricerca',[['ricerca/storia','Storia'],['ricerca/tipologiche','Le tavole tipologiche']]],
+ ['analisi','Analisi',[['analisi','Indice'],['analisi/metodo','Il metodo'],['analisi/taglio','Il taglio del 2017'],['analisi/prodotti','Prodotti Danese'],['analisi/economia','Economia Danese'],['analisi/vision','Vision e mission'],['analisi/competitor','Competitor'],['analisi/mercato','Mercato e SWOT']]],
+ ['soluzione','Soluzione',[['soluzione/scenari','Gli scenari'],['soluzione/progetto','Il campo di progetto']]]];
+P.ORD=P.MENU.flatMap(m=>m[2].map(x=>x[0])).filter(k=>k!=='analisi');
+P.menu=open=>{const m=P.$('#mnu'),b=P.$('.burger');if(open==null)open=m.hidden;
+ if(open){const seg=P.parse(),key2=seg.slice(0,2).join('/'),cur=P.SEC[key2]?key2:seg[0];
+  m.innerHTML=P.MENU.map(([k,t,L],j)=>{let n=0;return `<section><h2><small>${j+1}</small><a href="#/${L[0][0]}">${t}</a></h2><ul>${L.map(([h,l])=>`<li><a href="#/${h}" class="${h===cur?'on':''}"><span class="n">${h==='analisi'?'':j+1+'.'+(++n)}</span><mark>${P.esc(l)}</mark></a></li>`).join('')}</ul></section>`}).join('');
+  m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}else{m.classList.remove('on');m.hidden=true}
+ b.setAttribute('aria-expanded',open);document.body.classList.toggle('mopen',open)};
+P.nextOf=key=>{if(key==='analisi')return'analisi/metodo';const i=P.ORD.indexOf(key);return i>=0&&i<P.ORD.length-1?P.ORD[i+1]:null};
 P.back=()=>{if(P.hist.length>1)history.back();else{const seg=P.parse();seg.pop();P.go(seg.join('/')||'ricerca/storia')}};
 P.next=(href,label,what)=>`<nav class="next"><a href="#/${href}"><span>${P.esc(what||'passa a')}</span>${P.esc(label)} →</a></nav>`;
 P.hd=(kick,title,text,right)=>`<div class="hd"><div><p class="kick">${kick}</p><h1>${title}</h1>${text?`<p>${text}</p>`:''}</div>${right||''}</div>`;
 
 document.addEventListener('DOMContentLoaded',()=>{
- P.$('.back').onclick=P.back;addEventListener('hashchange',P.render);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!(P.cardEl&&P.cardEl.classList.contains('on'))&&P.parse().length>2)P.back()});
+ P.$('.back').onclick=P.back;addEventListener('hashchange',()=>{P.menu(false);P.render()});P.$('.burger').onclick=()=>P.menu();
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.$('#mnu').hidden){P.menu(false);return}if(e.key==='Escape'&&!(P.cardEl&&P.cardEl.classList.contains('on'))&&P.parse().length>2)P.back()});
  P.render()});

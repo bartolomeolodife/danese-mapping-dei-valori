@@ -73,28 +73,37 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
   el.innerHTML=`<div class="wrap">${P.hd('1 · Ricerca','Le tavole tipologiche','Il catalogo 2026 in otto tavole: chi usa ogni prodotto, di che cosa è fatto, come si usa. Tocca una tavola per aprirla.')}<div class="sp"></div></div>${P.next('analisi/metodo','Il metodo','finita la ricerca, passa all’analisi:')}`;
   const items=T.tav.map((t,k)=>({key:String(k+1),title:`${k+1} ${P.TCAT[k]}`,sub:`${t.rows.length} prodotti`,t}));
   el.querySelector('.sp').classList.add('tavsp');this.sp=P.space(el.querySelector('.sp'),items,{cols:4,
-   face:(it,f)=>{f.innerHTML=P.tvsvg(it.t,T)},
+   face:(it,f)=>{f.innerHTML=P.tvcover(it.t,T)},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
   if(innerWidth<760)el.querySelector('.stage').style.setProperty('--sc',2);
+  const fc=()=>P.fitCovers(el);requestAnimationFrame(fc);setTimeout(fc,400);this.onR=fc;addEventListener('resize',fc);
   this.update(sub)})},
- update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()}});
+ update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()},
+ unmount(){removeEventListener('resize',this.onR)}});
 P.tvsvg=(t,T)=>{const cols=26,gap=[5,6,15,19,21,25],cw=7,W=cols*cw+gap.length*5,H=Math.round(W*.62),rh=H/Math.max(t.rows.length,8);
  const X=c=>c*cw+gap.filter(g=>c>=g).length*5;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
  t.rows.forEach((r,k)=>{for(let c=0;c<cols;c++)s+=`<rect x="${X(c)}" y="${(k*rh).toFixed(2)}" width="${cw-1}" height="${Math.max(rh-1,1).toFixed(2)}" fill="${r.m.includes(c)?'#000':'#efefef'}"/>`});
  return s+'</svg>'};
-P.tavola=(t,T,box)=>{const C=T.cols,G=T.groups,cg=[];G.forEach(([n,a,b])=>{for(let c=a;c<b;c++)cg.push(c)});
- const tot=C.map((_,c)=>t.rows.filter(r=>r.m.includes(c)).length);
- let h=`<div class="tavwrap"><div class="tavscroll"><table class="tav fill"><thead><tr class="g"><th class="nm"></th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+`<th colspan="${b-a}"><span>${n.toUpperCase()}</span></th>`).join('')}</tr>
-  <tr class="c"><th class="nm" style="vertical-align:bottom;text-align:left;font-size:11px;color:#6a6a6a;padding-bottom:6px">passa su una riga o una colonna</th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+C.slice(a,b).map((c,j)=>`<th class="cc" data-c="${a+j}"><div>${c}</div></th>`).join('')).join('')}</tr></thead><tbody>`;
+// la tabella vera, usata sia aperta sia come copertina (8/12, Ale: copertine = stessa porzione per tutte, mai deformata)
+P.tavHTML=(t,T,o={})=>{const C=T.cols,G=T.groups,tot=C.map((_,c)=>t.rows.filter(r=>r.m.includes(c)).length);
+ let h=`<table class="tav${o.cls?' '+o.cls:''}"><thead><tr class="g"><th class="nm"></th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+`<th colspan="${b-a}"><span>${n.toUpperCase()}</span></th>`).join('')}</tr>
+  <tr class="c"><th class="nm" style="vertical-align:bottom;text-align:left;font-size:11px;color:#6a6a6a;padding-bottom:6px">${o.cover?'':'passa su una riga o una colonna'}</th>${G.map(([n,a,b],k)=>(k?'<th class="gp"></th>':'')+C.slice(a,b).map((c,j)=>`<th class="cc" data-c="${a+j}"><div>${c}</div></th>`).join('')).join('')}</tr></thead><tbody>`;
  let grp=null;
- t.rows.forEach(r=>{if(r.grp&&r.grp!==grp){grp=r.grp;h+=`<tr class="grp"><td colspan="${C.length+G.length}">${P.esc(grp)}</td></tr>`}
-  const i=P.BY[r.n];h+=`<tr data-n="${P.esc(r.n)}"><td class="nm"><span class="n">${r.num}</span>${i&&P.IX[i.n]?`<img src="${P.tb(i.n)}" alt="">`:'<span style="width:26px"></span>'}${P.esc(r.n)}</td>${G.map(([n,a,b],k)=>(k?'<td class="gp"></td>':'')+C.slice(a,b).map((c,j)=>`<td class="k${r.m.includes(a+j)?' on':''}" data-c="${a+j}"></td>`).join('')).join('')}</tr>`});
- h+=`</tbody><tfoot><tr><td class="nm" style="font-weight:700">totale su ${t.rows.length}</td>${G.map(([n,a,b],k)=>(k?'<td class="gp"></td>':'')+C.slice(a,b).map((c,j)=>`<td class="${tot[a+j]?'':'z'}" data-c="${a+j}" title="${c}: ${tot[a+j]} prodotti">${tot[a+j]}</td>`).join('')).join('')}</tr></tfoot></table></div>
+ (o.rows?t.rows.slice(0,o.rows):t.rows).forEach(r=>{if(r.grp&&r.grp!==grp){grp=r.grp;h+=`<tr class="grp"><td colspan="${C.length+G.length}">${P.esc(grp)}</td></tr>`}
+  const i=P.BY[r.n];h+=`<tr data-n="${P.esc(r.n)}"><td class="nm"><span class="n">${r.num}</span>${i&&P.IX[i.n]?`<img src="${P.tb(i.n)}" alt="" loading="lazy">`:'<span style="width:26px"></span>'}<span class="tx">${P.esc(r.n)}</span></td>${G.map(([n,a,b],k)=>(k?'<td class="gp"></td>':'')+C.slice(a,b).map((c,j)=>`<td class="k${r.m.includes(a+j)?' on':''}" data-c="${a+j}"></td>`).join('')).join('')}</tr>`});
+ h+='</tbody>';
+ if(!o.cover)h+=`<tfoot><tr><td class="nm" style="font-weight:700">totale su ${t.rows.length}</td>${G.map(([n,a,b],k)=>(k?'<td class="gp"></td>':'')+C.slice(a,b).map((c,j)=>`<td class="${tot[a+j]?'':'z'}" data-c="${a+j}" title="${c}: ${tot[a+j]} prodotti">${tot[a+j]}</td>`).join('')).join('')}</tr></tfoot>`;
+ return h+'</table>'};
+// copertina: la tabella in scala, uguale per tutte, tagliata in basso
+P.tvcover=(t,T)=>`<div class="cvw">${P.tavHTML(t,T,{rows:22,cover:1,cls:'cov'})}</div>`;
+P.fitCovers=root=>P.$$('.cvw',root).forEach(w=>{const tb=w.firstElementChild,f=w.parentElement;if(!tb.offsetWidth)return;w.style.setProperty('--z',(f.clientWidth/620).toFixed(4))});
+P.tavola=(t,T,box)=>{
+ let h=`<div class="tavwrap"><div class="tavscroll">${P.tavHTML(t,T)}</div>
   <aside class="tavcard"><p class="s">In fondo, il totale di ogni colonna: in rosso i vuoti. Passa su un prodotto per la sua scheda, cliccalo per aprirla.</p><div class="tc"></div><p class="s" style="margin-top:14px"><span class="rl">L</span>Tavole di Bartolomeo Lodi-Fè per il Fare book. «Chi lo usa» e «didattico» sono una nostra lettura; il resto viene dalle schede del Danese Catalogue 2026.</p></aside></div>`;
  box.innerHTML=h;
  const tb=box.querySelector('.tav'),card=box.querySelector('.tc');
- const fit=()=>{const sc=box.querySelector('.tavscroll'),hd=tb.tHead.offsetHeight,ft=tb.tFoot.offsetHeight,g=tb.querySelectorAll('tr.grp').length,n=t.rows.length;const rh=Math.max(24,Math.min(64,Math.floor((sc.clientHeight-hd-ft-g*26-4)/n)));tb.style.setProperty('--rh',rh+'px')};requestAnimationFrame(fit);setTimeout(fit,520);
+ const fit=()=>{const sc=box.querySelector('.tavscroll');tb.style.zoom=1;const z=Math.max(.6,Math.min(1.7,(sc.clientWidth-2)/tb.offsetWidth));tb.style.zoom=z.toFixed(3)};requestAnimationFrame(fit);setTimeout(fit,520);
  tb.addEventListener('pointerover',e=>{const td=e.target.closest('[data-c]');P.$$('.hl',tb).forEach(x=>x.classList.remove('hl'));if(td){const c=td.dataset.c;P.$$(`[data-c="${c}"]`,tb).forEach(x=>x.classList.add('hl'))}
   const tr=e.target.closest('tr[data-n]');if(tr){const i=P.BY[tr.dataset.n];card.innerHTML=i?`${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}<h3>${P.esc(i.n)}</h3><p class="s" style="margin:2px 0 6px">${P.esc(P.des(i))}${P.year(i)?', '+P.year(i):''} · ${P.esc((i.i||'').split(' · ').pop())}</p><p style="margin:0">${P.esc((i.d||'').slice(0,240))}${(i.d||'').length>240?'…':''}</p>`:''}});
  tb.addEventListener('pointerleave',()=>P.$$('.hl',tb).forEach(x=>x.classList.remove('hl')));
