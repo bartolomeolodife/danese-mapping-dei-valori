@@ -863,3 +863,6 @@ body.mopen{overflow:hidden}
 /* anteprima prodotto: sempre un quadrato uguale, la foto sta dentro */
 .pvi .pvp{position:relative;display:block;width:min(100%,34vh,320px);height:auto;aspect-ratio:1;background:var(--tint);overflow:hidden}
 .pvi .pvp img{position:absolute;inset:7%;width:86%;height:86%;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply}
+
+/* 8/12 (Ale): nei quadrati restano solo i due assi, niente griglia grigia */
+.sq .cell{box-shadow:none}

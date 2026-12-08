@@ -20,27 +20,29 @@ P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.int
 // ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
 P.PAGTXT={'ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','analisi':'Tutte le analisi in una pagina.','soluzione/scenari':'Come viviamo oggi: sei cambiamenti, sei gesti.','soluzione/progetto':'Dove si apre lo spazio per un nuovo progetto.'};
 P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
+ // 8/12 sera (Ale): la copertina è la mappa dei valori in tre dimensioni; i prodotti arrivano nei loro quadranti, il mouse muove la mappa, la rotella avvicina
  const ov=document.createElement('div');ov.className='gintro';
- ov.innerHTML=`<div class="gsp"><div class="gfield"></div></div><div class="gctr"><img src="danese-logo.svg" alt="Danese Milano"><h1>Danese Milano, letta da vicino.</h1><p>Una ricerca di Bartolomeo Lodi-Fè e Alessandro dell’Aquila, Design del Prodotto 3, ISIA Roma 2026.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
+ ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span><div class="g3o"></div></div></div>
+  <div class="gctr"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti al loro posto sulla mappa dei valori. Muovi il mouse per girarla, la rotella per entrarci, clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
   <div class="gpag" hidden></div><div class="gtog"><button type="button" data-m="percorso" aria-pressed="true">percorso</button><button type="button" data-m="pagine" aria-pressed="false">pagine</button></div>`;
  document.body.append(ov);document.body.classList.add('gcover');
- const off=()=>{if(P.parse().length){ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
- // pagine: tutte le sezioni in una griglia di quadrati
+ let raf=0;const off=()=>{if(P.parse().length){cancelAnimationFrame(raf);ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
  const desc=k=>P.PAGTXT[k]||((P.ANA.find(a=>'analisi/'+a[0]===k)||[])[2])||'';
  ov.querySelector('.gpag').innerHTML=P.MENU.map(([m,t,L],j)=>{let n=0;return L.map(([h,l])=>`<a href="#/${h}" class="gpc"><span class="gn">${h==='analisi'?j+1:j+1+'.'+(++n)}</span><span class="gm">${t}</span><b>${P.esc(l)}</b><span class="gd">${P.esc(desc(h))}</span><span class="ga">→</span></a>`).join('')}).join('');
  ov.querySelector('.gtog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pg=b.dataset.m==='pagine';P.$$('.gtog button',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));ov.classList.toggle('pag',pg);ov.querySelector('.gpag').hidden=!pg};
  P.load().then(()=>{
-  // posizioni fisse (seme), una per casella di una griglia 6×7 con un po' di disordine; vuoto al centro del primo schermo
-  let sd=7;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
-  const L=P.D.filter(i=>P.IX[i.n]).map(i=>[i,R()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]),cols=6,rows=8,cells=[];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c+.5)/cols,y=(r+.5)/rows;if(r<2&&c>=2&&c<=3)continue;cells.push([c,r])}
-  const f=ov.querySelector('.gfield');
-  f.innerHTML=cells.slice(0,L.length).map(([c,r],k)=>{const i=L[k],w=Math.round(70+R()*110),x=(c+.15+R()*.55)/cols*100,y=(r+.12+R()*.6)/rows*100,z=(.3+R()).toFixed(2);
-   return `<button type="button" class="gob" data-n="${P.esc(i.n)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--w:${w}px;--z:${z};--dl:${(-R()*7).toFixed(1)}s;--in:${(R()*.6).toFixed(2)}s"><img src="mappe/img/${P.IX[i.n]}" alt="" draggable="false"><span class="glab">${P.esc(i.n)}<i>${P.esc(P.des(i))}</i></span></button>`}).join('');
-  requestAnimationFrame(()=>ov.classList.add('in'));
-  f.addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&P.BY[b.dataset.n])P.open(P.BY[b.dataset.n])});
-  if(!P.reduce&&matchMedia('(hover:hover)').matches)ov.addEventListener('pointermove',e=>{ov.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));ov.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
-  const sp=ov.querySelector('.gsp');sp.addEventListener('scroll',()=>ov.style.setProperty('--sy',Math.min(1,sp.scrollTop/(innerHeight*.6)).toFixed(3)),{passive:true});
+  let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
+  const U=Math.min(innerWidth*.12,innerHeight*.19),w=ov.querySelector('.g3w');w.style.setProperty('--u',U+'px');
+  const L=P.D.filter(i=>P.IX[i.n]);
+  ov.querySelector('.g3o').innerHTML=L.map((i,k)=>{const[x,y]=P.xy(i.v),X=(x+(R()-.5)*.95)*U,Y=-(y+(R()-.5)*.95)*U,Z=(R()-.5)*3*U,sz=Math.round(U*(.2+R()*.2));
+   return `<button type="button" class="gob pre" data-n="${P.esc(i.n)}" style="--x:${X.toFixed(0)}px;--y:${Y.toFixed(0)}px;--z:${Z.toFixed(0)}px;--w:${sz}px;--in:${(.15+R()*1.1).toFixed(2)}s;--dl:${(-R()*7).toFixed(1)}s"><img src="mappe/img/${P.IX[i.n]}" alt="" draggable="false"><span class="glab">${P.esc(i.n)}<i>${P.esc(P.des(i))}</i></span></button>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ov.classList.add('in');P.$$('.gob',ov).forEach(b=>b.classList.remove('pre'))}));
+  ov.querySelector('.g3o').addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&P.BY[b.dataset.n])P.open(P.BY[b.dataset.n])});
+  // camera: il mouse gira la mappa, la rotella avanza; movimento morbido con inerzia
+  const T={rx:-8,ry:0,z:0},C={rx:-30,ry:-25,z:-900};
+  ov.addEventListener('pointermove',e=>{if(ov.classList.contains('pag'))return;T.ry=(e.clientX/innerWidth-.5)*46;T.rx=-8-(e.clientY/innerHeight-.5)*34});
+  ov.addEventListener('wheel',e=>{if(ov.classList.contains('pag'))return;e.preventDefault();T.z=Math.max(-700,Math.min(1100,T.z-e.deltaY*.9))},{passive:false});
+  const tick=()=>{const k=P.reduce?1:.06;C.rx+=(T.rx-C.rx)*k;C.ry+=(T.ry-C.ry)*k;C.z+=(T.z-C.z)*k;w.style.transform=`translateZ(${C.z.toFixed(1)}px) rotateX(${C.rx.toFixed(2)}deg) rotateY(${C.ry.toFixed(2)}deg)`;ov.style.setProperty('--zf',Math.max(0,Math.min(1,C.z/600)).toFixed(3));raf=requestAnimationFrame(tick)};tick();
  })};
 
 // ---------- storia ----------

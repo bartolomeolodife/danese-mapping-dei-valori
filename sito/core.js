@@ -43,6 +43,33 @@ P.open=(i,brand)=>{if(!P.cardEl){const c=document.createElement('aside');c.class
   <p class="s">posizione (${x}, ${y}) · ${P.quad(vv)==='asse'?'sugli assi':P.quad(vv)} · voti: nostra lettura</p>${i.prezzo?`<p>prezzo d’ingresso <b>${P.eur(i.prezzo)}</b></p>`:''}
   ${i.d?`<p>${P.esc(i.d.slice(0,360))}${i.d.length>360?'…':''}</p>`:''}${i.u?`<p><a href="${P.esc(i.u)}" target="_blank" rel="noopener">scheda del prodotto</a></p>`:''}`;
  P.cardEl.classList.add('on')};
+// scheda prodotto alla maniera di Gufram (prova ?stile=g, 8/12): l'oggetto vola dal suo posto e si ingrandisce a sinistra, le informazioni entrano da destra
+P.openOld=P.open;
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.gob img,.it,img,.pt,[data-n]');if(t)P.srcEl=t},true);
+P.open=(i,brand)=>document.documentElement.classList.contains('st-g')?P.openG(i,brand):P.openOld(i,brand);
+P.openG=(i,brand)=>{P.untip();let ov=P.gpEl;
+ if(!ov){ov=document.createElement('div');ov.className='gprod';ov.innerHTML='<div class="gpv"><button class="gpx" type="button" aria-label="chiudi">←</button><img class="gpi" alt="" referrerpolicy="no-referrer"></div><aside class="gpp"></aside>';document.body.append(ov);P.gpEl=ov;
+  ov.querySelector('.gpx').onclick=()=>P.closeG();addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')){e.stopPropagation();P.closeG()}},true)}
+ const vv=i.v||i.voti,v=String(vv).split('').map(Number),[x,y]=P.xy(vv),img=P.pic(i),q=P.quad(vv),gi=ov.querySelector('.gpi');
+ ov.querySelector('.gpp').innerHTML=`<p class="gpb">${P.esc(brand||'Danese Milano')}</p><h2>${P.esc(i.n)}</h2><div class="gpm"><span>${P.esc(P.des(i)||'—')}</span><span>${P.esc(P.year(i)||'')}</span></div>
+  <div class="gpvb">${P.VAL.map(([k,n],j)=>`<span>${n}</span><i><s style="width:${v[j]/3*100}%"></s></i><b>${v[j]}</b>`).join('')}</div>
+  ${i.d?`<p class="gpd">${P.esc(i.d.slice(0,520))}${i.d.length>520?'…':''}</p>`:''}
+  <div class="gpr"><span>posizione sulla mappa</span><b>(${x}, ${y}) · ${q==='asse'?'sugli assi':q}</b></div>
+  <div class="gpr"><span>categoria</span><b>${P.esc(((i.g&&i.g.categoria)||[i.cd]).filter(Boolean).join(', ')||'—')}</b></div>
+  ${i.prezzo?`<div class="gpr"><span>prezzo d’ingresso</span><b>${P.eur(i.prezzo)}</b></div>`:''}
+  ${i.u?`<a class="gpr gpl" href="${P.esc(i.u)}" target="_blank" rel="noopener"><span>scheda del prodotto</span><b>↗</b></a>`:''}<p class="gpn"><span class="rl">L</span>voti: nostra lettura</p>`;
+ gi.src=img||'';gi.style.visibility=img?'visible':'hidden';
+ const src=P.srcEl&&P.srcEl.isConnected?P.srcEl:null;P.gpSrc=src;
+ ov.classList.add('on');document.body.classList.add('gpopen');
+ if(src&&!P.reduce&&img){const a=src.getBoundingClientRect(),b=gi.getBoundingClientRect();if(a.width>2){const s=Math.min(a.width/b.width,a.height/b.height);
+  src.style.visibility='hidden';
+  gi.animate([{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${s})`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,.75,.12,1)'})}}
+ else if(!P.reduce)gi.animate([{transform:'scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.75,.12,1)'})};
+P.closeG=()=>{const ov=P.gpEl;if(!ov||!ov.classList.contains('on'))return;const gi=ov.querySelector('.gpi'),src=P.gpSrc,done=()=>{ov.classList.remove('on','out');document.body.classList.remove('gpopen');if(src)src.style.visibility=''};
+ ov.classList.add('out');
+ if(src&&src.isConnected&&!P.reduce){const a=src.getBoundingClientRect(),b=gi.getBoundingClientRect(),s=Math.min(a.width/b.width,a.height/b.height)||.2;
+  gi.animate([{transform:'none'},{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${s})`}],{duration:600,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).onfinish=e=>{e.target.cancel();done()}}
+ else setTimeout(done,P.reduce?0:400)};
 P.bind=(root,by,brand)=>root.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&by[t.dataset.n])P.tip(e,P.itemTip(by[t.dataset.n]))})||root.addEventListener('pointerout',e=>{if(e.target.closest('[data-n]'))P.untip()})||root.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&by[t.dataset.n]){P.untip();P.open(by[t.dataset.n],brand)}});
 
 // ---------- mappa 7×7 ----------

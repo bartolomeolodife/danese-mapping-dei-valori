@@ -1,8 +1,8 @@
 // competitor: lo spazio dei marchi, la scheda di ogni marchio, il confronto
 P.blob=(sets,o={})=>{const S=o.size||300,pad=o.pad==null?18:o.pad,n=56,c=(S-2*pad)/7,sg=o.sigma||.55;
  const geo=d3.geoPath(d3.geoIdentity().scale((S-2*pad)/n).translate([pad,pad]));
- let s=`<svg viewBox="0 0 ${S} ${S}" width="100%" class="svgmap" role="img" aria-label="${P.esc(o.label||'mappa a macchie')}"><rect x="${pad}" y="${pad}" width="${S-2*pad}" height="${S-2*pad}" fill="#fff" stroke="#e2e2e2"/>`;
- const grid=()=>{let g='';for(let k=1;k<7;k++){g+=`<line x1="${pad+k*c}" x2="${pad+k*c}" y1="${pad}" y2="${S-pad}" stroke="#f1f1f1"/><line y1="${pad+k*c}" y2="${pad+k*c}" x1="${pad}" x2="${S-pad}" stroke="#f1f1f1"/>`}return g};s+=grid();
+ let s=`<svg viewBox="0 0 ${S} ${S}" width="100%" class="svgmap" role="img" aria-label="${P.esc(o.label||'mappa a macchie')}"><rect x="${pad}" y="${pad}" width="${S-2*pad}" height="${S-2*pad}" fill="#fff"/>`;
+ const grid=()=>'';s+=grid();
  sets.forEach(st=>{const v=new Float64Array(n*n),cells=P.cells(st.items);
   for(const k in cells){const[x,y]=k.split(',').map(Number),cx=(x+3.5)/7*n,cy=(3.5-y)/7*n,w=cells[k].length,r=Math.ceil(sg*n/7*3);
    for(let j=Math.max(0,Math.floor(cy-r));j<Math.min(n,cy+r);j++)for(let i=Math.max(0,Math.floor(cx-r));i<Math.min(n,cx+r);i++){const dx=(i+.5-cx)/(n/7),dy=(j+.5-cy)/(n/7);v[j*n+i]+=w*Math.exp(-(dx*dx+dy*dy)/(2*sg*sg))}}
