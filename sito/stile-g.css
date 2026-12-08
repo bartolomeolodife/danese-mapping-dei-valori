@@ -289,3 +289,21 @@ html.st-g .tlbar button.on{background:#000;color:#fff}
 .sgt-t .sl{white-space:nowrap}
 html.st-g body:has(.sgrid)::before{content:"";display:block;position:fixed;top:0;left:0;right:0;height:var(--top);background:#fff;z-index:49}
 @media(max-width:860px){html.st-g .top .ptitle{font-size:12px}}
+
+/* 8/12 (Ale): prova con Jost (Indestructible Type, OFL), geometrico come Futura: è il carattere della prova G */
+@font-face{font-family:Jost;font-weight:400;font-style:normal;font-display:swap;src:url(font/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(font/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:600;font-style:normal;font-display:swap;src:url(font/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:700;font-style:normal;font-display:swap;src:url(font/jost-latin-700-normal.woff2) format("woff2")}
+html.st-g:not([class*="ft-"]){--sans:Jost,Futura,"Century Gothic",sans-serif}
+html.st-g:not([class*="ft-"]) body{font-size:15px;line-height:21px}
+html.st-g:not([class*="ft-"]) .scr .txt p{font-size:15px;line-height:21px}
+html.st-g:not([class*="ft-"]) .sgt-t .ss{font-size:15px;line-height:21px}
+html.st-g.ft-w{--sans:Switzer,sans-serif}
+/* evidenziazioni alte quanto le lettere, così con l'interlinea stretta non coprono la riga sopra */
+html.st-g mark{background-size:0% .96em;background-position:0 62%;padding:0 .08em}
+html.st-g .on mark,html.st-g .mnu.on li a:hover mark,html.st-g .mnu.on li a.on mark{background-size:100% .96em}
+html.st-g .mnu.on li a mark{background-size:0% .96em}
+html.st-g .vtx.one span.hl{background:linear-gradient(#000,#000) no-repeat 0 62%/100% .96em;box-shadow:none;padding:0 .06em}
+html.st-g .mkh h1{line-height:1.08}
+html.st-g .back b,html.st-g .fwd .fwa,html.st-g .updn button,html.st-g .gstart b{font-family:Switzer,Arial,sans-serif}
