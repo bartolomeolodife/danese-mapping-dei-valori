@@ -20,10 +20,11 @@ P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.int
 // ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
 P.PAGTXT={'ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','analisi':'Tutte le analisi in una pagina.','soluzione/scenari':'Come viviamo oggi: sei cambiamenti, sei gesti.','soluzione/progetto':'Dove si apre lo spazio per un nuovo progetto.'};
 P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
- // 8/12 sera (Ale): la copertina è la mappa dei valori in tre dimensioni; i prodotti arrivano nei loro quadranti, il mouse muove la mappa, la rotella avvicina
+ // 8/12 sera (Ale): gli oggetti sono sparsi nello spazio; col cursore li spingi e li butti dove vuoi, come mischiare un mazzo di carte;
+ // se non tocchi niente per qualche secondo tornano al loro posto sulla mappa dei valori, uno dopo l'altro. Spazio in 3D: il mouse gira la vista, la rotella avanza.
  const ov=document.createElement('div');ov.className='gintro';
- ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span><div class="g3o"></div></div></div>
-  <div class="gctr"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti al loro posto sulla mappa dei valori. Muovi il mouse per girarla, la rotella per entrarci, clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
+ ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3m"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span></div><div class="g3o"></div></div></div>
+  <div class="gctr"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti. Passa il cursore per sparpagliarli; fermati e tornano al loro posto sulla mappa dei valori. Clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
   <div class="gpag" hidden></div><div class="gtog"><button type="button" data-m="percorso" aria-pressed="true">percorso</button><button type="button" data-m="pagine" aria-pressed="false">pagine</button></div>`;
  document.body.append(ov);document.body.classList.add('gcover');
  let raf=0;const off=()=>{if(P.parse().length){cancelAnimationFrame(raf);ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
@@ -32,17 +33,41 @@ P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$(
  ov.querySelector('.gtog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pg=b.dataset.m==='pagine';P.$$('.gtog button',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));ov.classList.toggle('pag',pg);ov.querySelector('.gpag').hidden=!pg};
  P.load().then(()=>{
   let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
-  const U=Math.min(innerWidth*.12,innerHeight*.19),w=ov.querySelector('.g3w');w.style.setProperty('--u',U+'px');
+  const W=innerWidth,H=innerHeight,U=Math.min(W*.1,H*.112),w=ov.querySelector('.g3w'),PER=1100;w.style.setProperty('--u',U+'px');
   const L=P.D.filter(i=>P.IX[i.n]);
-  ov.querySelector('.g3o').innerHTML=L.map((i,k)=>{const[x,y]=P.xy(i.v),X=(x+(R()-.5)*.95)*U,Y=-(y+(R()-.5)*.95)*U,Z=(R()-.5)*3*U,sz=Math.round(U*(.2+R()*.2));
-   return `<button type="button" class="gob pre" data-n="${P.esc(i.n)}" style="--x:${X.toFixed(0)}px;--y:${Y.toFixed(0)}px;--z:${Z.toFixed(0)}px;--w:${sz}px;--in:${(.15+R()*1.1).toFixed(2)}s;--dl:${(-R()*7).toFixed(1)}s"><img src="mappe/img/${P.IX[i.n]}" alt="" draggable="false"><span class="glab">${P.esc(i.n)}<i>${P.esc(P.des(i))}</i></span></button>`}).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ov.classList.add('in');P.$$('.gob',ov).forEach(b=>b.classList.remove('pre'))}));
-  ov.querySelector('.g3o').addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&P.BY[b.dataset.n])P.open(P.BY[b.dataset.n])});
-  // camera: il mouse gira la mappa, la rotella avanza; movimento morbido con inerzia
-  const T={rx:-8,ry:0,z:0},C={rx:-30,ry:-25,z:-900};
-  ov.addEventListener('pointermove',e=>{if(ov.classList.contains('pag'))return;T.ry=(e.clientX/innerWidth-.5)*46;T.rx=-8-(e.clientY/innerHeight-.5)*34});
-  ov.addEventListener('wheel',e=>{if(ov.classList.contains('pag'))return;e.preventDefault();T.z=Math.max(-700,Math.min(1100,T.z-e.deltaY*.9))},{passive:false});
-  const tick=()=>{const k=P.reduce?1:.06;C.rx+=(T.rx-C.rx)*k;C.ry+=(T.ry-C.ry)*k;C.z+=(T.z-C.z)*k;w.style.transform=`translateZ(${C.z.toFixed(1)}px) rotateX(${C.rx.toFixed(2)}deg) rotateY(${C.ry.toFixed(2)}deg)`;ov.style.setProperty('--zf',Math.max(0,Math.min(1,C.z/600)).toFixed(3));raf=requestAnimationFrame(tick)};tick();
+  const O=L.map((i,k)=>{const[x,y]=P.xy(i.v),sz=Math.round(U*(.26+R()*.2));
+   return{i,sz,h:{x:(x+(R()-.5)*.9)*U,y:-(y+(R()-.5)*.9)*U,z:(R()-.5)*.7*U},p:{x:(R()-.5)*W*1.3,y:(R()-.5)*H*1.15,z:-R()*1300},v:{x:0,y:0,z:0},home:false,t:0,ph:R()*6.3,ord:(3-y)*7+(x+3)+R()*.9}});
+  ov.querySelector('.g3o').innerHTML=O.map((o,k)=>`<button type="button" class="gob" data-k="${k}" style="--w:${o.sz}px"><img src="mappe/img/${P.IX[o.i.n]}" alt="" draggable="false"><span class="glab">${P.esc(o.i.n)}<i>${P.esc(P.des(o.i))}</i></span></button>`).join('');
+  const els=P.$$('.gob',ov);
+  // fuori dallo schermo all'inizio, poi entrano sparsi
+  O.forEach(o=>{o.p.z-=2200});
+  let last=performance.now(),idleAt=last+2600,sorted=false,mx=W/2,my=H/2,mvx=0,mvy=0,down=null,moved=0;
+  const cam={rx:-6,ry:0,z:0},tgt={rx:-6,ry:0,z:0};
+  const wake=()=>{idleAt=performance.now()+2600;if(sorted){sorted=false;O.forEach(o=>{o.home=false;o.t=0})}};
+  const proj=o=>{const a=cam.ry*Math.PI/180,b=cam.rx*Math.PI/180;let x=o.p.x*Math.cos(a)+o.p.z*Math.sin(a),z=-o.p.x*Math.sin(a)+o.p.z*Math.cos(a),y=o.p.y*Math.cos(b)-z*Math.sin(b);z=o.p.y*Math.sin(b)+z*Math.cos(b)+cam.z;const f=PER/Math.max(80,PER-z);return[W/2+x*f,H/2+y*f,f]};
+  ov.addEventListener('pointermove',e=>{if(ov.classList.contains('pag'))return;mvx=e.clientX-mx;mvy=e.clientY-my;mx=e.clientX;my=e.clientY;
+   tgt.ry=(mx/W-.5)*30;tgt.rx=-6-(my/H-.5)*16;
+   if(Math.abs(mvx)+Math.abs(mvy)<1)return;wake();moved+=Math.abs(mvx)+Math.abs(mvy);
+   const r=Math.max(110,U*1.3);O.forEach(o=>{const[sx,sy,f]=proj(o),dx=sx-mx,dy=sy-my,d=Math.hypot(dx,dy);if(d<r){const k=(1-d/r),inv=1/f;o.home=false;
+    o.v.x+=(mvx*1.1+dx/(d||1)*7)*k*inv;o.v.y+=(mvy*1.1+dy/(d||1)*7)*k*inv;o.v.z+=(R()-.5)*30*k}})});
+  ov.addEventListener('pointerdown',e=>{moved=0});
+  ov.addEventListener('wheel',e=>{if(ov.classList.contains('pag'))return;e.preventDefault();tgt.z=Math.max(-800,Math.min(900,tgt.z-e.deltaY*.8))},{passive:false});
+  ov.querySelector('.g3o').addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&moved<12)P.open(O[+b.dataset.k].i)});
+  const tick=now=>{const dt=Math.min(40,now-last)/16.67;last=now;
+   if(!sorted&&now>idleAt){sorted=true;const ord=[...O].sort((a,b)=>a.ord-b.ord);ord.forEach((o,j)=>o.t=now+j*14)}
+   let nh=0;
+   O.forEach((o,k)=>{if(sorted&&!o.home&&now>=o.t)o.home=true;
+    if(o.home){nh++;o.v.x+=(o.h.x-o.p.x)*.09*dt;o.v.y+=(o.h.y-o.p.y)*.09*dt;o.v.z+=(o.h.z-o.p.z)*.09*dt;const fr=Math.pow(.72,dt);o.v.x*=fr;o.v.y*=fr;o.v.z*=fr}
+    else{const fr=Math.pow(.94,dt);o.v.x*=fr;o.v.y*=fr;o.v.z*=fr;o.v.y+=Math.sin(now/1300+o.ph)*.02*dt;
+     if(o.p.z<-1600)o.v.z+=(-900-o.p.z)*.01*dt;if(o.p.z>120)o.v.z-=(o.p.z-120)*.02*dt;const lim=W*.9;if(Math.abs(o.p.x)>lim)o.v.x-=Math.sign(o.p.x)*1.2*dt;if(Math.abs(o.p.y)>H*.85)o.v.y-=Math.sign(o.p.y)*1.2*dt}
+    o.p.x+=o.v.x*dt;o.p.y+=o.v.y*dt;o.p.z+=o.v.z*dt;
+    els[k].style.transform=`translate3d(${o.p.x.toFixed(1)}px,${o.p.y.toFixed(1)}px,${o.p.z.toFixed(1)}px) translate(-50%,-50%)`});
+   const k=P.reduce?1:.05;cam.rx+=(tgt.rx-cam.rx)*k;cam.ry+=(tgt.ry-cam.ry)*k;cam.z+=(tgt.z-cam.z)*k;
+   w.style.transform=`translateZ(${cam.z.toFixed(1)}px) rotateX(${cam.rx.toFixed(2)}deg) rotateY(${cam.ry.toFixed(2)}deg)`;
+   ov.style.setProperty('--ord',(nh/O.length).toFixed(3));ov.style.setProperty('--zf',Math.max(0,Math.min(1,cam.z/600)).toFixed(3));
+   raf=requestAnimationFrame(tick)};
+  if(P.reduce){O.forEach(o=>{o.p={...o.h};o.home=true});sorted=true}
+  raf=requestAnimationFrame(tick);
  })};
 
 // ---------- storia ----------

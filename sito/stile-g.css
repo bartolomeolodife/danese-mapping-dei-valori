@@ -222,9 +222,9 @@ html.st-g body.gcover{overflow:hidden}
 .g3q.tl{left:calc(var(--u)*-3.5);top:calc(var(--u)*-3.5)}.g3q.tr{left:calc(var(--u)*3.5);top:calc(var(--u)*-3.5);transform:translateX(-100%)}
 .g3q.bl{left:calc(var(--u)*-3.5);top:calc(var(--u)*3.5 - 11px)}.g3q.br{left:calc(var(--u)*3.5);top:calc(var(--u)*3.5 - 11px);transform:translateX(-100%)}
 .g3o{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.gob{position:absolute;left:0;top:0;width:var(--w);border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transform:translate3d(var(--x),var(--y),var(--z)) translate(-50%,-50%);transition:transform 2.2s cubic-bezier(.16,.84,.2,1) var(--in),opacity 1s var(--in)}
-.gob.pre{transform:translate3d(calc(var(--x)*2.4),calc(var(--y)*2.4),-2600px) translate(-50%,-50%);opacity:0}
-.gob img{display:block;width:100%;height:auto;animation:gbob 8s ease-in-out infinite;animation-delay:var(--dl);transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+.gob{position:absolute;left:0;top:0;width:var(--w);border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.g3m{position:absolute;left:0;top:0;transform-style:preserve-3d;opacity:calc(.08 + var(--ord,0)*.92);transition:opacity .4s}
+.gob img{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.75,.15,1);user-select:none}
 @keyframes gbob{50%{translate:0 -8px}}
 .gob:hover img{transform:scale(1.25)}
 .gob .glab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(30px);background:#fff;border:1px solid #000;padding:7px 11px;font:700 12px/1.15 var(--sans);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
@@ -346,3 +346,6 @@ html.st-g .card{display:none!important}
 /* la pagina che entra non deve tenere la trasformazione: altrimenti i riquadri fissi (leggi tutto, foto) si aprono fuori vista */
 html.st-g .view{animation-fill-mode:backwards}
 html.st-g .tavcard .tc{display:none}
+.gintro .g3{cursor:crosshair}
+.g3w{top:47%}
+@media(max-width:860px){.g3w{top:36%}.gctr p{display:none}}
