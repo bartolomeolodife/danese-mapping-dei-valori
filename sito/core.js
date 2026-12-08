@@ -142,10 +142,10 @@ P.stepper=(sec,n,onStep,start=0)=>{let k=-1,busy=false,t=0,last=0,ty=null;const 
  return{set,get k(){return k},stop(){removeEventListener('wheel',wheel);removeEventListener('keydown',key)},align}};
 P.topH=()=>document.body.classList.contains('bk')?102:52;
 // scorrimento normale che fa avanzare i passi (8/12: niente blocco della rotella)
-P.scrub=(sec,n,on)=>{let k=-1;sec.style.setProperty('--n',n);const H=()=>Math.max(1,sec.offsetHeight-(innerHeight-P.topH()));
+P.scrub=(sec,n,on)=>{let k=-1;sec.style.setProperty('--n',n);{const pin=sec.querySelector('.pin');if(pin&&!pin.querySelector('.updn')){const u=document.createElement('div');u.className='updn';u.innerHTML='<button type="button" data-d="-1" aria-label="passo prima">↑</button><button type="button" data-d="1" aria-label="passo dopo">↓</button>';pin.append(u);u.onclick=e=>{const b=e.target.closest('button');if(b)api.go(Math.max(0,Math.min(n-1,k+ +b.dataset.d)))}}}const H=()=>Math.max(1,sec.offsetHeight-(innerHeight-P.topH()));
  const f=()=>{const p=Math.min(.9999,Math.max(0,(P.topH()-sec.getBoundingClientRect().top)/H())),j=Math.floor(p*n);if(j!==k){k=j;on(k)}};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);requestAnimationFrame(f);
- return{get k(){return k},stop(){removeEventListener('scroll',f);removeEventListener('resize',f)},go(j){scrollTo({top:sec.getBoundingClientRect().top+scrollY-P.topH()+(j+.35)/n*H(),behavior:P.reduce?'auto':'smooth'})}}};
+ const api={get k(){return k},stop(){removeEventListener('scroll',f);removeEventListener('resize',f)},go(j){scrollTo({top:sec.getBoundingClientRect().top+scrollY-P.topH()+(j+.35)/n*H(),behavior:P.reduce?'auto':'smooth'})}};return api};
 P.arrow=(label='scorri')=>`<button class="arrow" type="button" aria-label="${label}"><img src="sito/freccia.svg" alt=""><span>${label}</span></button>`;
 
 // ---------- spazio: oggetti sospesi, uno viene in primo piano ----------
@@ -154,6 +154,7 @@ P.space=(el,items,o)=>{const cols=o.cols||4;
  el.classList.add('space');el.innerHTML=`<div class="stage" style="grid-template-columns:repeat(var(--sc,${cols}),minmax(0,1fr))">${items.map((it,k)=>`<div class="fl" data-k="${it.key}" tabindex="0" role="button" aria-label="${P.esc(it.title)}"><div class="in" style="--dl:${(-k*1.3).toFixed(1)}s;--z:${[-40,0,-90,-20,-60,-10,-80,-30][k%8]}px;--rx:${[2,-2,1,-1][k%4]}deg;--ry:${[-3,2,-1,3][k%4]}deg"><div class="face"></div><div class="nm"><b>${P.esc(it.title)}</b><span>${P.esc(it.sub||'')}</span></div>${it.extra||''}</div></div>`).join('')}</div><div class="focus-layer"></div>`;
  items.forEach(it=>o.face(it,el.querySelector(`.fl[data-k="${it.key}"] .face`)));
  const stage=el.querySelector('.stage'),layer=el.querySelector('.focus-layer');
+ {const t=document.createElement('div');t.className='sgt';t.innerHTML='<button type="button" data-m="spazio" aria-pressed="true">spazio</button><button type="button" data-m="griglia" aria-pressed="false">griglia</button>';el.append(t);t.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.classList.toggle('griglia',b.dataset.m==='griglia');P.$$('button',t).forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(()=>dispatchEvent(new Event('resize')),60)}}
  if(!P.reduce&&matchMedia('(hover:hover)').matches)el.addEventListener('pointermove',e=>{if(el.classList.contains('focus'))return;const r=el.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;stage.style.transform=`rotateY(${dx*4}deg) rotateX(${-dy*3}deg)`});
  el.addEventListener('pointerleave',()=>stage.style.transform='');
  el.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f&&!el.classList.contains('focus'))o.go(f.dataset.k)});
@@ -206,6 +207,7 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
  if(sec.crumbs)crumbs.push(...sec.crumbs(sub));
  P.$('.crumbs').innerHTML=crumbs.map(([t,h],k)=>k===crumbs.length-1?`<b>${P.esc(t)}</b>`:`<a href="#/${h}">${P.esc(t)}</a><i>›</i>`).join('');
  {const hb=crumbs.length<2&&P.hist.length<2;P.$('.back').hidden=hb;const nx=P.nextOf(key),f=P.$('.fwd');f.hidden=!nx;if(nx){f.href='#/'+nx;f.querySelector('.fwl').textContent=P.SEC[nx]?P.SEC[nx].label:nx;f.setAttribute('aria-label','avanti: '+(P.SEC[nx]?P.SEC[nx].label:nx))}document.body.classList.toggle('bk',!hb||!!nx)}
+ {const pt=P.$('.ptitle');if(pt)pt.textContent=crumbs[crumbs.length-1][0]}
  document.title=crumbs.map(c=>c[0]).reverse().join(' · ')+' — analisi danese 2026'};
 // ordine di lettura e menu (8/12, Ale)
 P.MENU=[['ricerca','Ricerca',[['ricerca/storia','Storia'],['ricerca/tipologiche','Le tavole tipologiche']]],

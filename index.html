@@ -7,19 +7,21 @@
 <link rel="preload" href="sito/font/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sito/app.css">
 <link rel="stylesheet" href="sito/griglia.css">
-<script>(()=>{const q=new URLSearchParams(location.search),g=q.get("griglia");if(g)document.documentElement.classList.add("gr","gr-"+g);if(q.has("mostra"))document.documentElement.classList.add("gshow")})()</script>
+<link rel="stylesheet" href="sito/stile-g.css">
+<script>(()=>{const q=new URLSearchParams(location.search),g=q.get("griglia");if(g)document.documentElement.classList.add("gr","gr-"+g);const st=q.get("stile");if(st)document.documentElement.classList.add("st-"+st);if(q.has("mostra"))document.documentElement.classList.add("gshow")})()</script>
 </head>
 <body>
 <header class="top">
  <a class="brand" href="#/">analisi danese 2026<span>ISIA Roma Design</span></a>
 
  <nav class="crumbs" aria-label="dove sei"></nav>
+ <b class="ptitle" aria-hidden="true"></b>
  <button class="burger" type="button" aria-expanded="false" aria-controls="mnu"><span class="w">menu</span><span class="bx" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </header>
 <nav class="mnu" id="mnu" hidden aria-label="sezioni"></nav>
 <main id="view"></main>
 <button class="back" type="button" hidden aria-label="torna indietro"><b>←</b> indietro</button>
-<a class="fwd" hidden href="#/"><span>avanti</span><b class="fwl"></b><b aria-hidden="true">→</b></a>
+<a class="fwd" hidden href="#/"><span>avanti</span><b class="fwl"></b><b class="fwa" aria-hidden="true">→</b></a>
 <footer class="foot"><div><b>Progetto</b>Fare book Danese Milano. Design del Prodotto 3, prof. Massimiliano Datti, ISIA Roma, 2026.</div><div><b>Autori</b>Bartolomeo Lodi-Fè, Alessandro dell’Aquila</div><div><b>Fonti</b>Accanto a ogni numero. R = dato rilevato con link, L = nostra lettura. <a href="vecchio.html">Versione precedente del sito</a></div><div><b>Avvertenza</b>Progetto di studio, non è un sito di Danese Milano né dei marchi citati. Versione in lavorazione.</div></footer>
 <script src="sito/d3.min.js"></script>
 <script src="sito/topojson-client.min.js"></script>

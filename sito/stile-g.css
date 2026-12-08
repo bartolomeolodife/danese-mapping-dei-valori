@@ -1,0 +1,186 @@
+/* PROVA «G» (8/12/2026, da confermare con Ale): il modo di navigare e la tipografia di gufram.it adattati ai nostri contenuti.
+   Si accende con ?stile=g. Cose riprese: barra di navigazione come una scatola sospesa al centro con menu, titolo della pagina e
+   comandi; tasti quadrati con filetto; pagine divise: immagine a tutta altezza a sinistra, pannello di testo a destra separato da
+   un filetto; maiuscolo per titoli, etichette e comandi; griglia di quadrati separati da filetti neri; «spazio / griglia» in basso
+   al centro; movimenti morbidi. Il carattere di Gufram (The Future, Displaay) è a pagamento: qui Switzer. */
+
+html.st-g{--bar:0px;--top:76px;--ink:#000;--line:#000;--grey:#555;--m:16px;
+ --sans:Switzer,"Helvetica Neue",Helvetica,Arial,sans-serif;--box:min(460px,34vw);--hb:44px;--ez:cubic-bezier(.22,.8,.22,1)}
+html.st-g body{font:500 14px/20px var(--sans);letter-spacing:0}
+html.st-g *{font-variation-settings:normal!important;font-stretch:normal!important}
+html.st-g svg text{font-family:var(--sans)}
+html.st-g h1,html.st-g h2,html.st-g h3{font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
+
+/* ---- la scatola di navigazione ---- */
+html.st-g .top{position:fixed;inset:16px auto auto 50%;transform:translateX(-50%);width:var(--box);height:var(--hb);padding:0;gap:0;background:#fff;backdrop-filter:none;border:1px solid #000;display:grid;grid-template-columns:var(--hb) 1fr var(--hb);align-items:center;z-index:90;transition:left .5s var(--ez),width .5s var(--ez),transform .5s var(--ez)}
+html.st-g .top .brand,html.st-g .top .crumbs{display:none}
+html.st-g .top .ptitle{grid-column:2;grid-row:1;text-align:center;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+html.st-g .burger{grid-column:1;grid-row:1;margin:0;width:var(--hb);height:var(--hb);padding:0;justify-content:center}
+html.st-g .burger .w{display:none}
+html.st-g .burger .bx{width:18px;height:12px}
+html.st-g .burger .bx i{height:2px}
+html.st-g .burger .bx i:nth-child(2){top:5px}html.st-g .burger .bx i:nth-child(3){top:10px}
+html.st-g .burger[aria-expanded="true"] .bx i:nth-child(1),html.st-g .burger[aria-expanded="true"] .bx i:nth-child(3){top:5px}
+html.st-g body.bk::before{display:none}
+/* sulle pagine divise la scatola sta nel pannello di destra, come su Gufram */
+html.st-g body:has(.scr) .top,html.st-g body:has(.focus-box) .top{left:calc(100vw - var(--m) - (33.333vw - 2*var(--m)) / 2 - var(--sbw,0px));width:calc(33.333vw - 2*var(--m))}
+
+/* tasti quadrati: indietro in alto a sinistra, avanti in alto a destra con l'etichetta della sezione */
+html.st-g .back,html.st-g .fwd{top:16px;height:var(--hb);background:#fff;color:#000;border:1px solid #000;padding:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+html.st-g .back{left:var(--m);width:var(--hb);justify-content:center;font-size:0}
+html.st-g .back b{font-size:20px}
+html.st-g .back:hover,html.st-g .fwd:hover{background:#000;color:#fff;transform:none}
+html.st-g .fwd{right:var(--m);padding:0 0 0 14px;gap:14px;max-width:calc(50vw - var(--box)/2 - 2*var(--m))}
+html.st-g .fwd span{display:none}
+html.st-g .fwd .fwa{width:var(--hb);height:var(--hb);display:grid;place-items:center;border-left:1px solid currentColor;font-size:18px}
+html.st-g body:has(.scr) .fwd,html.st-g body:has(.focus-box) .fwd{top:auto;bottom:16px}
+
+/* ---- il menu esce dalla scatola ---- */
+html.st-g .mnu{position:fixed;inset:calc(16px + var(--hb) - 1px) auto auto 50%;transform:translateX(-50%);width:var(--box);max-height:calc(100vh - 100px);display:block;padding:0;border:1px solid #000;background:#fff;z-index:89;overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path .45s var(--ez)}
+html.st-g .mnu.on{clip-path:inset(0 0 0 0)}
+html.st-g body:has(.scr) .mnu,html.st-g body:has(.focus-box) .mnu{left:calc(100vw - var(--m) - (33.333vw - 2*var(--m)) / 2);width:calc(33.333vw - 2*var(--m))}
+html.st-g .mnu section{border-top:0;border-bottom:1px solid #000;padding:18px 18px 14px;text-align:center;opacity:1;transform:none}
+html.st-g .mnu h2{font-size:28px;line-height:30px;margin:0 0 8px;letter-spacing:-.01em}
+html.st-g .mnu h2 small{display:none}
+html.st-g .mnu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
+html.st-g .mnu li a{font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 0}
+html.st-g .mnu li a .n{display:none}
+html.st-g body.mopen::after{content:"";position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);animation:gfade .35s both}
+@keyframes gfade{from{opacity:0}}
+
+/* ---- testate, etichette, comandi ---- */
+html.st-g .kick{font-size:11px;line-height:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#000}
+html.st-g .hd h1{font-size:34px;line-height:36px}
+html.st-g .hd p{font-size:14px;line-height:20px}
+html.st-g .chip,html.st-g .btn{border:1px solid #000;border-radius:0;font-size:11px;line-height:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:9px 12px;background:#fff;color:#000}
+html.st-g .chip[aria-pressed="true"],html.st-g .btn{background:#000;color:#fff}
+html.st-g .s{font-size:12px;line-height:16px}
+html.st-g .rl{font-size:9px}
+/* «passa a»: barra nera a tutta larghezza, come «acquista» */
+html.st-g .next{padding:0;border:0;margin:0}
+html.st-g .next a{display:flex;justify-content:center;width:100%;background:#000;color:#fff;border:0;padding:18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+html.st-g .next a span{color:#aaa;font-size:11px}
+html.st-g .foot{border-top:1px solid #000;font-size:11px;line-height:15px;text-transform:none}
+html.st-g .foot b{text-transform:uppercase;font-size:11px;letter-spacing:.03em}
+
+/* ---- pagine divise (metodo, taglio, vision): immagine a sinistra a tutta altezza, pannello a destra ---- */
+html.st-g .scr>.pin{top:0;height:100vh;padding:0;gap:0;grid-template-columns:66.667% 33.333%;align-items:stretch}
+html.st-g .scr>.pin>.trio,html.st-g .scr>.pin>.vsr,html.st-g .scr>.pin>.tgm{grid-column:1;grid-row:1}
+html.st-g .scr>.pin>.txt,html.st-g .scr>.pin>.tgl{grid-column:2;grid-row:1;border-left:1px solid #000;padding:calc(16px + var(--hb) + 22px) var(--m) 80px;height:100%;background:#fff;align-items:flex-start}
+html.st-g .scr .trio{height:auto;margin:90px 48px 48px}
+html.st-g .scr .vsr{align-self:center;padding:0 48px}
+html.st-g .scr .txt article{top:calc(16px + var(--hb) + 22px);left:var(--m);right:var(--m);transform:translateY(14px)}
+html.st-g .scr .txt article.on{transform:none}
+html.st-g .scr .txt .kick{border-bottom:1px solid #000;padding-bottom:10px;margin-bottom:14px}
+html.st-g .scr .txt h2{font-size:30px;line-height:32px;margin:0 0 14px}
+html.st-g .scr .txt p{font-size:14px;line-height:20px;max-width:none;margin:0 0 12px}
+html.st-g .scr .txt p.big2{font-size:20px;line-height:24px;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+html.st-g .scr .txt .q4{font-size:13px;line-height:18px}
+html.st-g .scr .txt .q4 li{border-top:1px solid #000}
+html.st-g .prog{display:none}
+html.st-g .scr .arrow{display:none}
+html.st-g .updn{position:absolute;right:var(--m);bottom:16px;display:flex;flex-direction:column;z-index:5}
+html.st-g .updn button{width:var(--hb);height:var(--hb);border:1px solid #000;background:#fff;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+html.st-g .updn button+button{border-top:0}
+html.st-g .updn button:hover{background:#000;color:#fff}
+.updn{display:none}html.st-g .updn{display:flex}
+/* vision: la frase grande occupa l'immagine */
+html.st-g .vtab{gap:0;margin-bottom:28px}
+html.st-g .vtab button{border:1px solid #000;margin-right:-1px;padding:9px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+html.st-g .vtab button.on{background:#000;color:#fff}
+html.st-g .vlab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#000}
+html.st-g .vtx{font-size:clamp(34px,3.6vw,58px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:18ch;text-transform:uppercase}
+html.st-g .vtx.man{text-transform:none;font-weight:500}
+/* taglio: il numero enorme nel pannello, la mappa a sinistra */
+html.st-g .tgq{font-size:22px;line-height:24px;text-transform:uppercase}
+html.st-g .tgn{font-size:96px!important;line-height:92px!important;font-weight:700;letter-spacing:-.04em}
+html.st-g .tgm{height:calc(100vh - 140px);margin:70px auto;justify-self:center;max-width:none}
+html.st-g .tgs{border-top:1px solid #000;padding-top:10px}
+
+/* ---- spazio / griglia (competitor, tipologiche, economia) ---- */
+html.st-g .space .fl .face{border:0;background:transparent}
+html.st-g .space .fl .nm{justify-content:center}
+html.st-g .space .fl .nm b{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+html.st-g .space .fl .nm span,html.st-g .space .fl .why{display:none}
+.sgt{display:none}
+html.st-g .sgt{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:#fff}
+html.st-g .sgt button{border:1px solid #000;background:#fff;padding:0 16px;height:var(--hb);font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+html.st-g .sgt button+button{border-left:0}
+html.st-g .sgt button[aria-pressed="true"]{background:#000;color:#fff}
+html.st-g .space.focus .sgt{display:none}
+html.st-g .space.griglia{margin:0 calc(-1*var(--m))}
+html.st-g .space.griglia .stage{gap:0;transform:none!important;border-top:1px solid #000}
+html.st-g .space.griglia .fl{border-right:1px solid #000;border-bottom:1px solid #000;aspect-ratio:1}
+html.st-g .space.griglia .fl .in{animation:none;transform:none!important;height:100%;display:grid;place-items:center}
+html.st-g .space.griglia .fl .face{width:70%;height:auto;aspect-ratio:auto;padding:0}
+html.st-g .space.griglia .fl .nm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;border:1px solid #000;background:#fff;padding:8px 12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+html.st-g .space.griglia .fl:hover .nm{opacity:1}
+html.st-g .space.griglia .fl:hover .face{transform:none}
+html.st-g .tavsp.griglia .fl .face{width:100%;height:100%}
+/* la scheda in primo piano: filetti invece di cornici */
+html.st-g .focus-box{border:1px solid #000}
+html.st-g .focus-box .fh{border-bottom:1px solid #000;padding:12px var(--m)}
+html.st-g .focus-box .fh h2{font-size:26px;line-height:28px}
+html.st-g .sch .ctile{border:0;border-left:1px solid #000;padding:0 0 0 var(--m)}
+html.st-g .sch .ctile h3{font-size:14px;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #000;padding-bottom:10px}
+html.st-g .sch .sd{font-size:15px;line-height:21px}
+html.st-g .sn dd{font-size:40px;line-height:40px;font-weight:700;letter-spacing:-.03em}
+html.st-g .sn div{border-top:1px solid #000}
+
+/* ---- mercato: righe come gli elenchi di Gufram, carte in una griglia di filetti ---- */
+html.st-g .mkh{padding:110px var(--m) 40px}
+html.st-g .mkh h1{font-size:clamp(40px,5vw,84px);line-height:1.05;letter-spacing:-.03em;text-transform:uppercase;max-width:18ch}
+html.st-g .mkn{border-top:1px solid #000}
+html.st-g .mkn a{border-right:1px solid #000;padding:16px 16px 12px 0;margin-right:16px}
+html.st-g .mkn b{font-weight:700;letter-spacing:-.04em}
+html.st-g .mkx{padding:30px var(--m) 30px}
+html.st-g .mkxh h2{text-transform:uppercase;font-size:clamp(30px,3.4vw,56px);line-height:1.05}
+html.st-g .mkr{border-top:1px solid #000;padding:0}
+html.st-g .mkr header{padding:16px 16px 16px 0;border-right:1px solid #000}
+html.st-g .mkr header h3{font-size:26px}
+html.st-g .mkr header p.hw{text-transform:uppercase;font-size:13px}
+html.st-g .mkr.mid{background:none;margin:0;padding:0}
+html.st-g .mkcs{gap:0}
+html.st-g .mkc{border:0;border-right:1px solid #000;border-bottom:1px solid #000;padding:16px;transition:background .25s,color .25s}
+html.st-g .mkc:hover{background:#000;color:#fff}
+html.st-g .mkc:hover b.up,html.st-g .mkc:hover b.dn,html.st-g .mkc:hover .mkw,html.st-g .mkc:hover .mks{color:#fff}
+html.st-g .mkc:hover .mkl img{filter:invert(1)}
+html.st-g .mkc.me{border:0;border-right:1px solid #000;border-bottom:1px solid #000;box-shadow:inset 0 0 0 3px #000}
+html.st-g .mkc b{font-weight:700;letter-spacing:-.03em}
+
+/* ---- storia: solo tipografia ---- */
+html.st-g .per .yr{font-weight:700;letter-spacing:-.04em}
+html.st-g .per h3{text-transform:uppercase}
+html.st-g .tlbar button{font-weight:700;font-size:12px}
+
+/* ---- movimento: ogni pagina entra salendo piano ---- */
+html.st-g .view{animation:gin .6s var(--ez) both}
+@keyframes gin{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){html.st-g .view{animation:none}html.st-g .mnu{transition:none}}
+
+/* ---- telefono ---- */
+@media(max-width:860px){
+ html.st-g{--box:calc(100vw - 2*var(--m) - 2*var(--hb) - 16px)}
+ html.st-g body:has(.scr) .top,html.st-g body:has(.focus-box) .top,html.st-g body:has(.scr) .mnu,html.st-g body:has(.focus-box) .mnu{left:50%;width:var(--box)}
+ html.st-g .fwd{padding:0;max-width:none}html.st-g .fwd .fwl{display:none}html.st-g .fwd .fwa{border-left:0}
+ html.st-g body:has(.scr) .fwd{top:16px;bottom:auto}
+ html.st-g .scr>.pin{grid-template-columns:1fr;grid-template-rows:45vh 1fr}
+ html.st-g .scr>.pin>.trio,html.st-g .scr>.pin>.vsr,html.st-g .scr>.pin>.tgm{grid-row:1;margin:76px 16px 0}
+ html.st-g .scr>.pin>.txt,html.st-g .scr>.pin>.tgl{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #000;padding:16px}
+ html.st-g .scr .txt article{top:16px}
+ html.st-g .tgm{height:auto;margin:76px 16px 0}
+ html.st-g .vtx{font-size:24px}
+}
+
+/* aggiustamenti */
+html.st-g .updn{bottom:calc(16px + var(--hb) + 10px)}
+html.st-g .scr .vsr{align-self:start;padding:104px 48px 48px}
+html.st-g .view>.wrap:first-child,html.st-g .view>.prod{padding-top:28px}
+html.st-g .space .fl .nm{margin-top:14px}
+html.st-g body,html.st-g body.bk{--top:76px}
+html.st-g #view:has(.view>.scr:first-child){padding-top:0}
+html.st-g .scr>.pin>.tgl{align-items:stretch}
+html.st-g .tg .txt article{top:0;left:0;right:0}
+html.st-g .tg .txt{height:clamp(260px,40vh,380px)}
+html.st-g .tgy{text-transform:uppercase;font-weight:700;font-size:11px!important;letter-spacing:.04em;color:#000}
+.ptitle{display:none}html.st-g .ptitle{display:block}
