@@ -184,3 +184,28 @@ html.st-g .tg .txt article{top:0;left:0;right:0}
 html.st-g .tg .txt{height:clamp(260px,40vh,380px)}
 html.st-g .tgy{text-transform:uppercase;font-weight:700;font-size:11px!important;letter-spacing:.04em;color:#000}
 .ptitle{display:none}html.st-g .ptitle{display:block}
+
+/* caratteri da provare (8/12, Ale: «un carattere con più anima»): ?stile=g&font=b|f|s|d — tutti liberi (OFL) */
+@font-face{font-family:"Bricolage Grotesque";font-weight:500;font-style:normal;font-display:swap;src:url(font/bricolage-grotesque-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-style:normal;font-display:swap;src:url(font/bricolage-grotesque-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-style:normal;font-display:swap;src:url(font/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:500;font-style:normal;font-display:swap;src:url(font/familjen-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-style:normal;font-display:swap;src:url(font/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-weight:500;font-style:normal;font-display:swap;src:url(font/syne-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-weight:700;font-style:normal;font-display:swap;src:url(font/syne-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-weight:800;font-style:normal;font-display:swap;src:url(font/syne-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Darker Grotesque";font-weight:500;font-style:normal;font-display:swap;src:url(font/darker-grotesque-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Darker Grotesque";font-weight:700;font-style:normal;font-display:swap;src:url(font/darker-grotesque-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Darker Grotesque";font-weight:900;font-style:normal;font-display:swap;src:url(font/darker-grotesque-latin-900-normal.woff2) format("woff2")}
+html.st-g.ft-b{--sans:"Bricolage Grotesque",Switzer,sans-serif}
+html.st-g.ft-f{--sans:"Familjen Grotesk",Switzer,sans-serif}
+html.st-g.ft-s{--sans:Syne,Switzer,sans-serif}
+html.st-g.ft-d{--sans:"Darker Grotesque",Switzer,sans-serif}
+html.st-g.ft-b h1,html.st-g.ft-b h2,html.st-g.ft-b .vtx,html.st-g.ft-b .tgn,html.st-g.ft-b .mkn b,html.st-g.ft-b .sn dd{font-weight:800;letter-spacing:-.025em}
+html.st-g.ft-s h1,html.st-g.ft-s h2,html.st-g.ft-s .vtx,html.st-g.ft-s .tgn,html.st-g.ft-s .mkn b{font-weight:800;letter-spacing:-.03em}
+html.st-g.ft-s body{font-size:13.5px}
+html.st-g.ft-d body{font-size:17px;line-height:21px}
+html.st-g.ft-d .scr .txt p{font-size:18px;line-height:22px}
+html.st-g.ft-d h1,html.st-g.ft-d h2,html.st-g.ft-d .vtx,html.st-g.ft-d .tgn,html.st-g.ft-d .mkn b{font-weight:900;letter-spacing:-.01em}
+html.st-g.ft-d .kick,html.st-g.ft-d .chip,html.st-g.ft-d .btn,html.st-g.ft-d .mnu li a{font-size:14px}
+html.st-g.ft-s .mkn b{font-size:clamp(26px,2.8vw,48px)}
