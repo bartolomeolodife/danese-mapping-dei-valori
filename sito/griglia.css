@@ -128,3 +128,20 @@ html.gr-b .mkr header p.hw{font-size:var(--t1);line-height:var(--l1)}
 /* griglia visibile per le prove: ?mostra */
 html.gshow body::after{content:"";position:fixed;top:0;bottom:0;left:var(--m);right:var(--m);pointer-events:none;z-index:9999;
  background:repeating-linear-gradient(90deg,rgba(255,0,60,.08) 0 var(--col),transparent var(--col) calc(var(--col) + var(--g))),repeating-linear-gradient(180deg,transparent 0 3px,rgba(0,120,255,.12) 3px 4px)}
+
+/* evidenziazioni con interlinea svizzera: il blocco copre ascendenti e discendenti, quindi i titoli evidenziati hanno interlinea 1,12 */
+html.gr mark{padding:0 .08em;margin:0 -.04em}
+html.gr .mkh h1{line-height:76px}
+html.gr-b .mkh>h1{line-height:100px}
+html.gr .vtx{line-height:56px}
+html.gr .vtx.man{line-height:44px}
+html.gr .mkxh h2{line-height:56px}
+html.gr .mkr.mid{margin:0;padding-left:0;padding-right:0}
+/* il blocco nero alto quanto le lettere (1,06 em), non quanto la riga: così con l’interlinea stretta non copre la riga sopra */
+html.gr mark{background-size:0% 1.06em;background-position:0 70%;padding:0 .08em}
+html.gr .on mark,html.gr .mnu.on li a:hover mark,html.gr .mnu.on li a.on mark{background-size:100% 1.06em}
+html.gr .mnu.on li a mark{background-size:0% 1.06em}
+html.gr .vtx.one span.hl{background:linear-gradient(#000,#000) no-repeat 0 70%/100% 1.06em;box-shadow:none;padding:0 .06em}
+html.gr .mkh h1{line-height:var(--l6)}
+html.gr .vtx{line-height:var(--l5)}
+html.gr-b .mkh>h1{line-height:var(--l7)}
