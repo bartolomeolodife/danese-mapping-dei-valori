@@ -349,3 +349,11 @@ html.st-g .tavcard .tc{display:none}
 .gintro .g3{cursor:crosshair}
 .g3w{top:47%}
 @media(max-width:860px){.g3w{top:36%}.gctr p{display:none}}
+
+/* 8/12 (Ale): titolo e logo al centro; quando gli oggetti tornano sulla mappa il titolo si fa da parte */
+.gctr{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,86vw);text-align:center;border:0;background:none;padding:0;pointer-events:none;opacity:calc((1 - var(--ord,0)) * (1 - var(--zf,0)));transition:opacity .5s}
+.gctr .glogo{width:88px;display:block;margin:0 auto 20px}
+.gctr h1{font-size:clamp(30px,3.8vw,56px);line-height:1;margin:0 0 12px}
+.gctr p{max-width:44ch;margin:0 auto 18px;background:rgba(255,255,255,.85)}
+.gctr .gstart{pointer-events:auto}
+@media(max-width:860px){.g3w{top:47%}.gctr .glogo{width:64px}}
