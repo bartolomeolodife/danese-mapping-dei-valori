@@ -1,5 +1,5 @@
 // intro, storia, tipologiche
-P.intro=()=>{P.$$('.parts a').forEach(a=>a.classList.remove('on'));P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;
+P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.introG();P.$$('.parts a').forEach(a=>a.classList.remove('on'));P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;
  let seen=false;try{seen=sessionStorage.getItem('dn-intro')==='1'}catch(e){}
  const ov=document.createElement('div');ov.className='intro';ov.innerHTML='<img class="logo" src="danese-logo.svg" alt="Danese Milano"><div class="sq"></div><div class="ttl"><h1>Danese Milano, letta da vicino.</h1><p>Una ricerca di Bartolomeo Lodi-Fè e Alessandro dell’Aquila per Design del Prodotto 3, prof. Massimiliano Datti, ISIA Roma 2026. I 180 prodotti del catalogo, ognuno al suo posto sulla mappa dei valori.</p><span class="btn go">clicca ovunque per iniziare →</span></div><i class="load"></i>';
  document.body.append(ov);let ready=false;
@@ -15,6 +15,32 @@ P.intro=()=>{P.$$('.parts a').forEach(a=>a.classList.remove('on'));P.$('.crumbs'
   Promise.race([wait,new Promise(r=>setTimeout(r,3500))]).then(()=>{ld.style.opacity=0;sq.classList.add('fly');sq.getBoundingClientRect();
    imgs.forEach(i=>{const dl=Math.random()*450;i.style.transition=`transform 1.15s cubic-bezier(.16,.84,.24,1) ${dl}ms,opacity .45s ${dl}ms`;i.style.opacity=1;i.style.transform='none'});
    setTimeout(()=>{sq.classList.remove('fly');imgs.forEach(i=>{i.style.transition='';i.style.transform=''});show()},1700)});
+ })};
+
+// ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
+P.PAGTXT={'ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','analisi':'Tutte le analisi in una pagina.','soluzione/scenari':'Come viviamo oggi: sei cambiamenti, sei gesti.','soluzione/progetto':'Dove si apre lo spazio per un nuovo progetto.'};
+P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
+ const ov=document.createElement('div');ov.className='gintro';
+ ov.innerHTML=`<div class="gsp"><div class="gfield"></div></div><div class="gctr"><img src="danese-logo.svg" alt="Danese Milano"><h1>Danese Milano, letta da vicino.</h1><p>Una ricerca di Bartolomeo Lodi-Fè e Alessandro dell’Aquila, Design del Prodotto 3, ISIA Roma 2026.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
+  <div class="gpag" hidden></div><div class="gtog"><button type="button" data-m="percorso" aria-pressed="true">percorso</button><button type="button" data-m="pagine" aria-pressed="false">pagine</button></div>`;
+ document.body.append(ov);document.body.classList.add('gcover');
+ const off=()=>{if(P.parse().length){ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
+ // pagine: tutte le sezioni in una griglia di quadrati
+ const desc=k=>P.PAGTXT[k]||((P.ANA.find(a=>'analisi/'+a[0]===k)||[])[2])||'';
+ ov.querySelector('.gpag').innerHTML=P.MENU.map(([m,t,L],j)=>{let n=0;return L.map(([h,l])=>`<a href="#/${h}" class="gpc"><span class="gn">${h==='analisi'?j+1:j+1+'.'+(++n)}</span><span class="gm">${t}</span><b>${P.esc(l)}</b><span class="gd">${P.esc(desc(h))}</span><span class="ga">→</span></a>`).join('')}).join('');
+ ov.querySelector('.gtog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pg=b.dataset.m==='pagine';P.$$('.gtog button',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));ov.classList.toggle('pag',pg);ov.querySelector('.gpag').hidden=!pg};
+ P.load().then(()=>{
+  // posizioni fisse (seme), una per casella di una griglia 6×7 con un po' di disordine; vuoto al centro del primo schermo
+  let sd=7;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
+  const L=P.D.filter(i=>P.IX[i.n]).map(i=>[i,R()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]),cols=6,rows=8,cells=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c+.5)/cols,y=(r+.5)/rows;if(r<2&&c>=2&&c<=3)continue;cells.push([c,r])}
+  const f=ov.querySelector('.gfield');
+  f.innerHTML=cells.slice(0,L.length).map(([c,r],k)=>{const i=L[k],w=Math.round(70+R()*110),x=(c+.15+R()*.55)/cols*100,y=(r+.12+R()*.6)/rows*100,z=(.3+R()).toFixed(2);
+   return `<button type="button" class="gob" data-n="${P.esc(i.n)}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--w:${w}px;--z:${z};--dl:${(-R()*7).toFixed(1)}s;--in:${(R()*.6).toFixed(2)}s"><img src="mappe/img/${P.IX[i.n]}" alt="" draggable="false"><span class="glab">${P.esc(i.n)}<i>${P.esc(P.des(i))}</i></span></button>`}).join('');
+  requestAnimationFrame(()=>ov.classList.add('in'));
+  f.addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&P.BY[b.dataset.n])P.open(P.BY[b.dataset.n])});
+  if(!P.reduce&&matchMedia('(hover:hover)').matches)ov.addEventListener('pointermove',e=>{ov.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));ov.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
+  const sp=ov.querySelector('.gsp');sp.addEventListener('scroll',()=>ov.style.setProperty('--sy',Math.min(1,sp.scrollTop/(innerHeight*.6)).toFixed(3)),{passive:true});
  })};
 
 // ---------- storia ----------
@@ -42,7 +68,7 @@ P.fcard=c=>{const f='sito/carte/'+c.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').r
   <div class="fr"><div class="pic"><img src="${f}" alt="${P.esc(c.n)}" loading="lazy"></div><div class="lab"><p class="k">nel frattempo · ${c.y}</p><p class="nm"><b>${P.esc(c.n)}</b> ${P.esc(c.a)}, ${c.y}</p></div></div>
   <div class="bk"><p class="k">${c.y} · intorno</p>${c.b.map(([t,s])=>`<p${t==='I'?'':' class="t"'}>${t==='I'?'':`<span class="rl">${t}</span>`}<span class="hl">${s}</span></p>`).join('')}<span class="tn" aria-hidden="true">↺</span></div></div></div>`};
 P.sec('ricerca/storia',{label:'Storia',
- mount(el){Promise.all([P.get('sito/storia.json')]).then(([S])=>{const yr=i=>+P.year(i)||0;
+ mount(el){Promise.all([P.get('sito/storia.json')]).then(([S])=>{const yr=i=>+P.year(i)||0;if(document.documentElement.classList.contains('st-g'))return this.mountG(el,S,yr);
   el.innerHTML=`<div class="tlbar" role="tablist">${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}<button type="button" data-k="end">→</button></div>
    <div class="strip" tabindex="0" aria-label="linea del tempo, scorri in orizzontale">
     <section class="per" style="grid-template-columns:minmax(300px,420px) auto" data-k="intro"><div class="tx"><p class="kick">1 · Ricerca</p><p class="yr">Chi è Danese</p><p class="sum">Dal 1957 a oggi in sette periodi, con i testi e le immagini dell’archivio Danese. Scorri verso destra.</p><p class="sum fch">Tra le foto ci sono carte bianche con l’angolo nero: sono prodotti Danese messi accanto a quello che succedeva in Italia e nel mondo. Cliccale per girarle.</p><p class="full">${P.esc(S[0].intro)}</p>${(S[0].cells||[]).filter(c=>c.k==='txt').map(c=>`<p class="cap">${P.esc(c.t)}</p>`).join('')}<p class="s" style="margin-top:8px"><span class="rl">R</span>testi e immagini: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026 · sintesi nostre (L)</p></div><div class="ph">${S[0].img.map(f=>`<img src="${f}" alt="" loading="lazy" data-z="${f}">`).join('')}</div></section>
@@ -64,6 +90,30 @@ P.sec('ricerca/storia',{label:'Storia',
    const k=cur.dataset.k,ki=btns.findIndex(b=>b.dataset.k===k);btns.forEach((b,j)=>b.classList.toggle('on',k!=='intro'&&j<=ki))};
   st.addEventListener('scroll',onS,{passive:true});onS();
  })}});
+
+// storia in griglia (prova ?stile=g, 8/12, Ale: «una griglia con molte foto e a volte riquadri con la storia scritta dentro»)
+P.SEC['ricerca/storia'].mountG=function(el,S,yr){
+ const tx=(k,yrs,t,who,sum,full,caps)=>`<article class="sgt-t" id="sg-${k}" data-k="${k}"><p class="sy">${yrs}</p><h3>${t}</h3>${who?`<p class="sw">${who}</p>`:''}<p class="ss">${sum}</p>${full?`<button type="button" class="sl" data-k="${k}">leggi tutto <b>↗</b></button>`:''}</article>`;
+ let h=tx('intro','1957 — oggi','Chi è Danese','','Dal 1957 a oggi in sette periodi. Tra le foto ci sono carte con l’angolo nero: prodotti Danese accanto a quello che succedeva in Italia e nel mondo. Cliccale per girarle.',1);
+ h+=(S[0].img||[]).map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
+ P.PER.forEach(([a,b,t,who,sum],k)=>{const s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
+  h+=tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,sum,1);
+  h+=P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('');
+  h+=s.img.map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
+  if(now.length)h+=`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`});
+ el.innerHTML=`<div class="tlbar" role="tablist"><button type="button" data-k="intro">inizio</button>${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="sgrid">${h}</div>
+  <div class="wrap"><p class="s"><span class="rl">R</span>testi e immagini: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026 · <span class="rl">L</span>sintesi nostre</p></div>${P.next('ricerca/tipologiche','Le tavole tipologiche')}
+  <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="lb" role="dialog" aria-label="immagine ingrandita"><img alt=""></div>`;
+ const g=el.querySelector('.sgrid'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.lb');
+ P.bind(g,P.BY);
+ g.addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
+  const l=e.target.closest('.sl');if(l){const k=l.dataset.k,s=k==='intro'?S[0]:S[+k+1],p=k==='intro'?null:P.PER[+k];
+   mod.querySelector('.gmc').innerHTML=`<p class="sy">${p?p[0]+' — '+p[1]:'1957 — oggi'}</p><h3>${p?p[2]:'Chi è Danese'}</h3><p class="gf">${P.esc((s&&s.intro)||'')}</p>${((s&&s.cells)||[]).filter(c=>c.k==='txt').map(c=>`<p class="gc">${P.esc(c.t)}</p>`).join('')}<p class="s"><span class="rl">R</span><a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a></p>`;mod.hidden=false;return}
+  const z=e.target.dataset.z;if(z){lb.querySelector('img').src=z;lb.classList.add('on')}});
+ mod.onclick=e=>{if(e.target===mod||e.target.closest('.gx'))mod.hidden=true};lb.onclick=()=>lb.classList.remove('on');
+ bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=el.querySelector('#sg-'+b.dataset.k);scrollTo({top:t.getBoundingClientRect().top+scrollY-P.topH()-bar.offsetHeight-8,behavior:P.reduce?'auto':'smooth'})};
+ const btns=P.$$('button',bar),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;btns.forEach(x=>x.classList.toggle('on',x.dataset.k===k))}}),{rootMargin:'-30% 0px -60% 0px'});
+ P.$$('.sgt-t',g).forEach(a=>io.observe(a));this.io=io};
 
 // ---------- tipologiche: le 8 tavole di Barto nello spazio ----------
 P.TCAT=['Ingresso e spazi comuni','Accessori per la tavola','Accessori vari','Scrivania e oggetti personali','Sedute e tavoli','Librerie e carrelli','Lampade','Edizioni d’arte'];
