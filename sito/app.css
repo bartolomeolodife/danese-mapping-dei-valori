@@ -620,13 +620,10 @@ body.bk::before{content:"";position:fixed;left:0;right:0;top:var(--bar);height:5
 @media(max-width:860px){.ecof{grid-template-columns:1fr;height:auto}.ecof .wheel{height:auto;width:100%}}
 
 /* competitor a tutta pagina (8/12/2026, Ale): loghi veri, scheda, mappa e confronto che usano lo spazio */
-.fl .face.logo{aspect-ratio:auto;height:max(140px,calc((100vh - var(--top) - 330px)/2));display:grid;place-items:center;padding:12% 14%}
-.face.logo .lg1{max-width:100%;max-height:46%;width:auto;height:auto}
+.fl .face.logo{aspect-ratio:auto;height:max(140px,calc((100vh - var(--top) - 330px)/2));display:grid;place-items:center;padding:10% 8%}
 .face.logo .lgs{display:flex;flex-direction:column;gap:10px;align-items:center;width:70%}
-.face.logo .lgs img{height:clamp(18px,2.2vw,30px);width:auto;max-width:100%}
 .fhl{display:flex;align-items:center}
-.fhl .lg1{height:clamp(26px,3vw,44px);width:auto}
-.fhl .lgs{display:flex;gap:18px;align-items:center}.fhl .lgs img{height:clamp(20px,2.2vw,32px);width:auto}
+.fhl{--lu:clamp(34px,3.4vw,54px)}.fhl .lgs{--lu:clamp(18px,1.8vw,28px);display:flex;gap:18px;align-items:center}
 .focus-box .fb:has(.sch),.focus-box .fb:has(.bigv){display:flex;flex-direction:column}
 .sch{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,26px);height:100%;min-height:0}
 .sch .schl{display:flex;flex-direction:column;gap:14px;overflow:auto}
@@ -664,8 +661,7 @@ body.bk::before{content:"";position:fixed;left:0;right:0;top:var(--bar);height:5
 .cxh{margin:8px 0 2px;font-size:12px;color:var(--grey);display:flex;gap:10px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .lbt{position:relative;height:54px;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;padding:8px 10px;transition:border-color var(--fast),opacity var(--fast)}
-.lbt .lg1{height:20px;max-width:100%;width:auto}
-.lbt .lgs{display:flex;flex-direction:column;gap:3px;align-items:center}.lbt .lgs img{height:9px;width:auto}
+.lbt{container-type:inline-size;--lu:24cqw}.lbt .lgs{--lu:13cqw;display:flex;flex-direction:column;gap:3px;align-items:center}
 .lbt .wm{font-size:13px;border:0;padding:0}
 .lbt .nb{position:absolute;right:4px;bottom:2px;font-size:10px;color:var(--grey)}
 .lbt[aria-pressed="true"]{border:2px solid var(--ink);box-shadow:inset 0 -4px 0 var(--bc)}
@@ -770,7 +766,7 @@ mark.u{color:var(--utopica)}mark.p{color:var(--pratica)}mark.c{color:var(--criti
 .mkc{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);padding:12px 14px 10px;color:inherit;text-decoration:none;transition:border-color var(--fast),transform var(--fast)}
 .mkc:hover{border-color:var(--ink)}
 .mkc.me{border:2px solid var(--ink)}
-.mkl{height:26px;display:flex;align-items:center}.mkl img{max-height:22px;max-width:130px;width:auto}.mkl .lgs img{max-height:16px}.mkl .wm{font-weight:800;font-size:16px}
+.mkl{min-height:34px;display:flex;align-items:center;container-type:inline-size;--lu:20cqw}.mkl .wm{font-weight:800;font-size:16px}
 .mkc b{font-weight:800;font-size:clamp(30px,2.6vw,44px);line-height:1;margin-top:6px;font-variation-settings:"wdth" 118;font-stretch:118%}
 .mkc b.up{color:var(--critica)}.mkc b.dn{color:var(--ludica)}
 .mkw{font-size:12px;color:var(--grey)}
@@ -784,5 +780,9 @@ mark.u{color:var(--utopica)}mark.p{color:var(--pratica)}mark.c{color:var(--criti
 .mkr.on .mkc:nth-child(2){transition-delay:.06s}.mkr.on .mkc:nth-child(3){transition-delay:.12s}.mkr.on .mkc:nth-child(4){transition-delay:.18s}.mkr.on .mkc:nth-child(5){transition-delay:.24s}.mkr.on .mkc:nth-child(n+6){transition-delay:.3s}
 @media(prefers-reduced-motion:reduce){.mkr .mkc{opacity:1;transform:none;transition:none}}
 @media(max-width:860px){.mkn{grid-template-columns:1fr 1fr;row-gap:10px;column-gap:12px}.mkn b{font-size:30px}.mkn a:nth-child(2){border-right:0}.mkxh{grid-template-columns:1fr;gap:10px}.mkr{grid-template-columns:1fr;gap:10px}.mkcs{grid-template-columns:1fr 1fr}}
-.mkc.me .mkl img{max-height:26px}
 @media(max-width:860px){.scr .txt{align-items:flex-start}.scr .txt article{top:0}.q4 .dsc{display:none}.scr .txt .q4 li{padding:5px 0}}
+
+/* loghi con equilibrio ottico: larghezza = --lu × --k (8/12/2026) */
+img.lg1,img.lgi{width:calc(var(--lu,40px) * var(--k,1.8));max-width:100%;height:auto;display:block}
+.face.logo{container-type:inline-size;--lu:28cqw}
+.face.logo .lgs{--lu:17cqw;width:100%}
