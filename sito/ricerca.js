@@ -48,15 +48,19 @@ P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$(
   ov.addEventListener('pointermove',e=>{if(ov.classList.contains('pag'))return;mvx=e.clientX-mx;mvy=e.clientY-my;mx=e.clientX;my=e.clientY;
    tgt.ry=(mx/W-.5)*30;tgt.rx=-6-(my/H-.5)*16;
    if(Math.abs(mvx)+Math.abs(mvy)<1)return;wake();moved+=Math.abs(mvx)+Math.abs(mvy);
-   const r=Math.max(110,U*1.3);O.forEach(o=>{const[sx,sy,f]=proj(o),dx=sx-mx,dy=sy-my,d=Math.hypot(dx,dy);if(d<r){const k=(1-d/r),inv=1/f;o.home=false;
+   // piano = puoi puntare e cliccare; veloce = sparpagli. L'oggetto sotto il cursore non scappa.
+   const sp=Math.hypot(mvx,mvy),hov=e.target.closest&&e.target.closest('.gob'),hk=hov?+hov.dataset.k:-1;if(sp<7)return;
+   const r=Math.max(110,U*1.3);O.forEach((o,ok)=>{if(ok===hk)return;const[sx,sy,f]=proj(o),dx=sx-mx,dy=sy-my,d=Math.hypot(dx,dy);if(d<r){const k=(1-d/r),inv=1/f;o.home=false;
     o.v.x+=(mvx*1.1+dx/(d||1)*7)*k*inv;o.v.y+=(mvy*1.1+dy/(d||1)*7)*k*inv;o.v.z+=(R()-.5)*30*k}})});
   ov.addEventListener('pointerdown',e=>{moved=0});
+  // l'oggetto sotto il cursore si ferma, così si può cliccare
+  let hv=-1;const g3o=ov.querySelector('.g3o');g3o.addEventListener('pointerover',e=>{const b=e.target.closest('.gob');hv=b?+b.dataset.k:-1});g3o.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.gob'))hv=-1});
   ov.addEventListener('wheel',e=>{if(ov.classList.contains('pag'))return;e.preventDefault();tgt.z=Math.max(-800,Math.min(900,tgt.z-e.deltaY*.8))},{passive:false});
   ov.querySelector('.g3o').addEventListener('click',e=>{const b=e.target.closest('.gob');if(b&&moved<12)P.open(O[+b.dataset.k].i)});
   const tick=now=>{const dt=Math.min(40,now-last)/16.67;last=now;
    if(!sorted&&now>idleAt){sorted=true;const ord=[...O].sort((a,b)=>a.ord-b.ord);ord.forEach((o,j)=>o.t=now+j*14)}
    let nh=0;
-   O.forEach((o,k)=>{if(sorted&&!o.home&&now>=o.t)o.home=true;
+   O.forEach((o,k)=>{if(sorted&&!o.home&&now>=o.t)o.home=true;if(k===hv){o.v.x=o.v.y=o.v.z=0;if(o.home)nh++;return}
     if(o.home){nh++;o.v.x+=(o.h.x-o.p.x)*.09*dt;o.v.y+=(o.h.y-o.p.y)*.09*dt;o.v.z+=(o.h.z-o.p.z)*.09*dt;const fr=Math.pow(.72,dt);o.v.x*=fr;o.v.y*=fr;o.v.z*=fr}
     else{const fr=Math.pow(.94,dt);o.v.x*=fr;o.v.y*=fr;o.v.z*=fr;o.v.y+=Math.sin(now/1300+o.ph)*.02*dt;
      if(o.p.z<-1600)o.v.z+=(-900-o.p.z)*.01*dt;if(o.p.z>120)o.v.z-=(o.p.z-120)*.02*dt;const lim=W*.9;if(Math.abs(o.p.x)>lim)o.v.x-=Math.sign(o.p.x)*1.2*dt;if(Math.abs(o.p.y)>H*.85)o.v.y-=Math.sign(o.p.y)*1.2*dt}
@@ -116,7 +120,8 @@ P.sec('ricerca/storia',{label:'Storia',
   const onS=()=>{const mid=st.scrollLeft+st.clientWidth*.45;let cur=pers[0];pers.forEach(p=>{if(p.offsetLeft<=mid)cur=p;p.classList.toggle('vis',p.offsetLeft<st.scrollLeft+st.clientWidth&&p.offsetLeft+p.offsetWidth>st.scrollLeft)});
    const k=cur.dataset.k,ki=btns.findIndex(b=>b.dataset.k===k);btns.forEach((b,j)=>b.classList.toggle('on',k!=='intro'&&j<=ki))};
   st.addEventListener('scroll',onS,{passive:true});onS();
- })}});
+ })},
+ unmount(){if(this.onKey)removeEventListener('keydown',this.onKey);if(this.io)this.io.disconnect()}});
 
 // storia in griglia (prova ?stile=g, 8/12, Ale: «una griglia con molte foto e a volte riquadri con la storia scritta dentro»)
 P.SEC['ricerca/storia'].mountG=function(el,S,yr){
@@ -130,14 +135,21 @@ P.SEC['ricerca/storia'].mountG=function(el,S,yr){
   if(now.length)h+=`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`});
  el.innerHTML=`<div class="tlbar" role="tablist"><button type="button" data-k="intro">inizio</button>${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="sgrid">${h}</div>
   <div class="wrap"><p class="s"><span class="rl">R</span>testi e immagini: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026 · <span class="rl">L</span>sintesi nostre</p></div>${P.next('ricerca/tipologiche','Le tavole tipologiche')}
-  <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="lb" role="dialog" aria-label="immagine ingrandita"><img alt=""></div>`;
- const g=el.querySelector('.sgrid'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.lb');
+  <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="glb" hidden role="dialog" aria-label="foto ingrandita"><button type="button" class="gx" aria-label="chiudi">×</button><button type="button" class="gpv2" aria-label="foto prima">←</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="gnx" aria-label="foto dopo">→</button></div>`;
+ const g=el.querySelector('.sgrid'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.glb');
  P.bind(g,P.BY);
  g.addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
   const l=e.target.closest('.sl');if(l){const k=l.dataset.k,s=k==='intro'?S[0]:S[+k+1],p=k==='intro'?null:P.PER[+k];
-   mod.querySelector('.gmc').innerHTML=`<p class="sy">${p?p[0]+' — '+p[1]:'1957 — oggi'}</p><h3>${p?p[2]:'Chi è Danese'}</h3><p class="gf">${P.esc((s&&s.intro)||'')}</p>${((s&&s.cells)||[]).filter(c=>c.k==='txt').map(c=>`<p class="gc">${P.esc(c.t)}</p>`).join('')}<p class="s"><span class="rl">R</span><a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a></p>`;mod.hidden=false;return}
-  const z=e.target.dataset.z;if(z){lb.querySelector('img').src=z;lb.classList.add('on')}});
- mod.onclick=e=>{if(e.target===mod||e.target.closest('.gx'))mod.hidden=true};lb.onclick=()=>lb.classList.remove('on');
+   mod.querySelector('.gmc').innerHTML=`<p class="sy">${p?p[0]+' — '+p[1]:'1957 — oggi'}</p><h3>${p?p[2]:'Chi è Danese'}</h3><p class="gf">${P.esc((s&&s.intro)||'')}</p><p class="s"><span class="rl">R</span><a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a></p>`;mod.hidden=false;return}
+  const z=e.target.dataset.z;if(z)showPh(z)});
+ mod.onclick=e=>{if(e.target===mod||e.target.closest('.gx'))mod.hidden=true};
+ // foto grande con la sua didascalia (8/12, Ale): le didascalie dell'archivio stanno con le foto, non nei riquadri di testo
+ const caps=Object.assign({},...S.map(x=>x.caps||{})),perOf=f=>{const k=S.findIndex(x=>(x.img||[]).includes(f));return k<=0?'1957 — oggi':P.PER[k-1][0]+' — '+(P.PER[k-1][1]==='oggi'?'oggi':P.PER[k-1][1])};
+ const phs=P.$$('.sgi img',g).map(i=>i.dataset.z);let cur=-1;
+ const showPh=f=>{cur=phs.indexOf(f);const im=lb.querySelector('img');im.src=f;lb.querySelector('figcaption').innerHTML=`<b>${perOf(f)}</b>${caps[f]?P.esc(caps[f]):'Archivio Danese Milano'}<span><span class="rl">R</span>danesemilano.com/history</span>`;
+  const was=lb.hidden;lb.hidden=false;if(was&&!P.reduce)im.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.75,.12,1)'})};
+ lb.onclick=e=>{if(e.target.closest('.gpv2'))return showPh(phs[(cur-1+phs.length)%phs.length]);if(e.target.closest('.gnx'))return showPh(phs[(cur+1)%phs.length]);if(e.target===lb||e.target.closest('.gx'))lb.hidden=true};
+ this.onKey=e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')showPh(phs[(cur+1)%phs.length]);if(e.key==='ArrowLeft')showPh(phs[(cur-1+phs.length)%phs.length])};addEventListener('keydown',this.onKey);
  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=el.querySelector('#sg-'+b.dataset.k);scrollTo({top:t.getBoundingClientRect().top+scrollY-P.topH()-bar.offsetHeight-8,behavior:P.reduce?'auto':'smooth'})};
  const btns=P.$$('button',bar),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;btns.forEach(x=>x.classList.toggle('on',x.dataset.k===k))}}),{rootMargin:'-30% 0px -60% 0px'});
  P.$$('.sgt-t',g).forEach(a=>io.observe(a));this.io=io};

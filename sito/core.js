@@ -58,14 +58,14 @@ P.openG=(i,brand)=>{P.untip();let ov=P.gpEl;
   <div class="gpr"><span>categoria</span><b>${P.esc(((i.g&&i.g.categoria)||[i.cd]).filter(Boolean).join(', ')||'—')}</b></div>
   ${i.prezzo?`<div class="gpr"><span>prezzo d’ingresso</span><b>${P.eur(i.prezzo)}</b></div>`:''}
   ${i.u?`<a class="gpr gpl" href="${P.esc(i.u)}" target="_blank" rel="noopener"><span>scheda del prodotto</span><b>↗</b></a>`:''}<p class="gpn"><span class="rl">L</span>voti: nostra lettura</p>`;
- gi.src=img||'';gi.style.visibility=img?'visible':'hidden';
+ gi.src=img||'';gi.style.opacity=img?'':'0';
  const src=P.srcEl&&P.srcEl.isConnected?P.srcEl:null;P.gpSrc=src;
  ov.classList.add('on');document.body.classList.add('gpopen');
  if(src&&!P.reduce&&img){const a=src.getBoundingClientRect(),b=gi.getBoundingClientRect();if(a.width>2){const s=Math.min(a.width/b.width,a.height/b.height);
   src.style.visibility='hidden';
   gi.animate([{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${s})`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,.75,.12,1)'})}}
  else if(!P.reduce)gi.animate([{transform:'scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.75,.12,1)'})};
-P.closeG=()=>{const ov=P.gpEl;if(!ov||!ov.classList.contains('on'))return;const gi=ov.querySelector('.gpi'),src=P.gpSrc,done=()=>{ov.classList.remove('on','out');document.body.classList.remove('gpopen');if(src)src.style.visibility=''};
+P.closeG=instant=>{const ov=P.gpEl;if(!ov||!ov.classList.contains('on'))return;if(instant===true){ov.classList.remove('on','out');document.body.classList.remove('gpopen');if(P.gpSrc)P.gpSrc.style.visibility='';P.gpEl.querySelector('.gpi').getAnimations().forEach(x=>x.cancel());return}const gi=ov.querySelector('.gpi'),src=P.gpSrc,done=()=>{ov.classList.remove('on','out');document.body.classList.remove('gpopen');if(src)src.style.visibility=''};
  ov.classList.add('out');
  if(src&&src.isConnected&&!P.reduce){const a=src.getBoundingClientRect(),b=gi.getBoundingClientRect(),s=Math.min(a.width/b.width,a.height/b.height)||.2;
   gi.animate([{transform:'none'},{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${s})`}],{duration:600,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).onfinish=e=>{e.target.cancel();done()}}
@@ -252,6 +252,6 @@ P.next=(href,label,what)=>`<nav class="next"><a href="#/${href}"><span>${P.esc(w
 P.hd=(kick,title,text,right)=>`<div class="hd"><div><p class="kick">${kick}</p><h1>${title}</h1>${text?`<p>${text}</p>`:''}</div>${right||''}</div>`;
 
 document.addEventListener('DOMContentLoaded',()=>{
- P.$('.back').onclick=P.back;addEventListener('hashchange',()=>{P.menu(false);P.render()});P.$('.burger').onclick=()=>P.menu();
+ P.$('.back').onclick=P.back;addEventListener('hashchange',()=>{P.menu(false);P.closeG&&P.closeG(true);P.render()});P.$('.burger').onclick=()=>P.menu();
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.$('#mnu').hidden){P.menu(false);return}if(e.key==='Escape'&&!(P.cardEl&&P.cardEl.classList.contains('on'))&&P.parse().length>2)P.back()});
  P.render()});
