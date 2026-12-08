@@ -39,7 +39,7 @@ P.CTX=[
  {k:6,n:'Kintsugi',y:2025,a:'Michele De Lucchi',b:[['I',`Il 13 giugno 2024 l’Unione europea adotta la direttiva sul diritto alla riparazione, operativa dal 31 luglio 2026. ${L_('https://iris.unipa.it/retrieve/a52cd4b5-20c6-45ef-a530-47661ae6c539/rBD39_Art_10.pdf','testo e date')}`],['R',`Frammenti di noce uniti con viti, «ricomposto come un puzzle», come la tecnica giapponese di riparazione. ${L_('https://www.danesemilano.com/it/productDetails?idProduct=238','scheda')}`],['L','La riparazione entra nel catalogo come immagine: il piatto è fatto di pezzi, ma si monta, non si ripara.']]}];
 P.fcard=c=>{const f='sito/carte/'+c.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
  return `<div class="fc" role="button" tabindex="0" aria-pressed="false" aria-label="${P.esc(c.n)}, ${c.y}: gira la carta per vedere che cosa succedeva intorno"><div class="in">
-  <div class="fr"><div class="pic"><img src="${f}" alt="${P.esc(c.n)}" loading="lazy"></div><div class="lab"><p class="k">nel frattempo · ${c.y}</p><p class="nm"><b>${P.esc(c.n)}</b> ${P.esc(c.a)}, ${c.y}</p><span class="tn" aria-hidden="true">gira ↻</span></div></div>
+  <div class="fr"><div class="pic"><img src="${f}" alt="${P.esc(c.n)}" loading="lazy"></div><div class="lab"><p class="k">nel frattempo · ${c.y}</p><p class="nm"><b>${P.esc(c.n)}</b> ${P.esc(c.a)}, ${c.y}</p></div></div>
   <div class="bk"><p class="k">${c.y} · intorno</p>${c.b.map(([t,s])=>`<p${t==='I'?'':' class="t"'}>${t==='I'?'':`<span class="rl">${t}</span>`}<span class="hl">${s}</span></p>`).join('')}<span class="tn" aria-hidden="true">↺</span></div></div></div>`};
 P.sec('ricerca/storia',{label:'Storia',
  mount(el){Promise.all([P.get('sito/storia.json')]).then(([S])=>{const yr=i=>+P.year(i)||0;
