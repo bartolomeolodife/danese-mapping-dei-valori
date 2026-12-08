@@ -40,7 +40,7 @@ P.CTX=[
 P.fcard=c=>{const f='sito/carte/'+c.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
  return `<div class="fc" role="button" tabindex="0" aria-pressed="false" aria-label="${P.esc(c.n)}, ${c.y}: gira la carta per vedere che cosa succedeva intorno"><div class="in">
   <div class="fr"><div class="pic"><img src="${f}" alt="${P.esc(c.n)}" loading="lazy"></div><div class="lab"><p class="k">nel frattempo · ${c.y}</p><p class="nm"><b>${P.esc(c.n)}</b> ${P.esc(c.a)}, ${c.y}</p><span class="tn" aria-hidden="true">gira ↻</span></div></div>
-  <div class="bk"><p class="k">${c.y} · intorno</p>${c.b.map(([t,s])=>`<p>${t==='I'?'':`<span class="rl">${t}</span>`}<span class="hl">${s}</span></p>`).join('')}<span class="tn" aria-hidden="true">↺</span></div></div></div>`};
+  <div class="bk"><p class="k">${c.y} · intorno</p>${c.b.map(([t,s])=>`<p${t==='I'?'':' class="t"'}>${t==='I'?'':`<span class="rl">${t}</span>`}<span class="hl">${s}</span></p>`).join('')}<span class="tn" aria-hidden="true">↺</span></div></div></div>`};
 P.sec('ricerca/storia',{label:'Storia',
  mount(el){Promise.all([P.get('sito/storia.json')]).then(([S])=>{const yr=i=>+P.year(i)||0;
   el.innerHTML=`<div class="tlbar" role="tablist">${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}<button type="button" data-k="end">→</button></div>

@@ -560,8 +560,9 @@ img{display:block;max-width:100%}
 .fc .tn{position:absolute;right:12px;bottom:9px;font-size:12px;line-height:16px}
 .fc .bk{background:#000;color:#fff;transform:rotateY(180deg);overflow:auto;padding:14px 16px 32px;font-size:15px;line-height:23px;scrollbar-width:thin}
 .fc .bk .k{color:#bbb;margin-bottom:10px}
-.fc .bk p{margin:0 0 12px;position:relative;padding-left:30px}
-.fc .bk .k{padding-left:34px}
+.fc .bk p{margin:0 0 12px;position:relative}
+.fc .bk p.t{padding-left:30px}
+.fc .bk .k{padding-left:0}
 .fc .bk p .rl{position:absolute;left:0;top:3px;margin:0}
 .fc .bk .rl{color:#fff;border-color:#fff;margin-right:7px}
 .fc .bk .hl{background:#fff;color:#000;padding:2px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
