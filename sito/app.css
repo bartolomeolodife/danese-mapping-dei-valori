@@ -542,3 +542,26 @@ img{display:block;max-width:100%}
 .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:22px var(--m) 80px;border-top:1px solid var(--ink);font-size:12px;line-height:17px;color:#444}
 .foot b{display:block;color:var(--ink);margin-bottom:2px}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+/* carte «nel frattempo» nella storia (8/12/2026) */
+.per .ph .fc{position:relative;width:calc((100vh - var(--bar) - 46px - 52px)/2);height:calc((100vh - var(--bar) - 46px - 52px)/2);perspective:1400px;cursor:pointer;outline:none}
+.fc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+.fc:hover .in{transform:rotateY(-7deg)}
+.fc.on .in,.fc.on:hover .in{transform:rotateY(180deg)}
+.fc .fr,.fc .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #000;display:flex;flex-direction:column;padding:12px 14px 30px}
+.fc .fr{background:#fff}
+.fc .fr::before{content:"";position:absolute;top:-1px;right:-1px;width:28px;height:28px;background:linear-gradient(225deg,#000 50%,transparent 50%)}
+.per .ph .fc img{flex:1;min-height:0;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;background:none;filter:none;cursor:pointer;margin:8px 0;transform:none}
+.fc .k{font-size:11px;line-height:14px;margin:0;color:var(--grey)}
+.fc .nm{font-size:12.5px;line-height:16px;margin:0}
+.fc .nm b{font-size:18px;line-height:22px}
+.fc .nophoto{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0;font-weight:800;font-size:56px;line-height:1;font-stretch:122%;font-variation-settings:"wdth" 122;letter-spacing:-.02em}
+.fc .nophoto span{font-weight:400;font-size:11px;letter-spacing:0;font-stretch:100%;font-variation-settings:normal;color:var(--grey);margin-top:6px}
+.fc .tn{position:absolute;right:12px;bottom:8px;font-size:12px;line-height:16px}
+.fc .bk{background:#000;color:#fff;transform:rotateY(180deg);overflow:auto;font-size:14px;line-height:20px;scrollbar-width:thin;gap:0}
+.fc .bk .k{color:#bbb;margin-bottom:8px}
+.fc .bk p{margin:0 0 12px}
+@media(max-height:760px){.fc .bk{font-size:12.5px;line-height:17px}}
+.fc .bk a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.fc:focus-visible .fr,.fc:focus-visible .bk{outline:2px solid #000;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.fc .in{transition:none}.fc:hover .in{transform:none}}
+@media(max-width:760px){.per .ph .fc{grid-column:1/-1;width:100%;height:340px}}
