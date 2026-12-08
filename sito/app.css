@@ -848,3 +848,18 @@ body.mopen{overflow:hidden}
 @media(max-width:900px){.bigv.bm .mpw{height:auto;width:100%;max-width:none}}
 .tgm .mp{padding:0}
 @media(max-width:900px){.sch{flex:none}.sch .schl{overflow:visible}.sch .ctile .tv{height:auto;aspect-ratio:1;flex:none;width:100%}.sch .ctile .tvd{margin:18px;height:auto;width:calc(100% - 36px)}}
+
+/* 8/12 sera (Ale): storia più leggibile */
+@media(min-width:761px){
+.per{grid-template-columns:minmax(340px,440px) auto}
+.per .full{font-size:16px;line-height:24px}
+.per .cap{font-size:14px;line-height:20px}
+.per .sum{font-size:14.5px;line-height:21px}
+.per h3{font-size:19px;line-height:24px}
+.per .who{font-size:14px;line-height:20px}
+.per .yr{font-size:52px}
+.per .now img{width:40px;height:40px}
+}
+/* anteprima prodotto: sempre un quadrato uguale, la foto sta dentro */
+.pvi .pvp{position:relative;display:block;width:min(100%,34vh,320px);height:auto;aspect-ratio:1;background:var(--tint);overflow:hidden}
+.pvi .pvp img{position:absolute;inset:7%;width:86%;height:86%;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply}

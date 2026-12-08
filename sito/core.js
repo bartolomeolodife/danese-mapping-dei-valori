@@ -69,7 +69,7 @@ P.mini=(items,o={})=>{const S=o.size||200,pad=o.pad==null?16:o.pad,c=(S-2*pad)/7
 // ---------- ruota dei prezzi (dal sito, economia e competitor) ----------
 P.mix=(hex,q)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(255-(255-v)*q));return `rgb(${c.join(',')})`};
 P.ring=(name,col,items,o)=>{const it=items.filter(p=>p.prezzo>0).sort((a,b)=>a.prezzo-b.prezzo);return Object.assign({name,col,it,pr:it.map(p=>p.prezzo)},o||{})};
-P.wheel=(el,rings,o={})=>{const NW=o.small||el.clientWidth<620,esc=P.esc,med=P.med,eur=P.eur;
+P.wheel=(el,rings,o={})=>{const NW=false,esc=P.esc,med=P.med,eur=P.eur;
  const mx=Math.max(0,...rings.flatMap(r=>r.pr));
  const step=[10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].find(s=>Math.ceil(mx/s)<=(NW?8:15))||10000,M=Math.ceil(mx/step)*step||step;
  const W=NW?750:1540,cx=NW?375:840,cy=NW?372:710,RO=NW?300:600,GAP=Math.min(NW?28:54,(NW?200:430)/Math.max(1,rings.length-1)),FS=NW?28:23,SW=NW?Math.min(11,GAP*.45):Math.min(15,GAP*.42);
