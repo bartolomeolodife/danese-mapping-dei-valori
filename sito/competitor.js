@@ -9,7 +9,7 @@ P.blob=(sets,o={})=>{const S=o.size||300,pad=o.pad==null?18:o.pad,n=56,c=(S-2*pa
   const th=st.th||(st.line?[.5]:[.5,3,10,30]),cs=d3.contours().size([n,n]).thresholds(th)(Array.from(v));
   s+=`<g class="blob" data-b="${st.id||''}">`+cs.map((cc,k)=>!geo(cc)?'':st.line?`<path d="${geo(cc)}" fill="none" stroke="${st.col}" stroke-width="${(o.lw||1.8)*(k?1.6:1)}" stroke-linejoin="round"${st.dash?' stroke-dasharray="6 5"':''}/>`:`<path d="${geo(cc)}" fill="${st.col}" fill-opacity="${[.22,.18,.18,.2][k]}" stroke="${k?'none':st.col}" stroke-opacity=".7" stroke-width=".8"/>`).join('')+'</g>'});
  s+=`<line x1="${pad}" y1="${S/2}" x2="${S-pad}" y2="${S/2}" stroke="#000" stroke-width=".9"/><line x1="${S/2}" y1="${pad}" x2="${S/2}" y2="${S-pad}" stroke="#000" stroke-width=".9"/>`;
- if(o.labels!==false){const F=`font-family="Archivo,sans-serif" font-weight="800" font-size="${o.fs||11}"`;s+=`<text x="${S/2}" y="${pad-5}" text-anchor="middle" ${F} fill="var(--utopica)">utopica</text><text x="${S/2}" y="${S-pad+14}" text-anchor="middle" ${F} fill="var(--pratica)">pratica</text><text x="${pad+3}" y="${S/2-5}" ${F} fill="var(--critica)">critica</text><text x="${S-pad-3}" y="${S/2-5}" text-anchor="end" ${F} fill="var(--ludica)">ludica</text>`}
+ if(o.labels!==false){const F=`font-family="Archivo,sans-serif" font-weight="800" font-size="${o.fs||11}"`;s+=`<text x="${S/2}" y="${pad-5}" text-anchor="middle" ${F}>utopica</text><text x="${S/2}" y="${S-pad+14}" text-anchor="middle" ${F}>pratica</text><text transform="translate(${pad-5} ${S/2}) rotate(-90)" text-anchor="middle" ${F}>critica</text><text transform="translate(${S-pad+5} ${S/2}) rotate(90)" text-anchor="middle" ${F}>ludica</text>`}
  return s+'</svg>'};
 
 P.comp=()=>P.compData||(P.compData=Promise.all([P.get('competitor_prezzi.json'),P.get('prezzi.json')]).then(([CP,PZ])=>{const G={};P.B.forEach(b=>b.items.forEach(i=>{G[b.id+'|'+i.n]=i}));
@@ -53,11 +53,14 @@ P.sec('analisi/competitor',{label:'Competitor',
     <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra'].includes(a.id)?', in prima versione':''}</p></aside>
    <a class="ctile" href="#/analisi/competitor/${a.id}/mappa"><h3>La mappa dei valori <span>apri ↗</span></h3><div class="tv tvd"></div><p class="s">${A.n} famiglie · colori per categoria</p></a>
    <a class="ctile" href="#/analisi/competitor/${a.id}/ruota"><h3>La ruota dei prezzi <span>apri ↗</span></h3><div class="tv wheel"></div><p class="s">${A.np} prezzi · filo nero: Danese nella stessa categoria</p></a></div>`;
+  // 8/12 (Ale): mappa e ruota in due quadrati che toccano alto e basso; la scatola si accorcia se serve
+  const box=fb.parentElement,hh=box.querySelector('.fh').offsetHeight,full=innerHeight-P.topH()-16;
+  if(innerWidth>900){const S=Math.floor(Math.min(full-hh-30,(fb.clientWidth-28-320-48)/2));fb.style.setProperty('--S',S+'px');box.style.height=(hh+30+S)+'px'}
   P.wheel(fb.querySelector('.tv.wheel'),this.rings(a),{small:1,c1:a.name});P.dots(fb.querySelector('.tvd'),a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});
   P.$$('.ctile',fb).forEach(t=>t.addEventListener('click',()=>{P.flipRect=t.querySelector('.tv').getBoundingClientRect()}))},
- big(v){const a=this.a,fb=this.fb;
+ big(v){const a=this.a,fb=this.fb;fb.parentElement.style.height=(innerHeight-P.topH()-16)+'px';
   const cmpBtn=`<a class="btn" href="#/analisi/competitor/${a.id}/${v}/confronta" style="text-decoration:none">confronta con gli altri marchi →</a>`;
-  fb.innerHTML=v==='mappa'?`<div class="bigv bm"><div class="mp"></div><aside class="bs"><div class="bvbar"><div class="chips"><span class="s">colora per</span><button class="chip" data-g="categoria" type="button">categoria</button><button class="chip" data-g="designer" type="button">designer</button></div>${cmpBtn}</div>
+  fb.innerHTML=v==='mappa'?`<div class="bigv bm"><div class="mpw"><div class="mp"></div></div><aside class="bs"><div class="bvbar"><div class="chips"><span class="s">colora per</span><button class="chip" data-g="categoria" type="button">categoria</button><button class="chip" data-g="designer" type="button">designer</button></div>${cmpBtn}</div>
      <div class="pvi"><p class="pvh">Passa su un pallino: qui vedi il prodotto.</p></div><div class="st"></div><p class="s" style="margin:10px 0 4px;display:flex;gap:10px">tocca per accendere o spegnere <a href="#" data-a="all">tutte</a><a href="#" data-a="none">nessuna</a></p><ul class="leg"></ul></aside></div>`
    :`<div class="bigv bw"><div class="wheel"></div><aside class="bs"><div class="bvbar">${cmpBtn}</div><table class="wt sm"></table><p class="s" style="margin-top:10px">Passa su un anello per i numeri, su una tacca per il prodotto. Tocca un anello per isolarlo. Il filo nero è Danese nella stessa categoria.</p></aside></div>`;
   const bv=fb.querySelector('.bigv');

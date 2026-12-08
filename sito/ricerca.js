@@ -9,7 +9,7 @@ P.intro=()=>{P.$$('.parts a').forEach(a=>a.classList.remove('on'));P.$('.crumbs'
   const imgs=P.$$('img',sq),ld=ov.querySelector('.load');let n=0;
   const wait=Promise.all(imgs.map(i=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{n++;ld.style.width=(n/imgs.length*100)+'%'})));
   const show=()=>{ov.querySelector('.ttl').classList.add('on');ov.querySelector('.logo').classList.add('on');ready=true;ld.remove()};
-  if(seen||P.reduce){imgs.forEach(i=>i.style.opacity=1);wait.then(show);setTimeout(show,800);return}
+  if(P.reduce){imgs.forEach(i=>i.style.opacity=1);wait.then(show);setTimeout(show,800);return}
   const W=innerWidth,H=innerHeight;
   imgs.forEach(i=>{const a=Math.random()*Math.PI*2,d=Math.max(W,H)*(.5+Math.random()*.35);i.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${(Math.random()-.5)*50}deg) scale(.6)`});
   Promise.race([wait,new Promise(r=>setTimeout(r,3500))]).then(()=>{ld.style.opacity=0;sq.classList.add('fly');sq.getBoundingClientRect();

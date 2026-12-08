@@ -46,7 +46,7 @@ P.open=(i,brand)=>{if(!P.cardEl){const c=document.createElement('aside');c.class
 P.bind=(root,by,brand)=>root.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&by[t.dataset.n])P.tip(e,P.itemTip(by[t.dataset.n]))})||root.addEventListener('pointerout',e=>{if(e.target.closest('[data-n]'))P.untip()})||root.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&by[t.dataset.n]){P.untip();P.open(by[t.dataset.n],brand)}});
 
 // ---------- mappa 7×7 ----------
-P.axes=(q=true)=>'<div class="ax h"></div><div class="ax v"></div><span class="lab t" style="color:var(--utopica)">utopica</span><span class="lab b" style="color:var(--pratica)">pratica</span><span class="lab l" style="color:var(--critica)">critica</span><span class="lab r" style="color:var(--ludica)">ludica</span>'+(q?'<span class="q tl">missione</span><span class="q tr">progetto</span><span class="q bl">informazione</span><span class="q br">euforia</span>':'');
+P.axes=(q=true)=>'<div class="ax h"></div><div class="ax v"></div><span class="lab t">utopica</span><span class="lab b">pratica</span><span class="lab l">critica</span><span class="lab r">ludica</span>'+(q?'<span class="q tl">missione</span><span class="q tr">progetto</span><span class="q bl">informazione</span><span class="q br">euforia</span>':'');
 P.cells=items=>{const c={};items.forEach(i=>{const[x,y]=P.xy(i.v);(c[x+','+y]=c[x+','+y]||[]).push(i)});return c};
 P.photos=(el,items,o={})=>{const cells=P.cells(items);let h='<div class="grid">';
  for(let y=3;y>=-3;y--)for(let x=-3;x<=3;x++){const L=(cells[x+','+y]||[]).sort((a,b)=>(P.IX[b.n]?1:0)-(P.IX[a.n]?1:0)),n=L.length,k=Math.ceil(Math.sqrt(n||1));
@@ -72,7 +72,7 @@ P.ring=(name,col,items,o)=>{const it=items.filter(p=>p.prezzo>0).sort((a,b)=>a.p
 P.wheel=(el,rings,o={})=>{const NW=o.small||el.clientWidth<620,esc=P.esc,med=P.med,eur=P.eur;
  const mx=Math.max(0,...rings.flatMap(r=>r.pr));
  const step=[10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].find(s=>Math.ceil(mx/s)<=(NW?8:15))||10000,M=Math.ceil(mx/step)*step||step;
- const W=NW?750:1540,cx=NW?375:840,cy=NW?372:710,RO=NW?300:600,GAP=Math.min(NW?28:54,(NW?200:430)/Math.max(1,rings.length-1)),FS=NW?22:23,SW=NW?Math.min(11,GAP*.45):Math.min(15,GAP*.42);
+ const W=NW?750:1540,cx=NW?375:840,cy=NW?372:710,RO=NW?300:600,GAP=Math.min(NW?28:54,(NW?200:430)/Math.max(1,rings.length-1)),FS=NW?28:23,SW=NW?Math.min(11,GAP*.45):Math.min(15,GAP*.42);
  const T=v=>v/M*270,pt=(r,t)=>{const a=t*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)]},f=n=>n.toFixed(1);
  const arc=(r,t0,t1)=>{const [x0,y0]=pt(r,t0),[x1,y1]=pt(r,t1);return `M${f(x0)},${f(y0)} A${r},${r} 0 ${t1-t0>180?1:0} 1 ${f(x1)},${f(y1)}`};
  const rr=rings.map((_,i)=>RO-i*GAP),rin=rr[rr.length-1],H=cy+RO+(NW?64:76);
@@ -85,10 +85,13 @@ P.wheel=(el,rings,o={})=>{const NW=o.small||el.clientWidth<620,esc=P.esc,med=P.m
 
  rings.forEach((r,i)=>{const R=rr[i],y=cy-R,g=r.pr,col=g.length?r.col:'#a0a0a0';
   s+=`<g class="ring" data-r="${i}"><path class="rhit" fill="none" stroke="transparent" stroke-width="40" d="${arc(R,0,270)}"/>`;
-  if(!o.nolab){const fz=NW?Math.min(18,GAP*.62):Math.min(24,GAP*.5);s+=`<text class="rlab" x="${cx-14}" y="${y+fz*.36}" font-size="${fz}" font-weight="${r.bold||r.sub!=null?700:500}" text-anchor="end" fill="${g.length?'#000':'#a0a0a0'}">${esc(r.name)}${r.sub?` <tspan font-weight="400" fill="#6a6a6a">${esc(r.sub)}</tspan>`:''} <tspan fill="${col}" font-weight="700">${g.length}</tspan></text><rect class="rhit2" x="${cx-RO}" y="${y-GAP/2}" width="${RO}" height="${GAP}" fill="transparent"/>`}
+  if(!o.nolab){const fz=NW?Math.min(24,GAP*.86):Math.min(24,GAP*.5);s+=`<text class="rlab" x="${cx-14}" y="${y+fz*.36}" font-size="${fz}" font-weight="${r.bold||r.sub!=null?700:500}" text-anchor="end" fill="${g.length?'#000':'#a0a0a0'}">${esc(r.name)}${r.sub?` <tspan font-weight="400" fill="#6a6a6a">${esc(r.sub)}</tspan>`:''} <tspan fill="${col}" font-weight="700">${g.length}</tspan></text><rect class="rhit2" x="${cx-RO}" y="${y-GAP/2}" width="${RO}" height="${GAP}" fill="transparent"/>`}
   if(r.ref&&r.ref.length){const a=T(r.ref[0]),b=T(r.ref[r.ref.length-1]),Rd=R+SW/2+(NW?4:6);
-   s+=b-a<0.35?`<circle cx="${f(pt(Rd,a)[0])}" cy="${f(pt(Rd,a)[1])}" r="2.5" fill="#000"/>`:`<path d="${arc(Rd,a,b)}" fill="none" stroke="#000" stroke-width="${NW?2.2:2.8}"/>`;
-   const [m1,m2]=pt(Rd,T(med(r.ref)));s+=`<circle cx="${f(m1)}" cy="${f(m2)}" r="${NW?3.2:4}" fill="#000"/>`}
+   const lw=NW?2.2:2.8,over=b>270,bs=over?274:b;
+   s+=bs-a<0.35?`<circle cx="${f(pt(Rd,a)[0])}" cy="${f(pt(Rd,a)[1])}" r="2.5" fill="#000"/>`:`<path d="${arc(Rd,Math.min(a,270),bs)}" fill="none" stroke="#000" stroke-width="${lw}"/>`;
+   // 8/12 (Ale): se Danese va oltre la scala, la linea avanza un poco e poi è tratteggiata
+   if(over)s+=`<path d="${arc(Rd,274,286)}" fill="none" stroke="#000" stroke-width="${lw}" stroke-dasharray="${NW?'5 4':'6 5'}"/>`;
+   const tm=T(med(r.ref));if(tm<=270){const [m1,m2]=pt(Rd,tm);s+=`<circle cx="${f(m1)}" cy="${f(m2)}" r="${NW?3.2:4}" fill="#000"/>`}}
   if(g.length){const t0=T(g[0]),t1=T(g[g.length-1]);
    if(t1-t0<0.35)s+=`<circle cx="${f(pt(R,t0)[0])}" cy="${f(pt(R,t0)[1])}" r="${SW/2+1}" fill="${col}"/>`;
    else{const st=1.2,nb=Math.max(1,Math.ceil((t1-t0)/st)),bw=(t1-t0)/nb,sg=Math.max(1.6,(t1-t0)/45),tt=g.map(T),d=[];
