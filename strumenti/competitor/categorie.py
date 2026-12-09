@@ -45,6 +45,7 @@ MANO={('vitra','Uten.Silo'):SCR,('vitra','Vassoi'):TAV,('vitra','Coffee Mug'):TA
 def cat_danese(b,it):
     n=it['n'];sc=it['cat'] or ['']
     if (b,n) in MANO: return MANO[(b,n)]
+    if b=='qeeboo': return sc[0]  # Qeeboo: categoria Danese già scelta a mano in qeeboo.py
     if b=='fornasetti': return FORN.get(n,VAR)
     for rx,c in RULES:
         if re.search(rx,n,re.I): return c

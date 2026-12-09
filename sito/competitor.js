@@ -15,16 +15,16 @@ P.blob=(sets,o={})=>{const S=o.size||300,pad=o.pad==null?18:o.pad,n=56,c=(S-2*pa
 P.comp=()=>P.compData||(P.compData=Promise.all([P.get('competitor_prezzi.json'),P.get('prezzi.json')]).then(([CP,PZ])=>{const G={};P.B.forEach(b=>b.items.forEach(i=>{G[b.id+'|'+i.n]=i}));
  const PR=Object.fromEntries(PZ.prodotti.map(p=>[p.famiglia,p.prezzo]));
  const look=(a,n)=>a.id==='ird'?(G['gufram|'+n]||G['memphis|'+n]||G['meritalia|'+n]):G[a.id+'|'+n];
- const WHY={alessi:'per catalogo: oggetti dello stesso tipo, molti autori',seletti:'per catalogo: oggetti per la casa, ironici e a prezzi bassi',fornasetti:'per catalogo: oggetti decorativi d’autore',dhs:'per valori: si definisce «publisher of design», come un editore',artek:'per valori: una cultura dell’abitare moderno, da Aalto',vitra:'per valori: autori, archivio, museo',ird:'come controllo: ci aspettavamo che stesse sul lato ludico, ed è così'};
+ const WHY={alessi:'per catalogo: oggetti dello stesso tipo, molti autori',seletti:'per catalogo: oggetti per la casa, ironici e a prezzi bassi',fornasetti:'per catalogo: oggetti decorativi d’autore',dhs:'per valori: si definisce «publisher of design», come un editore',artek:'per valori: una cultura dell’abitare moderno, da Aalto',vitra:'per valori: autori, archivio, museo',qeeboo:'chiesto dal prof. Datti: oggetti-personaggio in plastica, ludici e a prezzi accessibili',ird:'come controllo: ci aspettavamo che stesse sul lato ludico, ed è così'};
  const dan={id:'danese',name:'Danese',col:'#000',items:P.D.map(i=>Object.assign({},i,{cd:(i.g.categoria||[])[0],prezzo:PR[i.n]||null}))};
  const CO=CP.aziende.map(a=>({id:a.id,name:a.name,col:a.col,desc:a.desc,why:WHY[a.id]||a.perche,fonte:a.fonte_nota+' ('+a.fonte+')',items:a.items.map(i=>{const g=look(a,i.n)||{};return {n:i.n,v:i.voti,cd:i.cd,prezzo:i.prezzo,u:i.u||g.u,d:g.d,i:g.i,p:g.p||i.p||'',brand:a.id,g:{designer:(g.g&&g.g.designer)||[],categoria:[i.cd]}}})}));
  return {dan,CO,ALL:[dan,...CO]}}));
 
 P.CL={mappa:'la mappa',ruota:'la ruota dei prezzi'};
-P.LOGO={danese:'danese-logo.svg',alessi:'sito/loghi/alessi.svg',seletti:'sito/loghi/seletti.svg',fornasetti:'sito/loghi/fornasetti.svg',dhs:'sito/loghi/dhs.svg',artek:'sito/loghi/artek.svg',vitra:'sito/loghi/vitra.svg',gufram:'sito/loghi/gufram.svg',ird:['sito/loghi/gufram.svg','sito/loghi/memphis.svg','sito/loghi/meritalia.svg']};
+P.LOGO={danese:'danese-logo.svg',alessi:'sito/loghi/alessi.svg',seletti:'sito/loghi/seletti.svg',fornasetti:'sito/loghi/fornasetti.svg',dhs:'sito/loghi/dhs.svg',artek:'sito/loghi/artek.svg',vitra:'sito/loghi/vitra.svg',qeeboo:'sito/loghi/qeeboo.svg',gufram:'sito/loghi/gufram.svg',ird:['sito/loghi/gufram.svg','sito/loghi/memphis.svg','sito/loghi/meritalia.svg']};
 // larghezza di ogni logo in unità --lu, per un equilibrio ottico (8/12, Ale): larghezza ∝ proporzione^0,4 × (0,4/nero)^0,25, nero misurato sui file e tetto 0,6
-P.LOGOK={"alessi": 1.54, "artek": 1.61, "dhs": 3.14, "fornasetti": 2.09, "gufram": 1.56, "memphis": 1.57, "meritalia": 2.18, "seletti": 1.59, "vitra": 1.57, "danese": 0.93};
-P.LOGOU={'sito/loghi/alessi.svg':'alessi','sito/loghi/seletti.svg':'seletti','sito/loghi/fornasetti.svg':'fornasetti','sito/loghi/dhs.svg':'dhs','sito/loghi/artek.svg':'artek','sito/loghi/vitra.svg':'vitra','sito/loghi/gufram.svg':'gufram','sito/loghi/memphis.svg':'memphis','sito/loghi/meritalia.svg':'meritalia','danese-logo.svg':'danese'};
+P.LOGOK={"alessi": 1.54, "artek": 1.61, "dhs": 3.14, "fornasetti": 2.09, "gufram": 1.56, "memphis": 1.57, "meritalia": 2.18, "seletti": 1.59, "vitra": 1.57, "qeeboo": 1.61, "danese": 0.93};
+P.LOGOU={'sito/loghi/alessi.svg':'alessi','sito/loghi/seletti.svg':'seletti','sito/loghi/fornasetti.svg':'fornasetti','sito/loghi/dhs.svg':'dhs','sito/loghi/artek.svg':'artek','sito/loghi/vitra.svg':'vitra','sito/loghi/qeeboo.svg':'qeeboo','sito/loghi/gufram.svg':'gufram','sito/loghi/memphis.svg':'memphis','sito/loghi/meritalia.svg':'meritalia','danese-logo.svg':'danese'};
 P.logo=(id,name)=>{const L=P.LOGO[id];if(!L)return `<span class="wm">${P.esc(name)}</span>`;const im=(u,c)=>`<img class="${c}" src="${u}" alt="${c==='lg1'?P.esc(name):''}" style="--k:${P.LOGOK[P.LOGOU[u]]||1.8}">`;return Array.isArray(L)?`<span class="lgs">${L.map(u=>im(u,'lgi')).join('')}</span>`:im(L,'lg1')};
 // anteprima grande di un prodotto (al posto del riquadro che segue il mouse)
 P.pvHTML=(i,brand)=>{const v=String(i.v||i.voti).split('').map(Number),im=P.pic(i);return `<div class="pvp">${im?`<img src="${P.esc(im)}" alt="" referrerpolicy="no-referrer">`:''}</div><p class="s" style="margin:10px 0 0">${P.esc(brand||'')}</p><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),i.cd||((i.g&&i.g.categoria)||[]).join(', ')].filter(Boolean).join(' · '))}${i.prezzo?' · '+P.eur(i.prezzo):''}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
@@ -38,7 +38,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   const was=this.sp.cur===sub[0];this.sp.open(sub[0]);if(was)this.inner()},
  inner(){const v=this.sub[1];if(v==='mappa'||v==='ruota')this.big(v);else this.scheda()},
  space(el){const{CO}=this.C;
-  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Analisi','I competitor','Sette marchi votati con lo stesso metodo di Danese. Tocca un marchio per entrare.')}<div class="sp brands"></div></div>${P.next('analisi/mercato','Mercato')}`;
+  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Analisi','I competitor','Otto marchi votati con lo stesso metodo di Danese. Tocca un marchio per entrare.')}<div class="sp brands"></div></div>${P.next('analisi/mercato','Mercato')}`;
   const items=CO.map(a=>({key:a.id,title:a.name,sub:`${a.items.length} famiglie`,extra:`<p class="why">${P.esc(a.why)}</p>`,a}));
   this.sp=P.space(el.querySelector('.sp'),items,{cols:innerWidth<900?2:4,
    face:(it,f)=>{f.classList.add('logo');f.innerHTML=P.logo(it.a.id,it.a.name)},
@@ -116,3 +116,4 @@ P.sec('analisi/competitor',{label:'Competitor',
   el.querySelector('#ca').onclick=e=>{e.preventDefault();st.cats=new Set(P.CATORD);draw()};
   const cv=el.querySelector('#cv');if(cv)cv.onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.view=b.dataset.v;draw()}};
   draw()}});
+

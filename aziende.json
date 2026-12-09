@@ -422,5 +422,39 @@
     "dati/danese_fuori_catalogo.csv"
    ]
   ]
+ },
+ "qeeboo": {
+  "perche": "Chiesto dal prof. Datti: oggetti-personaggio in plastica, ludici, a prezzi accessibili.",
+  "storia": [
+   "Fondata a Milano nel 2016 da Stefano Giovannoni, che prima aveva disegnato per Alessi, Herman Miller e Moooi.",
+   "Il primo prodotto che definisce il marchio è la Rabbit Chair; seguono Kong, Teddy, Cherry, Killer, con autori come Studio Job, Nika Zupanc, Marcantonio, Andrea Branzi."
+  ],
+  "valori": [
+   "«Empowers self-expression with creativity» (qeeboo.com).",
+   "Oggetti emotivi e narrativi, «espressamente non borghesi ma adatti a tutti» (designboom).",
+   "Plastica rotostampata a prezzi accessibili (Wallpaper)."
+  ],
+  "fonti": [
+   [
+    "qeeboo.com, about",
+    "https://qeeboo.com/en/about"
+   ],
+   [
+    "Dezeen, 2016",
+    "https://www.dezeen.com/2016/04/10/stefano-giovannoni-qeeboo-online-design-brand-marcel-wanders-nika-zupanc-front-andrea-branzi-richard-hutten/"
+   ],
+   [
+    "Wallpaper",
+    "https://www.wallpaper.com/design/stefano-giovannoni-creates-high-quality-plastic-furniture-collection-qeeboo"
+   ],
+   [
+    "designboom",
+    "https://www.designboom.com/shop/?p=21575"
+   ],
+   [
+    "shop.mohd.it, Qeeboo",
+    "https://shop.mohd.it/it/brands/qeeboo.html"
+   ]
+  ]
  }
 }

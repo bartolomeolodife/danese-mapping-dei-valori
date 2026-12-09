@@ -9,12 +9,14 @@ D={b['id']:b for b in json.load(open(os.path.join(R,'data.json')))}
 A=json.load(open(os.path.join(R,'aziende.json')))
 P=json.load(open(os.path.join(H,'prices_comp.json')))
 P.update(json.load(open(os.path.join(H,'ird_prezzi.json'))))
+P.update(json.load(open(os.path.join(H,'qeeboo_prezzi.json'))))  # qeeboo.py
 FONTE={'gufram':('shop.mohd.it','rivenditore; prezzo pieno, anche se il negozio mostra uno sconto'),'memphis':('shop.mohd.it','rivenditore; prezzo pieno'),'meritalia':('shop.mohd.it','rivenditore; prezzo pieno'),
  'alessi':('alessi.com','negozio ufficiale, prezzi di listino in Italia'),
  'seletti':('seletti.it','negozio ufficiale, prezzi di listino in Italia'),
  'fornasetti':('fornasetti.com','negozio ufficiale; un pallino è un tipo di oggetto, prezzo = il più economico del tipo'),
  'dhs':('designhousestockholm.com','negozio ufficiale, mercato UE in euro'),
  'artek':('finnishdesignshop.it','rivenditore (Artek non vende online); prezzo pieno indicato dal negozio'),
+ 'qeeboo':('shop.mohd.it','rivenditore (Qeeboo non ha un elenco leggibile online); prezzo mostrato, il più basso della famiglia'),
  'vitra':('nordicnew.nl','rivenditore olandese da cui vengono anche le famiglie Vitra della mappa; IVA olandese 21%')}
 # una riga per azienda, dai testi di aziende.json (pagina archivio)
 DESC={'alessi':'Omegna, 1921. Nata come laboratorio di ottone e alpacca, oggi «fabbrica del design italiano» per la tavola e la casa, con molti autori.',
@@ -22,8 +24,9 @@ DESC={'alessi':'Omegna, 1921. Nata come laboratorio di ottone e alpacca, oggi «
  'fornasetti':'Milano, anni ’40. Atelier di arti decorative di Piero Fornasetti: la variazione su un tema, decorazione a mano su porcellana, legno, tessuto.',
  'dhs':'Stoccolma, 1992. Si definisce «publisher of design»: un editore di design scandinavo più che un produttore.',
  'artek':'Helsinki, 1935. Fondata da Alvar e Aino Aalto, Maire Gullichsen e Nils-Gustav Hahl per «una cultura moderna dell’abitare».',
+ 'qeeboo':'Milano, 2016. Marchio fondato da Stefano Giovannoni: mobili e lampade in plastica rotostampata, oggetti-personaggio (Rabbit, Kong), prezzi accessibili.',
  'vitra':'Basilea e Weil am Rhein, dal 1950. Mobili per casa, ufficio e spazi pubblici; produce su licenza Eames e Nelson, ha un campus e un museo.'}
-ORD=['alessi','seletti','fornasetti','dhs','artek','vitra']
+ORD=['alessi','seletti','fornasetti','dhs','artek','vitra','qeeboo']
 out={'rilevato':'2026-11-30','regola':"prezzo d'ingresso per famiglia, IVA inclusa, euro",'aziende':[]}
 rows=[]
 for b in ORD:
@@ -50,6 +53,6 @@ out['aziende'].append(dict(id='ird',name='Italian Radical Design',col='#2f9a5c',
 json.dump(out,open(os.path.join(R,'competitor_prezzi.json'),'w'),ensure_ascii=False)
 with open(os.path.join(R,'dati','competitor_prezzi.csv'),'w',newline='') as f:
     w=csv.writer(f);w.writerow(['azienda','famiglia','categoria Danese','categoria sul sito','prezzo_ingresso_eur','fonte','nota','voti_UPCL','x','y','link','consultato'])
-    for r in rows: w.writerow(r+['2026-11-30'])
+    for r in rows: w.writerow(r+['2026-12-09' if r[0]=='Qeeboo' else '2026-11-30'])
 for b in IR: print(D[b]['name'],sum(1 for i in items if i['marchio']==D[b]['name'] and i['prezzo']),'/',len(D[b]['items']))
 for a in out['aziende']: print(a['name'],sum(1 for i in a['items'] if i['prezzo']),'/',len(a['items']))
