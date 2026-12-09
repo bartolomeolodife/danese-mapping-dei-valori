@@ -321,7 +321,7 @@
   /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 190, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-09f', cover: 'hd/001.jpg?v=2026-12-09f', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
+    ver: '2026-12-09g', cover: 'hd/001.jpg?v=2026-12-09g', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-09g' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
