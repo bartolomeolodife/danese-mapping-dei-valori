@@ -75,8 +75,9 @@
     this.root.add(this.pivot); this.pivot.add(this.geo);
     var book = this.geo;
     function pageName(p) { return p > cfg.last ? cfg.base + cfg.blank : cfg.base + cfg.dir + ('00' + p).slice(-3) + '.jpg?v=' + cfg.ver; }   // ?v: a ogni nuova versione del libro il browser riprende le pagine invece di usare quelle vecchie
-    function rectoOf(l) { return l === 0 ? cfg.base + cfg.cover : (l <= NP / 2 ? pageName(2 * l - 1) : (l === NL ? cfg.base + cfg.blank : null)); }
-    function versoOf(l) { return l === 0 ? cfg.base + cfg.blank : (l <= NP / 2 ? pageName(2 * l) : (l === NL ? cfg.base + cfg.back : null)); }
+    // la pagina 1 del PDF è la copertina: aperta, si vedono subito le pagine 2–3 (pagina 2 sul retro della copertina)
+    function rectoOf(l) { return l === 0 ? cfg.base + cfg.cover : (l <= NP / 2 ? pageName(2 * l + 1) : (l === NL ? cfg.base + cfg.blank : null)); }
+    function versoOf(l) { return l === 0 ? pageName(2) : (l <= NP / 2 ? pageName(2 * l + 2) : (l === NL ? cfg.base + cfg.back : null)); }
     this.isCover = function (l) { return l === 0 || l === NL; };
     // carta patinata lucida: un riflesso morbido; copertina plastificata lucida: un riflesso più netto
     function paperMat(o) { o.specular = new T3.Color(0x262626); o.shininess = 38; return new T3.MeshPhongMaterial(o); }
@@ -302,7 +303,7 @@
     this.label = function () {
       if (!me.opened) return cfg.name;
       if (L > NL) return D.retro || cfg.name;
-      var lp = L >= 2 ? 2 * (L - 1) : null, rp = L <= NP / 2 ? 2 * L - 1 : null;
+      var lp = L >= 1 ? 2 * L : null, rp = L <= NP / 2 ? 2 * L + 1 : null;
       if (lp > cfg.last) lp = null; if (rp > cfg.last) rp = null;
       if (lp && rp) return D.pn + ' ' + lp + '–' + rp;
       if (lp || rp) return D.p1 + ' ' + (lp || rp);
@@ -315,10 +316,10 @@
     layout();
   }
 
-  /* 191 pagine stampate + una bianca: 96 fogli. Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
-  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 192, last: 191, w: 1.5, h: 1.5,
+  /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
+  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 190, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-09b', cover: 'hd/001.jpg?v=2026-12-09b', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
+    ver: '2026-12-09c', cover: 'hd/001.jpg?v=2026-12-09c', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
