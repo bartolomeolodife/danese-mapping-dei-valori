@@ -74,7 +74,7 @@
     this.root = new T3.Group(); this.pivot = new T3.Group(); this.geo = new T3.Group();
     this.root.add(this.pivot); this.pivot.add(this.geo);
     var book = this.geo;
-    function pageName(p) { return p > cfg.last ? cfg.base + cfg.blank : cfg.base + cfg.dir + ('00' + p).slice(-3) + '.jpg'; }
+    function pageName(p) { return p > cfg.last ? cfg.base + cfg.blank : cfg.base + cfg.dir + ('00' + p).slice(-3) + '.jpg?v=' + cfg.ver; }   // ?v: a ogni nuova versione del libro il browser riprende le pagine invece di usare quelle vecchie
     function rectoOf(l) { return l === 0 ? cfg.base + cfg.cover : (l <= NP / 2 ? pageName(2 * l - 1) : (l === NL ? cfg.base + cfg.blank : null)); }
     function versoOf(l) { return l === 0 ? cfg.base + cfg.blank : (l <= NP / 2 ? pageName(2 * l) : (l === NL ? cfg.base + cfg.back : null)); }
     this.isCover = function (l) { return l === 0 || l === NL; };
@@ -318,7 +318,7 @@
   /* 191 pagine stampate + una bianca: 96 fogli. Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 192, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    cover: 'hd/001.jpg', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
+    ver: '2026-12-09b', cover: 'hd/001.jpg?v=2026-12-09b', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
