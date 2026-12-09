@@ -17,7 +17,7 @@
   host.insertBefore(renderer.domElement, host.firstChild);
   var scene = new T3.Scene();
   var camera = new T3.PerspectiveCamera(28, 1, 0.1, 80);
-  scene.add(new T3.HemisphereLight(0xffffff, 0xe4e4e4, 0.55));
+  var hemi = new T3.HemisphereLight(0xffffff, 0xe4e4e4, 0.55); scene.add(hemi);
   var sun = new T3.DirectionalLight(0xffffff, 0.5);
   sun.position.set(-2.2, 6, 3.2); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -189,6 +189,15 @@
       gg.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new T3.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
       var m = paperMat({ color: 0xffffff, side: T3.DoubleSide, map: tex(cfg.base + cfg.spine) }); setGloss(m, true);
       var w = new T3.Mesh(gg, m); w.castShadow = true; spine.add(w);
+      // testa e piede del dorso chiusi (prima il tubo era aperto e sembrava bucato): un mezzo disco del colore del taglio
+      var cp = [], ci = [];
+      for (j = 0; j <= 1; j++) {
+        var z = -H / 2 + H * j, o = cp.length / 3; cp.push(0, Rw, z);
+        for (i = 0; i <= segA; i++) { var a2 = Math.PI / 2 + Math.PI * i / segA; cp.push(Rw * Math.cos(a2) * 0.28, Rw + Rw * Math.sin(a2), z); }
+        for (i = 0; i < segA; i++) ci.push(o, o + 1 + i, o + 2 + i);
+      }
+      var cg = new T3.BufferGeometry(); cg.setAttribute('position', new T3.Float32BufferAttribute(cp, 3)); cg.setIndex(ci); cg.computeVertexNormals();
+      spine.add(new T3.Mesh(cg, paperMat({ color: EDGE, side: T3.DoubleSide })));
     })();
 
     /* il foglio che gira */
@@ -321,7 +330,7 @@
   /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 194, last: 195, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-09i', cover: 'hd/001.jpg?v=2026-12-09i', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-09i' });
+    ver: '2026-12-09j', cover: 'hd/001.jpg?v=2026-12-09j', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-09j' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
@@ -549,8 +558,16 @@
 
   /* ---------- ciclo ---------- */
   var last = performance.now();
+  var lightK = 0;
   requestAnimationFrame(function frame(now) {
     var dt = Math.min(0.04, (now - last) / 1000); last = now;
+    // da aperto la luce cala (somma sotto 1) e il riflesso quasi sparisce: i colori chiari delle pagine non si bruciano in bianco
+    var lt = mode === 'read' ? 1 : 0;
+    if (Math.abs(lt - lightK) > 0.002) {
+      lightK += (lt - lightK) * Math.min(1, dt * 5);
+      hemi.intensity = 0.55 + 0.02 * lightK; sun.intensity = 0.5 - 0.11 * lightK;
+      gloss.intensity = 0.32 - 0.27 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
+    }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
     if (libro.flip && libro.flip.anim) { libro.flip.anim(now); dirty = true; }
     // obiettivi della flessione: aperto sul tavolo il brossurato non sta mai del tutto piatto; chiuso si piega se lo si muove
