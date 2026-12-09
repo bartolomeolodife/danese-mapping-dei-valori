@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il libro · analisi danese 2026 · ISIA Roma Design</title>
+<meta name="description" content="Il Fare book analisi danese 2026 da sfogliare in 3D: brossurato 15 × 15 cm, 199 pagine, carta patinata lucida, copertina morbida lucida.">
+<style>
+/* stessa grafica della versione G del sito (sito/stile-g.css): Jost, nero pieno, filetti 1px, tasti quadrati alti 44 px */
+@font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(../sito/font/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:700;font-style:normal;font-display:swap;src:url(../sito/font/jost-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Switzer;font-weight:500;font-style:normal;font-display:swap;src:url(../sito/font/switzer-500.woff2) format("woff2")}
+:root{--sans:Jost,Futura,"Century Gothic",sans-serif;--hb:44px;--m:16px;--box:min(460px,34vw);--grey:#555}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:#000;font:500 14px/20px var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+/* la scatola in alto e il tasto indietro, come nel sito */
+.top{position:fixed;top:var(--m);left:50%;transform:translateX(-50%);width:var(--box);height:var(--hb);background:#fff;border:1px solid #000;display:grid;place-items:center;z-index:9}
+.top h1{margin:0;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.back{position:fixed;top:var(--m);left:var(--m);width:var(--hb);height:var(--hb);border:1px solid #000;background:#fff;display:grid;place-items:center;text-decoration:none;z-index:9}
+.back b{font:500 20px/1 Switzer,Arial,sans-serif}
+.back:hover{background:#000;color:#fff}
+/* il libro */
+.libro3d{position:fixed;inset:0;transition:opacity .3s;user-select:none;-webkit-user-select:none}
+.libro3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.libro3d canvas:active{cursor:grabbing}
+.libro3d.is-open canvas{cursor:pointer}
+.libro3d.is-zoom canvas{cursor:move}
+.libro3d.fade{opacity:0}
+/* comandi in basso: tasti con filetto, come «percorso / pagine» della copertina */
+.dock{position:fixed;left:50%;bottom:var(--m);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:9}
+.libro-hint{margin:0;font-size:12px;line-height:16px;color:var(--grey);text-align:center;max-width:min(680px,92vw)}
+.libro-scrub{-webkit-appearance:none;appearance:none;width:min(420px,80vw);height:1px;background:#000;margin:6px 0}
+.libro-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:#000;border:0;border-radius:0;cursor:pointer}
+.libro-scrub::-moz-range-thumb{width:12px;height:12px;background:#000;border:0;border-radius:0;cursor:pointer}
+.libro-scrub[hidden]{display:none}
+.libro-ctl{display:flex;background:#fff}
+.libro-ctl>*{border:1px solid #000;background:#fff;height:var(--hb);min-width:var(--hb);padding:0 18px;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;display:grid;place-items:center;color:#000;white-space:nowrap}
+.libro-ctl>*+*{border-left:0}
+.libro-ctl button{cursor:pointer}
+.libro-ctl button:hover:not(:disabled){background:#000;color:#fff}
+.libro-ctl button:disabled{color:#bbb;cursor:default}
+.libro-ctl .libro-prev,.libro-ctl .libro-next{padding:0;width:var(--hb);font:500 18px/1 Switzer,Arial,sans-serif}
+.libro-ctl .libro-n{min-width:150px;font-variant-numeric:tabular-nums}
+.libro-ctl .libro-open{background:#000;color:#fff}
+.libro-ctl .libro-open:hover{background:#fff!important;color:#000!important}
+.libro-ctl [hidden]{display:none}
+/* scheda di stampa negli angoli, come le etichette dei quadranti */
+.spec{position:fixed;bottom:var(--m);left:var(--m);margin:0;font-size:11px;line-height:15px;color:var(--grey);text-transform:uppercase;letter-spacing:.03em;z-index:8}
+.spec.r{left:auto;right:var(--m);text-align:right}
+@media(max-width:860px){.top h1{font-size:12px}:root{--box:min(300px,60vw)}.spec{display:none}.libro-ctl>*{padding:0 10px}.libro-ctl .libro-n{min-width:104px}.libro-ctl .libro-vista{display:none}}
+</style>
+</head>
+<body>
+<a class="back" href="../?stile=g" aria-label="torna alla copertina del sito"><b>←</b></a>
+<div class="top"><h1>il libro</h1></div>
+<div class="libro3d" id="libro3d" role="img" aria-label="Il libro in 3D: si gira, si apre e si sfoglia"
+  data-base="./" data-name="analisi danese 2026" data-retro="retro" data-p1="pagina" data-pn="pagine"
+  data-open="apri il libro" data-close="chiudi"
+  data-hint-stack="trascina per girarlo · rotella per avvicinarti · clic per aprirlo"
+  data-hint-read="clic su una pagina per girarla · trascina l’angolo per sfogliare · trascina fuori dal libro per girargli attorno · doppio clic o rotella per ingrandire"></div>
+<div class="dock">
+  <p class="libro-hint"></p>
+  <input type="range" class="libro-scrub" min="1" step="1" hidden aria-label="sfoglia il libro">
+  <div class="libro-ctl">
+    <button type="button" class="libro-prev" aria-label="pagina precedente">←</button>
+    <span class="libro-n" aria-live="polite">analisi danese 2026</span>
+    <button type="button" class="libro-next" aria-label="pagina successiva">→</button>
+    <button type="button" class="libro-vista" hidden>vista dall’alto</button>
+    <button type="button" class="libro-open">apri il libro</button>
+  </div>
+</div>
+<p class="spec">brossurato 15 × 15 cm · 199 pagine<br>interno: patinata lucida bianca 150 g/m²<br>copertina: 350 g/m² plastificata lucida</p>
+<p class="spec r">Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila<br>ISIA Roma Design</p>
+<script src="three.min.js"></script>
+<script src="libro.js"></script>
+</body>
+</html>

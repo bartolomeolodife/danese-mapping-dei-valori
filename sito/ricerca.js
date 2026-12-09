@@ -25,12 +25,10 @@ P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$(
  const ov=document.createElement('div');ov.className='gintro';
  ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3m"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span></div><div class="g3o"></div></div></div>
   <div class="gctr"><img class="glogo" src="danese-logo.svg" alt="Danese Milano"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti. Passa il cursore per sparpagliarli; fermati e tornano al loro posto sulla mappa dei valori. Clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
-  <div class="gpag" hidden></div><div class="gtog"><button type="button" data-m="percorso" aria-pressed="true">percorso</button><button type="button" data-m="pagine" aria-pressed="false">pagine</button></div>`;
+  <div class="gtog"><a class="glib" href="libro/">consulta il libro</a></div>`;
  document.body.append(ov);document.body.classList.add('gcover');
  let raf=0;const off=()=>{if(P.parse().length){cancelAnimationFrame(raf);ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
- const desc=k=>P.PAGTXT[k]||((P.ANA.find(a=>'analisi/'+a[0]===k)||[])[2])||'';
- ov.querySelector('.gpag').innerHTML=P.MENU.map(([m,t,L],j)=>{let n=0;return L.map(([h,l])=>`<a href="#/${h}" class="gpc"><span class="gn">${h==='analisi'?j+1:j+1+'.'+(++n)}</span><span class="gm">${t}</span><b>${P.esc(l)}</b><span class="gd">${P.esc(desc(h))}</span><span class="ga">→</span></a>`).join('')}).join('');
- ov.querySelector('.gtog').onclick=e=>{const b=e.target.closest('button');if(!b)return;const pg=b.dataset.m==='pagine';P.$$('.gtog button',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));ov.classList.toggle('pag',pg);ov.querySelector('.gpag').hidden=!pg};
+ // 9/12 (Barto): in basso, al posto di «percorso / pagine», il tasto che apre il libro sfogliabile in 3D (libro/)
  P.load().then(()=>{
   let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
   const W=innerWidth,H=innerHeight,U=Math.min(W*.1,H*.112),w=ov.querySelector('.g3w'),PER=1100;w.style.setProperty('--u',U+'px');
