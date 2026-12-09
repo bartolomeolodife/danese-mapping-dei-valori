@@ -244,7 +244,7 @@ P.MENU=[['ricerca','Ricerca',[['ricerca/storia','Storia'],['ricerca/tipologiche'
 P.ORD=P.MENU.flatMap(m=>m[2].map(x=>x[0])).filter(k=>k!=='analisi');
 P.menu=open=>{const m=P.$('#mnu'),b=P.$('.burger');if(open==null)open=m.hidden;
  if(open){const seg=P.parse(),key2=seg.slice(0,2).join('/'),cur=P.SEC[key2]?key2:seg[0];
-  m.innerHTML=`<section class="mcov"><h2><small>0</small><a href="#/">Copertina</a></h2></section>`+P.MENU.map(([k,t,L],j)=>{let n=0;return `<section><h2><small>${j+1}</small><a href="#/${L[0][0]}">${t}</a></h2><ul>${L.map(([h,l])=>`<li><a href="#/${h}" class="${h===cur?'on':''}"><span class="n">${h==='analisi'?'':j+1+'.'+(++n)}</span><mark>${P.esc(l)}</mark></a></li>`).join('')}</ul></section>`}).join('');
+  m.innerHTML=P.MENU.map(([k,t,L],j)=>{let n=0;return `<section><h2><small>${j+1}</small><a href="#/${L[0][0]}">${t}</a></h2><ul>${L.map(([h,l])=>`<li><a href="#/${h}" class="${h===cur?'on':''}"><span class="n">${h==='analisi'?'':j+1+'.'+(++n)}</span><mark>${P.esc(l)}</mark></a></li>`).join('')}</ul></section>`}).join('');
   m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'))}else{m.classList.remove('on');m.hidden=true}
  b.setAttribute('aria-expanded',open);document.body.classList.toggle('mopen',open)};
 P.nextOf=key=>{if(key==='analisi')return'analisi/metodo';const i=P.ORD.indexOf(key);return i>=0&&i<P.ORD.length-1?P.ORD[i+1]:null};
