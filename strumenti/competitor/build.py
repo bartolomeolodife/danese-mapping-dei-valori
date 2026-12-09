@@ -16,7 +16,7 @@ FONTE={'gufram':('shop.mohd.it','rivenditore; prezzo pieno, anche se il negozio 
  'fornasetti':('fornasetti.com','negozio ufficiale; un pallino è un tipo di oggetto, prezzo = il più economico del tipo'),
  'dhs':('designhousestockholm.com','negozio ufficiale, mercato UE in euro'),
  'artek':('finnishdesignshop.it','rivenditore (Artek non vende online); prezzo pieno indicato dal negozio'),
- 'qeeboo':('shop.mohd.it','rivenditore (Qeeboo non ha un elenco leggibile online); prezzo mostrato, il più basso della famiglia'),
+ 'qeeboo':('qeeboo.com','negozio ufficiale, prezzi in euro per l’Italia; articolo più economico della famiglia'),
  'vitra':('nordicnew.nl','rivenditore olandese da cui vengono anche le famiglie Vitra della mappa; IVA olandese 21%')}
 # una riga per azienda, dai testi di aziende.json (pagina archivio)
 DESC={'alessi':'Omegna, 1921. Nata come laboratorio di ottone e alpacca, oggi «fabbrica del design italiano» per la tavola e la casa, con molti autori.',
