@@ -315,8 +315,8 @@
     layout();
   }
 
-  /* 199 pagine stampate + una bianca: 100 fogli. Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
-  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 200, last: 199, w: 1.5, h: 1.5,
+  /* 191 pagine stampate + una bianca: 96 fogli. Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
+  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 192, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
     cover: 'hd/001.jpg', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
   var books = [libro], W = libro.W, H = libro.H;
