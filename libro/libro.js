@@ -104,7 +104,9 @@
     this.stepFlex = function (dt) {
       var moving = false;
       ['r', 'l'].forEach(function (k) {
-        var f = flex[k], acc = -K * (f.a - f.t) - C * f.v;
+        var f = flex[k];
+        if (me.opened) { if (f.a !== f.t || f.v) { f.a = f.t; f.v = 0; moving = true; } return; }   // libro aperto: niente oscillazioni (Barto, 9/12)
+        var acc = -K * (f.a - f.t) - C * f.v;
         f.v += acc * dt; f.a += f.v * dt;
         if (me.opened && f.a < 0) { f.a = 0; if (f.v < 0) f.v = -f.v * 0.45; }    // sul tavolo non va sotto: rimbalza
         if (Math.abs(f.v) > 1e-4 || Math.abs(f.a - f.t) > 1e-4) moving = true;
@@ -112,7 +114,7 @@
       if (moving) layout();
       return moving;
     };
-    this.kick = function (r, l) { flex.r.v += r || 0; flex.l.v += l || 0; };
+    this.kick = function (r, l) { if (me.opened) return; flex.r.v += r || 0; flex.l.v += l || 0; };
 
     var WR = 0.74, WG = 0.88, WB = 1.15;
     var ec = new T3.Color(cfg.edge); var er = Math.round(ec.r * 255), eg = Math.round(ec.g * 255), eb = Math.round(ec.b * 255);
@@ -319,7 +321,7 @@
   /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 190, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-09e', cover: 'hd/001.jpg?v=2026-12-09e', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
+    ver: '2026-12-09f', cover: 'hd/001.jpg?v=2026-12-09f', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
@@ -372,7 +374,6 @@
     if (busy || mode !== 'stack') return;
     S.yaw = shortAngle(S.yaw); busy = true; active = libro; S.zoom = 1; S.px = S.pz = 0;
     mode = 'read'; ui();
-    libro.kick(0.5, 0);                                   // lo si prende in mano: si flette un poco
     tween({ read: 1, el: EL_READ, az: 0, dist: distFor('read'), look: 0.18, yaw: 0, pitch: 0 }, 1150, function () {
       libro.openCover(function () { busy = false; ui(); });
     });
@@ -557,10 +558,7 @@
     if (mode === 'read') {
       var rest = 0.028, end = libro.L() > libro.NL; fx.r.t = end ? 0 : rest; fx.l.t = end ? 0 : rest;
       var lf2 = libro.flip;
-      if (lf2) {                                         // mentre il foglio gira, il lato da cui parte si inarca seguendolo
-        var sn = Math.sin(lf2.theta), big = lf2.leaf === 0 ? 0.16 : 0.035, fromR = lf2.theta < Math.PI / 2;
-        if (fromR) fx.r.t += big * sn; else fx.l.t += big * sn;
-      }
+
     }
     else {
       var bend = Math.max(-0.09, Math.min(0.09, -vel.pitch * 2.2 + Math.abs(vel.yaw) * 0.9));
