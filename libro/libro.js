@@ -319,7 +319,7 @@
   /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 190, last: 191, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-09c', cover: 'hd/001.jpg?v=2026-12-09c', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
+    ver: '2026-12-09e', cover: 'hd/001.jpg?v=2026-12-09e', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
@@ -414,6 +414,7 @@
   var ptrs = {}, pinch = null, clickT = 0;
   function pinchState() { var k = Object.keys(ptrs); if (k.length < 2) return null; var a = ptrs[k[0]], b = ptrs[k[1]]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
   cv.addEventListener('pointerdown', function (e) {
+    intro = null;                                        // se lo si tocca, la motion d'apertura si ferma
     ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (mode === 'read' && !busy && Object.keys(ptrs).length === 2) {
       pinch = pinchState(); pinch.z = S.zoom;
@@ -564,6 +565,18 @@
     else {
       var bend = Math.max(-0.09, Math.min(0.09, -vel.pitch * 2.2 + Math.abs(vel.yaw) * 0.9));
       fx.r.t = 0.004 + bend; fx.l.t = 0;
+      if (intro) {                                       // apertura della pagina: il brossurato si flette ad arco e torna, come il libro di ss16studio
+        var it2 = Math.max(0, (now - intro.t0) / 1000);
+        if (it2 >= intro.K[intro.K.length - 1][0]) { intro = null; idle = now; }
+        else {
+          var K = intro.K, a = K[0], b = K[1];
+          for (var ki = 0; ki < K.length - 1; ki++) if (it2 >= K[ki][0] && it2 < K[ki + 1][0]) { a = K[ki]; b = K[ki + 1]; }
+          var u = (it2 - a[0]) / (b[0] - a[0]), e2 = 0.5 - 0.5 * Math.cos(Math.PI * u);
+          fx.r.t = a[1] + (b[1] - a[1]) * e2;
+          var w = Math.min(1, it2 / 2.6), ew = 1 - Math.pow(1 - w, 3);
+          S.yaw = intro.y0 + (0.75 - intro.y0) * ew; S.pitch = intro.p0 + (0.42 - intro.p0) * ew; S.dist = intro.d0 + (distFor('stack') - intro.d0) * ew;
+        }
+      }
     }
     if (libro.stepFlex(dt)) dirty = true;
     if (!drag && !tweens.length && mode !== 'read') {
@@ -576,5 +589,14 @@
     requestAnimationFrame(frame);
   });
   resize(); S.dist = distFor('stack'); place(); ui();
-  window.__libro = { S: S, b: libro, read: toRead, close: closeRead, turn: step, mode: function () { return mode; }, state: function () { return { mode: mode, L: libro.L(), busy: busy, flex: libro.flex }; } };
+  // la motion d'apertura: tempi in secondi e quanto si alza il taglio esterno (dm): su, giù, ancora su, poi la molla lo lascia andare
+  var intro = null;
+  function startIntro() {
+    if (still || mode !== 'stack') return;
+    intro = { t0: performance.now() + 250, y0: -0.35, p0: 0.12, d0: distFor('stack') * 0.92,
+      K: [[0, 0], [0.55, 0.26], [1.15, -0.11], [1.7, 0.12], [2.2, -0.03], [2.6, 0.004]] };
+    S.yaw = intro.y0; S.pitch = intro.p0; S.dist = intro.d0; dirty = true;
+  }
+  startIntro();
+  window.__libro = { intro: startIntro, S: S, b: libro, read: toRead, close: closeRead, turn: step, mode: function () { return mode; }, state: function () { return { mode: mode, L: libro.L(), busy: busy, flex: libro.flex }; } };
 })();
